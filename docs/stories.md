@@ -10,9 +10,9 @@
 |---|---|---|:-:|---|---|---|
 | S0 | Project skeleton | - | 2 | Áron | `story/s0-skeleton` | done (merged without review, see decisions) |
 | S1 | Entry model, saved in the database | F1 | 2 | Áron | `story/s1-entry-model` | done (merged without review) |
-| S2 | Look and feel: base layout and styles | F14, F4 | 3 | Flors | `story/s2-look-and-feel` | in review |
+| S2 | Look and feel: base layout and styles | F14, F4 | 3 | Flors | `story/s2-look-and-feel` | done (merged without review) |
 | S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | done (merged without review) |
-| S4 | Filter open/done (mark done moved to S2) | F5 | 2 | Flors | `story/s4-done-and-filter` | not started |
+| S4 | Filter open/done (mark done moved to S2) | F5 | 2 | Flors | `story/s4-done-and-filter` | in review |
 | S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | not started |
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
 | S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | not started |
@@ -56,6 +56,7 @@
 
 **S4 Filter** (Flors)
 - Filter All / Open / Done; the choice is in the URL (`?status=open`) so reloading keeps it.
+- The filter stays the same after adding or marking a todo; the progress bar always counts all todos.
 - Tests cover each filter.
 
 **S5 Edit and delete** (Flors)
