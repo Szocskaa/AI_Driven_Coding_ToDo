@@ -9,6 +9,25 @@ Team project for the course. Build a simple **Notes & Todos web application** in
 
 The goal is learning by doing, not a perfect app.
 
+**Team:** Áron Juhász, Flors. New to the repo? Start with [HANDOVER.md](HANDOVER.md).
+
+## Run the app
+
+Needs Python 3.11+. Run from the repo root:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Mac/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python src/manage.py migrate      # creates the SQLite database (src/db.sqlite3)
+python src/manage.py runserver    # open http://127.0.0.1:8000
+```
+
+- Run the tests: `pytest`
+- Admin pages (optional): `python src/manage.py createsuperuser`, then open http://127.0.0.1:8000/admin
+- AI features (optional, later): copy `.env.example` to `.env` and add your `ANTHROPIC_API_KEY`. Everything else works without it.
+- Port already in use: `python src/manage.py runserver 8001`
+
 ## 1. Setup (Thursday 13:30, first workshop block; nothing to prepare in advance)
 
 Check each tool (`code --version`, `git --version`, `python --version`, `node --version`, `uv --version`) and install what is missing: [VS Code](https://code.visualstudio.com) (latest), [Git](https://git-scm.com), [Python 3.11+](https://www.python.org), [Node.js 20+](https://nodejs.org) and [uv](https://docs.astral.sh/uv/getting-started/installation/) (BMAD helper scripts use it).

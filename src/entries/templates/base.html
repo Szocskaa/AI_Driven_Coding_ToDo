@@ -1,0 +1,26 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Notes & Todos{% endblock %}</title>
+  {# S2 (Flors): add the stylesheet here, e.g. <link rel="stylesheet" href="{% static 'entries/style.css' %}"> #}
+</head>
+<body>
+  <header>
+    <h1><a href="{% url 'entries:home' %}">Notes & Todos</a></h1>
+  </header>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="message {{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
