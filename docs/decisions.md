@@ -16,3 +16,4 @@ One line per decision: date, decision, why, who.
 - 2026-12-03: Team Áron Juhász + Flors. Flors owns the look and feel (S2, reviews all template/CSS changes); other stories split evenly (Áron 12 pts, Flors 10 pts + design). Why: Flors wants to own the design; even workload. Who: Áron Juhász, Flors.
 - 2026-12-03: Collaborate on GitHub: one story = one branch = one pull request, reviewed by the other, merged with squash and merge; no direct commits to main. Why: makes each person's contribution visible and keeps main runnable. Who: Áron Juhász.
 - 2026-12-03: S0 merged into main without a teammate review. Why: every other story depends on it and Flors was not yet set up to review; she reviews it afterwards. Who: Áron Juhász.
+- 2026-12-03: Until Flors is set up, Áron's stories (S1 onward) are merged without waiting for review; Flors reviews them afterwards on GitHub. Why: keep the MVP moving on workshop day 1. Who: Áron Juhász.

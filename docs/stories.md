@@ -9,7 +9,7 @@
 | ID | Story | Backlog | Pts | Owner | Branch | Status |
 |---|---|---|:-:|---|---|---|
 | S0 | Project skeleton | - | 2 | Áron | `story/s0-skeleton` | done (merged without review, see decisions) |
-| S1 | Entry model, saved in the database | F1 | 2 | Áron | `story/s1-entry-model` | not started |
+| S1 | Entry model, saved in the database | F1 | 2 | Áron | `story/s1-entry-model` | done (merged without review) |
 | S2 | Look and feel: base layout and styles | F14 | 3 | Flors | `story/s2-look-and-feel` | not started |
 | S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | not started |
 | S4 | Mark done and filter open/done | F4, F5 | 2 | Flors | `story/s4-done-and-filter` | not started |
