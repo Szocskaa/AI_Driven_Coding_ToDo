@@ -28,6 +28,9 @@
 | 16 | F11 | Sign in with Google | 3 | 5 | 0.6 | F9 | dropped: needs Google Cloud credentials, breaks "runs from a plain download" |
 | 17 | F12 | Host the app on the internet | 3 | 8 | 0.4 | F9 | dropped: app is local-only by decision |
 | 18 | F13 | Shared todos between friends | 2 | 8 | 0.25 | F9 | not started |
+| MVP | F14 | Clean, consistent visual design (layout, styles, mobile-friendly) | 4 | 3 | 1.3 | F2 | not started |
+
+F14 was added on 2026-12-03 when the team decided the app must "look nice". It is part of the MVP (see docs/stories.md).
 
 **Splits made**
 - "Log in with Google, viewable from anywhere" was one wish but not estimable → split into F9 (accounts), F11 (Google sign-in), F12 (hosting).

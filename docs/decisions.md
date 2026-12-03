@@ -12,3 +12,6 @@ One line per decision: date, decision, why, who.
 - 2026-12-03: Stack: Django 5 + SQLite + Django templates; tests with pytest-django. Why: easiest to set up, auth and admin built in, zero DB setup. Who: Áron Juhász.
 - 2026-12-03: LLM = Claude API (claude-haiku-5-5), key in .env; app fully works without a key. Why: very cheap and accurate; graders may not have a key. Who: Áron Juhász.
 - 2026-12-03: Speech-to-text = local Whisper (faster-whisper) instead of the browser Web Speech API; A2 re-estimated 3 -> 5 points. Why: better accuracy for Hungarian and mixed languages, private, works in every browser. Who: Áron Juhász.
+- 2026-12-03: MVP = option (b): backlog ranks 1-9 plus visual design (F14), sliced into stories S0-S7. Why: a solid usable app without depending on AI; AI quick add is the first Sprint 2 story. Who: Áron Juhász.
+- 2026-12-03: Team Áron Juhász + Flors. Flors owns the look and feel (S2, reviews all template/CSS changes); other stories split evenly (Áron 12 pts, Flors 10 pts + design). Why: Flors wants to own the design; even workload. Who: Áron Juhász, Flors.
+- 2026-12-03: Collaborate on GitHub: one story = one branch = one pull request, reviewed by the other, merged with squash and merge; no direct commits to main. Why: makes each person's contribution visible and keeps main runnable. Who: Áron Juhász.

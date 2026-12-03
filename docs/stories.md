@@ -1,0 +1,75 @@
+# Stories and task division
+
+**Team:** Áron Juhász, Flors. **MVP = option (b):** backlog ranks 1-9 plus the visual design (F14). Everything else is Sprint 2.
+**Split:** Flors owns the look and feel of the whole app (and reviews every template); the other work is split evenly by story points (Áron 12 pts, Flors 10 pts + design ownership).
+**Rule:** one story = one branch = one pull request, reviewed by the other person before merge.
+
+## MVP stories
+
+| ID | Story | Backlog | Pts | Owner | Branch | Status |
+|---|---|---|:-:|---|---|---|
+| S0 | Project skeleton | - | 2 | Áron | `story/s0-skeleton` | not started |
+| S1 | Entry model, saved in the database | F1 | 2 | Áron | `story/s1-entry-model` | not started |
+| S2 | Look and feel: base layout and styles | F14 | 3 | Flors | `story/s2-look-and-feel` | not started |
+| S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | not started |
+| S4 | Mark done and filter open/done | F4, F5 | 2 | Flors | `story/s4-done-and-filter` | not started |
+| S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | not started |
+| S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | not started |
+| S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | not started |
+
+**Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.
+**Watch out:** S1, S6 and S7 all change `models.py` and create migrations. Whoever merges second pulls `main`, deletes their own new migration file and runs `makemigrations` again.
+
+## Acceptance criteria ("done when")
+
+**S0 Project skeleton** (Áron)
+- After `pip install -r requirements.txt`, `python src/manage.py migrate` and `python src/manage.py runserver`, a start page opens at http://127.0.0.1:8000.
+- `pytest` runs from the repo root and passes (at least one smoke test).
+- README explains: create venv, install, migrate, run server, run tests.
+- `.env.example` exists, and the app starts without any `.env` file.
+- A plain `base.html` exists that all pages extend (S2 styles it).
+
+**S1 Entry model** (Áron)
+- An `Entry` has a title, a done flag and created/updated timestamps; the migration is committed.
+- Entries can be created in the Django admin, and are still there after restarting the server.
+- A test creates an entry and reads it back.
+
+**S2 Look and feel** (Flors)
+- Every page extends `base.html`: header with app name, main content area, area for success/error messages.
+- One local CSS file (no CDN, works offline) defines colours, fonts, buttons and form fields; all pages use it.
+- Pages are readable and usable at phone width (375 px) and on a laptop.
+- An empty list shows a friendly "nothing here yet" message.
+- The chosen colours and fonts are written down in a short `docs/design.md`.
+
+**S3 Add and list** (Áron)
+- The start page shows a form to add an entry and, below it, all saved entries, newest first, with no extra click.
+- Submitting an empty title shows an error and saves nothing.
+- After adding, the new entry appears at the top of the list.
+- Tests cover adding, the empty-title error, and the list order.
+
+**S4 Mark done and filter** (Flors)
+- Each todo has a button to mark it done (and to undo); it uses POST, not a link.
+- Done todos look visibly different (e.g. struck through, faded).
+- Filter All / Open / Done; the choice is in the URL (`?status=open`) so reloading keeps it.
+- Tests cover toggling and each filter.
+
+**S5 Edit and delete** (Flors)
+- An edit page opens with the current values filled in; saving updates the entry.
+- Delete asks for confirmation and uses POST.
+- Tests cover edit and delete.
+
+**S6 Notes vs todos, due dates** (Áron)
+- When adding, the user chooses *note* or *todo*; notes have no done button.
+- Todos can have an optional due date and time; overdue open todos are highlighted.
+- Existing entries become todos after the migration.
+- Tests cover both kinds, the optional due date and the overdue rule.
+
+**S7 User accounts** (Flors)
+- Sign up, log in and log out pages, styled like the rest of the app.
+- Logged-out visitors are sent to the login page.
+- Every entry belongs to a user; users only see and change their own (someone else's entry gives 404).
+- Tests cover sign-up, login redirect, and that user A cannot see or edit user B's entry.
+
+## Sprint 2 (after the MVP is merged)
+
+A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI tags → A8 "what now". Owners decided when the MVP is done.
