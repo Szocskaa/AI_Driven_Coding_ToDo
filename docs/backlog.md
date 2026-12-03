@@ -21,17 +21,21 @@
 | 9 | F9 | User accounts: each user sees only their own entries | 4 | 3 | 1.3 | F1 | not started |
 | 10 | A1 | AI quick add: "shopping tomorrow 4pm" → title + date + time | 5 | 5 | 1.0 | F7 | not started |
 | 11 | A3 | AI brain dump: one messy text → several todos | 4 | 3 | 1.3 | A1 | not started |
-| 12 | A2 | Voice input: speech → transcript → A1/A3 | 4 | 3 | 1.3 | A1 | not started |
+| 12 | A2 | Voice input: speech → transcript (local Whisper) → A1/A3 | 4 | 5 | 0.8 | A1 | not started |
 | 13 | F10 | Tags on entries (manual) | 3 | 2 | 1.5 | F2 | not started |
 | 14 | A5 | AI automatic tags | 3 | 3 | 1.0 | F10 | not started |
 | 15 | A8 | AI "What should I do now?" (picks a todo for the time I have) | 3 | 3 | 1.0 | F7 | not started |
-| 16 | F11 | Sign in with Google | 3 | 5 | 0.6 | F9 | not started |
-| 17 | F12 | Host the app on the internet | 3 | 8 | 0.4 | F9 | not started |
+| 16 | F11 | Sign in with Google | 3 | 5 | 0.6 | F9 | dropped: needs Google Cloud credentials, breaks "runs from a plain download" |
+| 17 | F12 | Host the app on the internet | 3 | 8 | 0.4 | F9 | dropped: app is local-only by decision |
 | 18 | F13 | Shared todos between friends | 2 | 8 | 0.25 | F9 | not started |
 
 **Splits made**
 - "Log in with Google, viewable from anywhere" was one wish but not estimable → split into F9 (accounts), F11 (Google sign-in), F12 (hosting).
 - "Smart capture" (A1 + A2 + A3 together, ~11 points) is above 8 → kept as one theme, split into three stories that build on each other.
 - "Auto tags" needs tags to exist first → split into F10 (manual tags) and A5 (AI fills them in).
+
+**Changes after architecture (2026-12-03)**
+- A2 re-estimated 3 → 5 points: local Whisper instead of the browser's speech API (recording + upload + model on the server).
+- F11 and F12 dropped: the app runs only locally and must work from a plain download with no extra accounts.
 
 **Final status** (fill in at the end: done / partly / not done, and why)
