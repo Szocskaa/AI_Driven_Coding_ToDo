@@ -46,11 +46,17 @@
         </details>
       </form>
 
+      <nav class="filters" aria-label="Filter todos">
+        <a class="filters__item{% if status == 'all' %} is-active{% endif %}" href="?status=all"{% if status == 'all' %} aria-current="true"{% endif %}>All</a>
+        <a class="filters__item{% if status == 'open' %} is-active{% endif %}" href="?status=open"{% if status == 'open' %} aria-current="true"{% endif %}>Open</a>
+        <a class="filters__item{% if status == 'done' %} is-active{% endif %}" href="?status=done"{% if status == 'done' %} aria-current="true"{% endif %}>Done</a>
+      </nav>
+
       {% if todos %}
         <ul class="entry-list">
           {% for todo in todos %}
             <li class="entry entry--todo{% if todo.done %} entry--done{% endif %}{% if todo.is_overdue %} entry--overdue{% endif %}">
-              <form method="post" action="{% url 'entries:toggle_done' todo.pk %}">
+              <form method="post" action="{% url 'entries:toggle_done' todo.pk %}?status={{ status }}">
                 {% csrf_token %}
                 <button type="submit" class="entry__check" role="checkbox" aria-checked="{{ todo.done|yesno:'true,false' }}" aria-label="Done: {{ todo.title }}">{% if todo.done %}✓{% endif %}</button>
               </form>
@@ -67,6 +73,10 @@
             </li>
           {% endfor %}
         </ul>
+      {% elif progress.total and status == 'open' %}
+        <p class="empty-state">No open todos. Well done!</p>
+      {% elif progress.total and status == 'done' %}
+        <p class="empty-state">No done todos yet.</p>
       {% else %}
         <p class="empty-state">Nothing here yet. Add your first todo above.</p>
       {% endif %}

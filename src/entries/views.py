@@ -1,11 +1,23 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .forms import NoteForm, TodoForm
 from .models import Entry
 
 PROGRESS_BLOCKS = 20  # number of blocks in a full (100%) progress bar
+
+
+def get_status(request):
+    """Read the chosen filter from the URL, e.g. /?status=open. Default: all."""
+    status = request.GET.get("status")
+    return status if status in ("open", "done") else "all"
+
+
+def redirect_home(request):
+    """Go back to the start page and keep the chosen filter."""
+    return redirect(f"{reverse('entries:home')}?status={get_status(request)}")
 
 
 def get_progress():
@@ -46,7 +58,12 @@ def home(request):
         if form.is_valid():
             form.save()
             messages.success(request, "Entry added.")
-            return redirect("entries:home")  # redirect so a reload doesn't add it twice
+            return redirect_home(request)  # redirect so a reload doesn't add it twice
+
+    todos = Entry.objects.filter(kind=Entry.Kind.TODO)
+    status = get_status(request)
+    if status != "all":
+        todos = todos.filter(done=(status == "done"))
 
     return render(
         request,
@@ -54,7 +71,8 @@ def home(request):
         {
             "todo_form": todo_form,
             "note_form": note_form,
-            "todos": Entry.objects.filter(kind=Entry.Kind.TODO),
+            "todos": todos,
+            "status": status,
             "notes": Entry.objects.filter(kind=Entry.Kind.NOTE),
             "progress": get_progress(),
         },
@@ -67,4 +85,4 @@ def toggle_done(request, pk):
     todo = get_object_or_404(Entry, pk=pk, kind=Entry.Kind.TODO)  # notes can't be done
     todo.done = not todo.done
     todo.save()
-    return redirect("entries:home")
+    return redirect_home(request)
