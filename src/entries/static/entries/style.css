@@ -176,7 +176,7 @@ body {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 6px;
+  padding: 4px 6px 4px 14px; /* left: the name stays visible where windows overlap */
   background: var(--pink);
   color: var(--white);
   font-family: var(--font-title);
