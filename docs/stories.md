@@ -11,7 +11,7 @@
 | S0 | Project skeleton | - | 2 | Áron | `story/s0-skeleton` | done (merged without review, see decisions) |
 | S1 | Entry model, saved in the database | F1 | 2 | Áron | `story/s1-entry-model` | done (merged without review) |
 | S2 | Look and feel: base layout and styles | F14 | 3 | Flors | `story/s2-look-and-feel` | not started |
-| S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | not started |
+| S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | done (merged without review) |
 | S4 | Mark done and filter open/done | F4, F5 | 2 | Flors | `story/s4-done-and-filter` | not started |
 | S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | not started |
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | not started |

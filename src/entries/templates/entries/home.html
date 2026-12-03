@@ -1,5 +1,26 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <p>The app is running. Adding and listing entries comes in story S3.</p>
+  <form method="post" class="capture" novalidate>
+    {% csrf_token %}
+    <label for="{{ form.title.id_for_label }}" class="visually-hidden">{{ form.title.label }}</label>
+    {{ form.title }}
+    <button type="submit" class="btn btn--primary">Add</button>
+    {% for error in form.title.errors %}
+      <p class="field-error">{{ error }}</p>
+    {% endfor %}
+  </form>
+
+  {% if entries %}
+    <ul class="entry-list">
+      {% for entry in entries %}
+        <li class="entry{% if entry.done %} entry--done{% endif %}">
+          <span class="entry__title">{{ entry.title }}</span>
+          <span class="entry__meta">{{ entry.created_at|date:"j M Y, H:i" }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">Nothing here yet. Add your first note or todo above.</p>
+  {% endif %}
 {% endblock %}
