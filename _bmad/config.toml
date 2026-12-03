@@ -1,6 +1,6 @@
 [core]
 project_name = "AI Driven Coding"
-output_folder = "{project-root}/_bmad-output"
+output_folder = "{project-root}/docs"
 
 [modules.core-tools]
 design_system = ""
