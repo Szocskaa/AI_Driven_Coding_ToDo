@@ -20,6 +20,16 @@ Run the automated tests from the repo root with `pytest`.
 | Todos can be marked done and undone, POST only | `test_progress_and_done.py` | pass |
 | Done todos are struck through, grey and labelled "DONE" | `test_progress_and_done.py` (label), screenshot (look) | pass |
 
+**S4 Filter** (checked 2026-12-03)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| All / Open / Done show the right todos | `test_filter.py` | pass |
+| The choice is in the URL and stays after a reload | `test_filter.py`, reload in Chrome | pass |
+| The filter stays after adding or marking a todo | `test_filter.py` | pass |
+| Progress bar counts all todos, whatever the filter | `test_filter.py` | pass |
+| Usable at 375 px and on a laptop | Screenshots in Chrome at 375 and 1200 px | pass |
+
 ## Known bugs
 
 None known.

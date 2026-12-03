@@ -22,3 +22,4 @@ One line per decision: date, decision, why, who.
 - 2026-12-03: "Mark as done" moved from S4 to S2; S4 keeps only the filter. Why: the progress bar needs it to be useful. Who: Flors.
 - 2026-12-03: Visual style changed to a retro desktop with separate windows for todos and notes; the block progress bar stays. Why: todos and notes are easier to tell apart. Who: the team.
 - 2026-12-03: Windows can be dragged with a small script of our own (`windows.js`), so JavaScript is no longer only for voice recording. Why: it fits the desktop style, needs no library, and the app still works without it. Who: Flors.
+- 2026-12-03: S2 merged into main without a recorded review. Why: the team wanted it merged right away so work could continue; Áron can review it afterwards on GitHub. Who: the team.
