@@ -267,7 +267,14 @@ body {
   color: var(--text);
   font-family: var(--font-title);
   font-size: 18px;
+  text-decoration: none; /* some buttons are links */
   cursor: pointer;
+}
+
+.btn--small {
+  padding: 0 8px;
+  border-width: 2px;
+  font-size: 14px;
 }
 
 .btn:active {
@@ -331,6 +338,35 @@ textarea {
 
 .capture__more p {
   margin: 8px 0;
+}
+
+/* ---------- Edit and delete windows ---------- */
+
+.dialog h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.dialog p {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.dialog label {
+  display: block;
+}
+
+.dialog input[type="text"] {
+  width: 100%;
+}
+
+.dialog__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 /* ---------- Messages ---------- */
@@ -413,6 +449,7 @@ textarea {
 }
 
 .entry__content {
+  flex: 1;
   min-width: 0;
   overflow-wrap: anywhere; /* long words never break the layout */
 }
@@ -468,12 +505,18 @@ textarea {
 
 .entry__done-label {
   align-self: flex-start;
-  margin-left: auto; /* to the right end of the row */
   padding: 0 6px;
   border: 1px solid var(--text-done);
   color: var(--text-done);
   font-family: var(--font-title);
   font-size: 14px;
+}
+
+.entry__actions {
+  display: flex;
+  align-self: flex-start;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .entry--overdue .entry__meta {
@@ -524,6 +567,18 @@ textarea {
   border-color: var(--sunken);
 }
 
+/* ---------- Phones: the buttons go below the todo ---------- */
+
+@media (max-width: 480px) {
+  .entry {
+    flex-wrap: wrap;
+  }
+
+  .entry__actions {
+    width: 100%;
+  }
+}
+
 /* ---------- Big screens: a real desktop ---------- */
 
 /* windows.js uses the same 900px. */
@@ -561,6 +616,13 @@ textarea {
 
   .window + .window {
     margin-top: 90px;
+  }
+
+  /* A window that is alone on the page, such as edit.exe. */
+  .window--dialog {
+    flex: 1;
+    max-width: 520px;
+    margin-left: 0;
   }
 
   .titlebar {
