@@ -35,6 +35,7 @@
         <div class="dialog__buttons">
           <button type="submit" class="btn btn--primary">Save</button>
           <a class="btn" href="{% url 'entries:home' %}?status={{ status }}">Cancel</a>
+          <a class="btn btn--danger" href="{% url 'entries:delete_entry' entry.pk %}?status={{ status }}">Delete</a>
         </div>
       </form>
     </div>

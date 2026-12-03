@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Delete {{ entry.kind }}{% endblock %}
+
+{% block content %}
+  <section class="window window--dialog" id="delete-window" aria-label="Delete">
+    <header class="titlebar">
+      <p class="titlebar__name">delete.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <span class="titlebar__button" aria-hidden="true">x</span>
+    </header>
+
+    <div class="window__content dialog">
+      <h1>Delete this {{ entry.kind }}?</h1>
+      <p><strong>{{ entry.title }}</strong></p>
+      <p>This cannot be undone.</p>
+
+      <form method="post" class="dialog__buttons">
+        {% csrf_token %}
+        <a class="btn" href="{% url 'entries:home' %}?status={{ status }}">Cancel</a>
+        <button type="submit" class="btn btn--danger">Delete</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
+
+{% block taskbar %}
+  <a class="taskbar__button is-active" href="#delete-window">delete.exe</a>
+{% endblock %}

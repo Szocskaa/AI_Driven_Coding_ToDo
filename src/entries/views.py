@@ -107,3 +107,19 @@ def edit_entry(request, pk):
         "entries/edit.html",
         {"form": form, "entry": entry, "status": get_status(request)},
     )
+
+
+def delete_entry(request, pk):
+    """Ask for confirmation (GET), then delete the entry (POST)."""
+    entry = get_object_or_404(Entry, pk=pk)
+
+    if request.method == "POST":
+        entry.delete()
+        messages.success(request, "Entry deleted.")
+        return redirect_home(request)
+
+    return render(
+        request,
+        "entries/delete.html",
+        {"entry": entry, "status": get_status(request)},
+    )
