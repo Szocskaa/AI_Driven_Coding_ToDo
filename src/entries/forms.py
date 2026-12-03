@@ -21,7 +21,7 @@ class EntryForm(forms.ModelForm):
             "title": forms.TextInput(
                 attrs={
                     "class": "capture__field",
-                    "placeholder": "Add a note or todo…",
+                    "placeholder": "C:\\> new todo or note",
                     "autofocus": True,
                 }
             ),

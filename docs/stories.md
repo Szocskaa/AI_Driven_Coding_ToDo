@@ -10,9 +10,9 @@
 |---|---|---|:-:|---|---|---|
 | S0 | Project skeleton | - | 2 | Áron | `story/s0-skeleton` | done (merged without review, see decisions) |
 | S1 | Entry model, saved in the database | F1 | 2 | Áron | `story/s1-entry-model` | done (merged without review) |
-| S2 | Look and feel: base layout and styles | F14 | 3 | Flors | `story/s2-look-and-feel` | not started |
+| S2 | Look and feel: base layout and styles | F14, F4 | 3 | Flors | `story/s2-look-and-feel` | in review |
 | S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | done (merged without review) |
-| S4 | Mark done and filter open/done | F4, F5 | 2 | Flors | `story/s4-done-and-filter` | not started |
+| S4 | Filter open/done (mark done moved to S2) | F5 | 2 | Flors | `story/s4-done-and-filter` | not started |
 | S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | not started |
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
 | S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | not started |
@@ -40,6 +40,11 @@
 - Pages are readable and usable at phone width (375 px) and on a laptop.
 - An empty list shows a friendly "nothing here yet" message.
 - The chosen colours and fonts are written down in a short `docs/design.md`.
+- A progress bar of 20 blocks shows the percentage of todos that are done; notes don't count, and with no todos it is empty.
+- Moved here from S4, because the progress bar needs it:
+  - Each todo has a button to mark it done (and to undo); it uses POST, not a link.
+  - Done todos look visibly different (struck through, grey, "DONE" label).
+- Tests cover the progress bar and marking done/undone.
 
 **S3 Add and list** (Áron)
 - The start page shows a form to add an entry and, below it, all saved entries, newest first, with no extra click.
@@ -47,11 +52,9 @@
 - After adding, the new entry appears at the top of the list.
 - Tests cover adding, the empty-title error, and the list order.
 
-**S4 Mark done and filter** (Flors)
-- Each todo has a button to mark it done (and to undo); it uses POST, not a link.
-- Done todos look visibly different (e.g. struck through, faded).
+**S4 Filter** (Flors)
 - Filter All / Open / Done; the choice is in the URL (`?status=open`) so reloading keeps it.
-- Tests cover toggling and each filter.
+- Tests cover each filter.
 
 **S5 Edit and delete** (Flors)
 - An edit page opens with the current values filled in; saving updates the entry.

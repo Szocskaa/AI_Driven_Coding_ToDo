@@ -17,3 +17,6 @@ One line per decision: date, decision, why, who.
 - 2026-12-03: Collaborate on GitHub: one story = one branch = one pull request, reviewed by the other, merged with squash and merge; no direct commits to main. Why: makes each person's contribution visible and keeps main runnable. Who: Áron Juhász.
 - 2026-12-03: S0 merged into main without a teammate review. Why: every other story depends on it and Flors was not yet set up to review; she reviews it afterwards. Who: Áron Juhász.
 - 2026-12-03: Until Flors is set up, Áron's stories (S1 onward) are merged without waiting for review; Flors reviews them afterwards on GitHub. Why: keep the MVP moving on workshop day 1. Who: Áron Juhász.
+- 2026-12-03: Visual style = retro 90s computer with a block progress bar (details in docs/design.md). Why: it is fun and different, and the bar shows progress at a glance. Who: the team.
+- 2026-12-03: The fonts (Pixelify Sans, IBM Plex Mono) are stored in the repo instead of loaded from Google Fonts. Why: the app must work offline; their licence (OFL) allows it. Who: Flors.
+- 2026-12-03: "Mark as done" moved from S4 to S2; S4 keeps only the filter. Why: the progress bar needs it to be useful. Who: Flors.
