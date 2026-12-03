@@ -14,7 +14,7 @@
 | S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | done (merged without review) |
 | S4 | Mark done and filter open/done | F4, F5 | 2 | Flors | `story/s4-done-and-filter` | not started |
 | S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | not started |
-| S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | not started |
+| S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
 | S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | not started |
 
 **Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.

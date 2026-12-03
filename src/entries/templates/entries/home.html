@@ -3,20 +3,46 @@
 {% block content %}
   <form method="post" class="capture" novalidate>
     {% csrf_token %}
+    <fieldset class="capture__kind">
+      <legend class="visually-hidden">{{ form.kind.label }}</legend>
+      {% for choice in form.kind %}{{ choice.tag }} <label for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>{% endfor %}
+    </fieldset>
+
     <label for="{{ form.title.id_for_label }}" class="visually-hidden">{{ form.title.label }}</label>
     {{ form.title }}
     <button type="submit" class="btn btn--primary">Add</button>
     {% for error in form.title.errors %}
       <p class="field-error">{{ error }}</p>
     {% endfor %}
+
+    <details class="capture__more"{% if form.body.value or form.due_at.value or form.errors %} open{% endif %}>
+      <summary>More</summary>
+      <p>
+        <label for="{{ form.due_at.id_for_label }}">{{ form.due_at.label }} (todos)</label>
+        {{ form.due_at }}
+        {% for error in form.due_at.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </p>
+      <p>
+        <label for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
+        {{ form.body }}
+      </p>
+    </details>
   </form>
 
   {% if entries %}
     <ul class="entry-list">
       {% for entry in entries %}
-        <li class="entry{% if entry.done %} entry--done{% endif %}">
+        <li class="entry entry--{{ entry.kind }}{% if entry.is_todo and entry.done %} entry--done{% endif %}{% if entry.is_overdue %} entry--overdue{% endif %}">
           <span class="entry__title">{{ entry.title }}</span>
-          <span class="entry__meta">{{ entry.created_at|date:"j M Y, H:i" }}</span>
+          <span class="entry__meta">
+            {{ entry.get_kind_display }}
+            {% if entry.is_todo and entry.due_at %}
+              · due {{ entry.due_at|date:"j M Y, H:i" }}{% if entry.is_overdue %} (overdue){% endif %}
+            {% endif %}
+          </span>
+          {% if entry.body %}
+            <p class="entry__body">{{ entry.body|truncatewords:30|linebreaksbr }}</p>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>

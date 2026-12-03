@@ -25,7 +25,7 @@ def test_entries_are_listed_newest_first():
 
 def test_entry_can_be_added_in_admin(admin_client):
     response = admin_client.post(
-        "/admin/entries/entry/add/", {"title": "From admin", "done": "on"}
+        "/admin/entries/entry/add/", {"kind": "todo", "title": "From admin", "done": "on"}
     )
 
     assert response.status_code == 302  # redirect = saved
