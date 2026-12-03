@@ -27,7 +27,7 @@ def test_new_entry_appears_at_top_of_list(client):
 
     response = client.post("/", {"title": "newer"}, follow=True)
 
-    titles = [e.title for e in response.context["entries"]]
+    titles = [e.title for e in response.context["todos"]]
     assert titles == ["newer", "older"]
     assert "Entry added." in response.content.decode()
 
@@ -44,4 +44,6 @@ def test_empty_title_shows_error_and_saves_nothing(client, title):
 def test_empty_list_shows_friendly_message(client):
     response = client.get("/")
 
-    assert "Nothing here yet" in response.content.decode()
+    html = response.content.decode()
+    assert "Nothing here yet" in html
+    assert "No notes yet" in html

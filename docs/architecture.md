@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Web framework | **Django 5** | Accounts, login pages, admin, forms and the ORM are built in, so F1-F9 need little custom code. | Flask / FastAPI: lighter, but auth, forms and admin would be built by hand. |
 | Database | **SQLite** (Django default) | One file, zero setup, created by `migrate`. Enough for a few users on one machine. | PostgreSQL: needs a separate server, only useful for hosting (dropped). |
-| Frontend | **Django templates + a small CSS file + a little vanilla JS** | No separate frontend project or build step. JS only for voice recording. | React/Vue: a second project, a build step, more to learn and maintain. |
+| Frontend | **Django templates + a small CSS file + a little vanilla JS** | No separate frontend project or build step. JS only for moving the windows and voice recording. | React/Vue: a second project, a build step, more to learn and maintain. |
 | LLM | **Claude API, model `claude-haiku-5-5`** via the official `anthropic` SDK | About $0.0001 per quick-add; strong at extracting title/date/time as JSON. Key in `.env`. | Local LLM (Ollama): free but needs a big download and a strong laptop. |
 | Speech to text | **Whisper, local, via `faster-whisper`** | Better accuracy (Hungarian, noise, mixed languages), audio never leaves the laptop, works in every browser. Installs with pip; FFmpeg comes bundled (PyAV). | Browser Web Speech API: easier (≈2 pts vs 5) and real-time, but Chrome/Edge only, weaker on Hungarian, and audio goes to Google/Microsoft. |
 | Config / secrets | **`.env` file** read with `python-dotenv`; `.env.example` committed | Never commit keys. A missing key just hides the AI buttons. | - |
@@ -18,7 +18,7 @@
 
 ```mermaid
 flowchart LR
-    U[Browser<br/>HTML pages + CSS<br/>JS: record voice] -->|HTTP forms / audio upload| V
+    U[Browser<br/>HTML pages + CSS<br/>JS: move windows, record voice] -->|HTTP forms / audio upload| V
 
     subgraph Django app - runs on localhost
         V[Views & URLs<br/>entries app] --> F[Forms]

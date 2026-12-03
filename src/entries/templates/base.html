@@ -4,23 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Notes & Todos{% endblock %}</title>
-  {# S2 (Flors): add the stylesheet here, e.g. <link rel="stylesheet" href="{% static 'entries/style.css' %}"> #}
+  <link rel="stylesheet" href="{% static 'entries/style.css' %}">
 </head>
 <body>
-  <header>
-    <h1><a href="{% url 'entries:home' %}">Notes & Todos</a></h1>
-  </header>
+  <main class="desktop">
+    {# Decoration only: the icons do nothing. #}
+    <div class="desktop__icons" aria-hidden="true">
+      <div class="icon"><div class="icon__folder"></div>backlog</div>
+      <div class="icon"><div class="icon__folder"></div>docs</div>
+      <div class="icon"><div class="icon__file"></div>retro.md</div>
+    </div>
 
-  {% if messages %}
-    <ul class="messages">
-      {% for message in messages %}
-        <li class="message {{ message.tags }}">{{ message }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
 
-  <main>
+    {# Each page puts its windows here. #}
     {% block content %}{% endblock %}
   </main>
+
+  <nav class="taskbar" aria-label="Windows">
+    <span class="taskbar__button taskbar__button--start" aria-hidden="true">Start</span>
+    {% block taskbar %}{% endblock %}
+  </nav>
+
+  <script src="{% static 'entries/windows.js' %}"></script>
 </body>
 </html>

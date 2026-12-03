@@ -4,6 +4,16 @@ from .models import Entry
 
 
 class EntryForm(forms.ModelForm):
+    """What todos and notes have in common. Use TodoForm or NoteForm."""
+
+    def clean_title(self):
+        title = self.cleaned_data["title"].strip()
+        if not title:
+            raise forms.ValidationError("Please type something to add.")
+        return title
+
+
+class TodoForm(EntryForm):
     due_at = forms.DateTimeField(
         required=False,
         label="Due",
@@ -14,40 +24,35 @@ class EntryForm(forms.ModelForm):
     )
 
     class Meta:
-        model = Entry
-        fields = ["kind", "title", "body", "due_at"]
+        model = Entry  # a new Entry is a todo by default
+        fields = ["title", "body", "due_at"]
         widgets = {
-            "kind": forms.RadioSelect,
             "title": forms.TextInput(
                 attrs={
                     "class": "capture__field",
-                    "placeholder": "Add a note or todo…",
+                    "placeholder": "C:\\> new todo",
                     "autofocus": True,
                 }
             ),
             "body": forms.Textarea(attrs={"rows": 3, "placeholder": "Details (optional)"}),
         }
-        labels = {"kind": "Type", "title": "New entry", "body": "Details"}
+        labels = {"title": "New todo", "body": "Details"}
         error_messages = {"title": {"required": "Please type something to add."}}
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Quick add with only a title still works: missing type = todo.
-        self.fields["kind"].required = False
-        self.fields["kind"].initial = Entry.Kind.TODO
 
-    def clean_kind(self):
-        return self.cleaned_data.get("kind") or Entry.Kind.TODO
+class NoteForm(EntryForm):
+    class Meta:
+        model = Entry
+        fields = ["title", "body"]
+        widgets = {
+            "title": forms.TextInput(
+                attrs={"class": "capture__field", "placeholder": "new note…"}
+            ),
+            "body": forms.Textarea(attrs={"rows": 2, "placeholder": "text (optional)"}),
+        }
+        labels = {"title": "New note", "body": "Note text"}
+        error_messages = {"title": {"required": "Please type something to add."}}
 
-    def clean_title(self):
-        title = self.cleaned_data["title"].strip()
-        if not title:
-            raise forms.ValidationError("Please type something to add.")
-        return title
-
-    def clean(self):
-        cleaned = super().clean()
-        # Notes have no due date; drop one if the user filled it in anyway.
-        if cleaned.get("kind") == Entry.Kind.NOTE:
-            cleaned["due_at"] = None
-        return cleaned
+    def save(self, commit=True):
+        self.instance.kind = Entry.Kind.NOTE
+        return super().save(commit)

@@ -1,0 +1,52 @@
+# Design: retro computer desktop
+
+The app looks like an old computer desktop with two program windows: `todos.exe` and `notes.txt`. All styles are in `src/entries/static/entries/style.css`. Reuse its colours and classes on new pages.
+
+## Colours
+
+| Name in CSS | Colour | Used for |
+|---|---|---|
+| `--lilac` | `#c9b6ff` | Desktop background (with white dots) |
+| `--grey` | `#c0c0c0` | Todos window, buttons, taskbar |
+| `--pink` | `#ff5fa2` | Title bar of `todos.exe` |
+| `--blue` | `#2563eb` | Title bar of `notes.txt` |
+| `--cream` | `#fffbe0` | Notes window, like a notepad |
+| `--yellow` | `#fde047` | Folder icons |
+| `--navy` | `#000080` | Progress blocks, checked boxes |
+| `--white` | `#ffffff` | Boxes and fields, light edge of borders |
+| `--shadow` | `#404040` | Dark edge of borders |
+| `--text-icon` | `#1a1033` | Names of the desktop icons |
+| `--text-done` | `#555555` | Done todos, placeholders |
+| `--error` | `#a00000` | Errors and overdue todos |
+
+## Fonts
+
+- **Pixelify Sans:** titles, buttons, taskbar and the "DONE" label.
+- **IBM Plex Mono:** everything else, including the percentage (in the pixel font, 50% looks like 80%).
+
+Both are stored in `src/entries/static/entries/fonts/` with their licences, so the app works offline.
+
+## Borders
+
+- **Raised** (`--raised`): white on top/left, dark on bottom/right. For windows and things you can press.
+- **Sunken** (`--sunken`): the other way round. For fields, the todo list, the progress bar and the active taskbar button.
+
+## Layout
+
+- **From 900px wide:** desktop icons on the left, windows side by side. The notes window covers only the edge of the todos window.
+- **Narrower:** windows below each other, no icons.
+- **Taskbar:** always at the bottom. `todos.exe` and `notes.txt` go to their window. "Start", the desktop icons and the small title bar buttons are decoration.
+
+## Moving windows
+
+`src/entries/static/entries/windows.js` (no library) lets you drag a window by its title bar, from 900px wide. The browser remembers the positions. Double click on a title bar puts the window back. Without JavaScript the windows just stay in place.
+
+## Progress bar
+
+- 20 blocks = 100%. Each block is 14px wide with a 2px gap (narrower on small phones).
+- The view `home` counts the todos; the template draws the blocks. No JavaScript.
+- Notes don't count. The number is rounded down, so the bar is only full when every todo is done.
+
+## New pages
+
+Start with `{% extends "base.html" %}`: the desktop, messages and taskbar are already there. Put a `<section class="window">` with a `.titlebar` and a `.window__content` in the `content` block (copy one from `home.html`). Use `.btn` for buttons.

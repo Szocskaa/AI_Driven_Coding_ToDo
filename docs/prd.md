@@ -18,20 +18,21 @@ A personal, local web app where you and your friends each keep **notes** and **t
 Username + password; link between the two. Errors shown inline. After login → Home.
 
 ### 2. Home: the main screen (S3, S4, S6, later AI)
-Top to bottom:
-1. **Header:** app name, logged-in user, log out.
-2. **Capture bar:**
-   - One text field ("Add a note or todo…") + Add button. Enter submits.
-   - Toggle **Note / Todo** (default Todo).
-   - "More" reveals optional **due date and time** (todos) and a **body text area** (notes).
+A retro desktop with two windows and a taskbar (look: `docs/design.md`). Side by side on big screens, where they can be dragged; below each other on phones.
+
+1. **Window `todos.exe`,** top to bottom:
+   - Title, "X of Y done" and the **progress bar** (percentage of todos done).
+   - **Add form:** one text field + Add button. Enter submits. "More" reveals optional **due date and time** and **details**.
    - *Sprint 2:* a ✨ **Smart add** button (A1/A3) and a 🎤 **microphone** button (A2), only if AI is available.
-3. **Filter bar:** All · Open · Done (S4); *Sprint 2:* tag chips (F10).
-4. **Entry list,** newest first:
-   - **Todo:** checkbox/button to mark done, title, due date if set, tags, edit and delete actions.
-   - **Note:** title, first lines of the body, tags, edit and delete; **no** done control.
-   - **States:** *open* (normal), *done* (struck through, faded), *overdue* (open todo past its due date: highlighted, e.g. red date).
-   - **Empty state:** friendly message + hint to add the first entry.
-5. **Messages:** short success/error banners ("Entry added", "Entry deleted").
+   - **Filter bar:** All · Open · Done (S4); *Sprint 2:* tag chips (F10).
+   - **Todo list,** newest first: checkbox to mark done, title, due date if set, details, tags, edit and delete actions.
+   - **States:** *open* (normal), *done* (struck through, grey, "DONE" label), *overdue* (open todo past its due date: red date).
+2. **Window `notes.txt`:**
+   - **Add form:** title, optional text, Save button.
+   - **Note list,** newest first: title in bold, text, tags, edit and delete actions; **no** done control.
+3. **Empty state** in each window: friendly message + hint to add the first entry.
+4. **Messages:** short success/error banners ("Entry added", "Entry deleted").
+5. **Taskbar:** a button for each window and "X/Y done". With S7 also the logged-in user and log out.
 
 ### 3. Edit entry (S5)
 Same fields as capture, prefilled. Save / Cancel. **Delete** asks for confirmation on a separate confirm view (S5).
@@ -57,6 +58,8 @@ Templates use these class names so styles and code stay in sync. Flors may renam
 | Class | Used for |
 |---|---|
 | `.capture`, `.capture__field`, `.capture__more` | Capture bar |
+| `.desktop`, `.window`, `.titlebar`, `.window__content` | Desktop and windows |
+| `.taskbar`, `.taskbar__button`, `.taskbar__status` | Taskbar |
 | `.filters`, `.filters__item`, `.is-active` | Filter bar |
 | `.entry-list`, `.entry` | List and items |
 | `.entry--todo`, `.entry--note` | Kind |
