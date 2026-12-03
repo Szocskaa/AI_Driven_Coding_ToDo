@@ -41,8 +41,8 @@ Since you own the design, please also **review every pull request that changes a
 1. Áron adds you as a collaborator on the GitHub repo. Accept the invitation in the email from GitHub.
 2. Clone and create the virtual environment:
    ```bash
-   git clone <REPO_URL>
-   cd <repo-folder>
+   git clone https://github.com/Szocskaa/AI_Driven_Coding_ToDo.git
+   cd AI_Driven_Coding_ToDo
    python -m venv .venv
    .venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
    ```
