@@ -6,6 +6,7 @@ Context for AI coding agents (Claude Code, GitHub Copilot) working in this repo.
 Notes & Todos web app for a university course (BMAD method + AI-assisted coding). Team: Áron Juhász and Flors. Runs **locally only** and must work from a plain download: Python 3.11+ and `pip install -r requirements.txt`, nothing else.
 
 ## Read first
+- `docs/prd.md`: how the finished app works (screens, states, AI flows, CSS class names). Design and build toward this.
 - `docs/stories.md`: MVP stories, acceptance criteria, owners, status. Implement only the story you were asked for.
 - `docs/architecture.md`: stack, components, data model, AI design.
 - `docs/decisions.md`: team decisions. Do not contradict them; propose changes instead.
