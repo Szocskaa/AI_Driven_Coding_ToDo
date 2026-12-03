@@ -35,7 +35,9 @@
 - A test creates an entry and reads it back.
 
 **S2 Look and feel** (Flors)
-- Every page extends `base.html`: header with app name, main content area, area for success/error messages.
+- Every page extends `base.html`: desktop background, area for windows, area for success/error messages, taskbar.
+- Todos and notes have separate windows (`todos.exe`, `notes.txt`), each with its own add form and list.
+- On big screens the windows can be dragged and keep their place after a reload; on phones they are below each other.
 - One local CSS file (no CDN, works offline) defines colours, fonts, buttons and form fields; all pages use it.
 - Pages are readable and usable at phone width (375 px) and on a laptop.
 - An empty list shows a friendly "nothing here yet" message.
@@ -44,7 +46,7 @@
 - Moved here from S4, because the progress bar needs it:
   - Each todo has a button to mark it done (and to undo); it uses POST, not a link.
   - Done todos look visibly different (struck through, grey, "DONE" label).
-- Tests cover the progress bar and marking done/undone.
+- Tests cover the progress bar, marking done/undone and the two windows.
 
 **S3 Add and list** (Áron)
 - The start page shows a form to add an entry and, below it, all saved entries, newest first, with no extra click.
@@ -62,7 +64,7 @@
 - Tests cover edit and delete.
 
 **S6 Notes vs todos, due dates** (Áron)
-- When adding, the user chooses *note* or *todo*; notes have no done button.
+- When adding, the user chooses *note* or *todo* (since S2: by using the notes or the todos window); notes have no done button.
 - Todos can have an optional due date and time; overdue open todos are highlighted.
 - Existing entries become todos after the migration.
 - Tests cover both kinds, the optional due date and the overdue rule.

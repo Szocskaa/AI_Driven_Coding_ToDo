@@ -20,3 +20,5 @@ One line per decision: date, decision, why, who.
 - 2026-12-03: Visual style = retro 90s computer with a block progress bar (details in docs/design.md). Why: it is fun and different, and the bar shows progress at a glance. Who: the team.
 - 2026-12-03: The fonts (Pixelify Sans, IBM Plex Mono) are stored in the repo instead of loaded from Google Fonts. Why: the app must work offline; their licence (OFL) allows it. Who: Flors.
 - 2026-12-03: "Mark as done" moved from S4 to S2; S4 keeps only the filter. Why: the progress bar needs it to be useful. Who: Flors.
+- 2026-12-03: Visual style changed to a retro desktop with separate windows for todos and notes; the block progress bar stays. Why: todos and notes are easier to tell apart. Who: the team.
+- 2026-12-03: Windows can be dragged with a small script of our own (`windows.js`), so JavaScript is no longer only for voice recording. Why: it fits the desktop style, needs no library, and the app still works without it. Who: Flors.

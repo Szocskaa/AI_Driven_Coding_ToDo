@@ -79,16 +79,16 @@ def test_notes_have_no_checkbox_and_cannot_be_done(client):
     response = client.post(f"/entries/{note.pk}/toggle/")
 
     assert "ideas.txt" in html
-    assert "– paint the door" in html
+    assert "paint the door" in html
     assert 'class="entry__check"' not in html
     assert response.status_code == 404
 
 
-def test_page_uses_the_local_stylesheet_and_nothing_online(client):
+def test_page_uses_local_files_and_nothing_online(client):
     html = client.get("/").content.decode()
-    css_path = finders.find("entries/style.css")
 
-    assert "/static/entries/style.css" in html
     assert "http" not in html
-    with open(css_path, encoding="utf-8") as css_file:
-        assert "http" not in css_file.read()
+    for name in ["entries/style.css", "entries/windows.js"]:
+        assert f"/static/{name}" in html
+        with open(finders.find(name), encoding="utf-8") as static_file:
+            assert "http" not in static_file.read()

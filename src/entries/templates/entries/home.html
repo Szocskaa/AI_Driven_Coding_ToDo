@@ -1,75 +1,117 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="page-header">
-    <h1>My Notes & Todos</h1>
-    <span>{{ progress.done }} of {{ progress.total }} done</span>
-  </div>
+  <section class="window window--todos" id="todos-window" aria-label="Todos">
+    <header class="titlebar">
+      <p class="titlebar__name">todos.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <span class="titlebar__button" aria-hidden="true">□</span>
+      <span class="titlebar__button" aria-hidden="true">x</span>
+    </header>
 
-  <div class="progress">
-    <div class="progress__bar" role="progressbar" aria-label="Todos done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress.percent }}">
-      {% for block in progress.blocks %}<span class="progress__block"></span>{% endfor %}
+    <div class="window__content">
+      <div class="page-header">
+        <h1>My Todos</h1>
+        <span>{{ progress.done }} of {{ progress.total }} done</span>
+      </div>
+
+      <div class="progress">
+        <div class="progress__bar" role="progressbar" aria-label="Todos done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress.percent }}">
+          {% for block in progress.blocks %}<span class="progress__block"></span>{% endfor %}
+        </div>
+        <span class="progress__percent">{{ progress.percent }}%</span>
+      </div>
+
+      <form method="post" class="capture" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="kind" value="todo">
+        <label for="{{ todo_form.title.id_for_label }}" class="visually-hidden">{{ todo_form.title.label }}</label>
+        {{ todo_form.title }}
+        <button type="submit" class="btn btn--primary">Add</button>
+        {% for error in todo_form.title.errors %}
+          <p class="field-error">{{ error }}</p>
+        {% endfor %}
+
+        <details class="capture__more"{% if todo_form.body.value or todo_form.due_at.value or todo_form.errors %} open{% endif %}>
+          <summary>More</summary>
+          <p>
+            <label for="{{ todo_form.due_at.id_for_label }}">{{ todo_form.due_at.label }}</label>
+            {{ todo_form.due_at }}
+            {% for error in todo_form.due_at.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </p>
+          <p>
+            <label for="{{ todo_form.body.id_for_label }}">{{ todo_form.body.label }}</label>
+            {{ todo_form.body }}
+          </p>
+        </details>
+      </form>
+
+      {% if todos %}
+        <ul class="entry-list">
+          {% for todo in todos %}
+            <li class="entry entry--todo{% if todo.done %} entry--done{% endif %}{% if todo.is_overdue %} entry--overdue{% endif %}">
+              <form method="post" action="{% url 'entries:toggle_done' todo.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="entry__check" role="checkbox" aria-checked="{{ todo.done|yesno:'true,false' }}" aria-label="Done: {{ todo.title }}">{% if todo.done %}✓{% endif %}</button>
+              </form>
+              <div class="entry__content">
+                <span class="entry__title">{{ todo.title }}</span>
+                {% if todo.due_at %}
+                  <span class="entry__meta">due {{ todo.due_at|date:"j M Y, H:i" }}{% if todo.is_overdue %} (overdue){% endif %}</span>
+                {% endif %}
+                {% if todo.body %}
+                  <p class="entry__body">{{ todo.body|truncatewords:30|linebreaksbr }}</p>
+                {% endif %}
+              </div>
+              {% if todo.done %}<span class="entry__done-label">DONE</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">Nothing here yet. Add your first todo above.</p>
+      {% endif %}
     </div>
-    <span class="progress__percent">{{ progress.percent }}%</span>
-  </div>
+  </section>
 
-  <form method="post" class="capture" novalidate>
-    {% csrf_token %}
-    <fieldset class="capture__kind">
-      <legend class="visually-hidden">{{ form.kind.label }}</legend>
-      {% for choice in form.kind %}{{ choice.tag }} <label for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>{% endfor %}
-    </fieldset>
+  <section class="window window--notes" id="notes-window" aria-label="Notes">
+    <header class="titlebar">
+      <h2 class="titlebar__name">notes.txt</h2>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <span class="titlebar__button" aria-hidden="true">x</span>
+    </header>
 
-    <label for="{{ form.title.id_for_label }}" class="visually-hidden">{{ form.title.label }}</label>
-    {{ form.title }}
-    <button type="submit" class="btn btn--primary">Add</button>
-    {% for error in form.title.errors %}
-      <p class="field-error">{{ error }}</p>
-    {% endfor %}
+    <div class="window__content">
+      <form method="post" class="capture" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="kind" value="note">
+        <label for="{{ note_form.title.id_for_label }}" class="visually-hidden">{{ note_form.title.label }}</label>
+        {{ note_form.title }}
+        <button type="submit" class="btn btn--primary">Save</button>
+        {% for error in note_form.title.errors %}
+          <p class="field-error">{{ error }}</p>
+        {% endfor %}
+        <label for="{{ note_form.body.id_for_label }}" class="visually-hidden">{{ note_form.body.label }}</label>
+        {{ note_form.body }}
+      </form>
 
-    <details class="capture__more"{% if form.body.value or form.due_at.value or form.errors %} open{% endif %}>
-      <summary>More</summary>
-      <p>
-        <label for="{{ form.due_at.id_for_label }}">{{ form.due_at.label }} (todos)</label>
-        {{ form.due_at }}
-        {% for error in form.due_at.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-      </p>
-      <p>
-        <label for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
-        {{ form.body }}
-      </p>
-    </details>
-  </form>
+      {% if notes %}
+        <ul class="entry-list">
+          {% for note in notes %}
+            <li class="entry entry--note">
+              <h3 class="entry__title">{{ note.title }}.txt</h3>
+              {% if note.body %}<p class="entry__body">{{ note.body|linebreaksbr }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">No notes yet. Write your first one above.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
 
-  {% if entries %}
-    <ul class="entry-list">
-      {% for entry in entries %}
-        <li class="entry entry--{{ entry.kind }}{% if entry.is_todo and entry.done %} entry--done{% endif %}{% if entry.is_overdue %} entry--overdue{% endif %}">
-          {% if entry.is_todo %}
-            <form method="post" action="{% url 'entries:toggle_done' entry.pk %}">
-              {% csrf_token %}
-              <button type="submit" class="entry__check" role="checkbox" aria-checked="{{ entry.done|yesno:'true,false' }}" aria-label="Done: {{ entry.title }}">{% if entry.done %}✓{% endif %}</button>
-            </form>
-            <div class="entry__content">
-              <span class="entry__title">{{ entry.title }}</span>
-              {% if entry.done %}<span class="entry__done-label">DONE</span>{% endif %}
-              {% if entry.due_at %}
-                <span class="entry__meta">due {{ entry.due_at|date:"j M Y, H:i" }}{% if entry.is_overdue %} (overdue){% endif %}</span>
-              {% endif %}
-              {% if entry.body %}
-                <p class="entry__body">{{ entry.body|truncatewords:30|linebreaksbr }}</p>
-              {% endif %}
-            </div>
-          {% else %}
-            <div class="entry__content">
-              <span class="entry__title">{{ entry.title }}.txt</span>
-              {% if entry.body %}<span class="entry__body">– {{ entry.body|truncatewords:30|linebreaksbr }}</span>{% endif %}
-            </div>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty-state">Nothing here yet. Add your first note or todo above.</p>
-  {% endif %}
+{% block taskbar %}
+  <a class="taskbar__button is-active" href="#todos-window">todos.exe</a>
+  <a class="taskbar__button" href="#notes-window">notes.txt</a>
+  <span class="taskbar__status">{{ progress.done }}/{{ progress.total }} done</span>
 {% endblock %}

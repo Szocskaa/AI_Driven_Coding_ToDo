@@ -7,25 +7,31 @@
   <link rel="stylesheet" href="{% static 'entries/style.css' %}">
 </head>
 <body>
-  <div class="window">
-    <header class="titlebar">
-      <a class="titlebar__name" href="{% url 'entries:home' %}">notes_todos.exe</a>
-      {# Decoration only: these two do nothing. #}
-      <span class="titlebar__button" aria-hidden="true">_</span>
-      <span class="titlebar__button" aria-hidden="true">x</span>
-    </header>
+  <main class="desktop">
+    {# Decoration only: the icons do nothing. #}
+    <div class="desktop__icons" aria-hidden="true">
+      <div class="icon"><div class="icon__folder"></div>backlog</div>
+      <div class="icon"><div class="icon__folder"></div>docs</div>
+      <div class="icon"><div class="icon__file"></div>retro.md</div>
+    </div>
 
-    <main class="window__content">
-      {% if messages %}
-        <ul class="messages">
-          {% for message in messages %}
-            <li class="message {{ message.tags }}">{{ message }}</li>
-          {% endfor %}
-        </ul>
-      {% endif %}
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
 
-      {% block content %}{% endblock %}
-    </main>
-  </div>
+    {# Each page puts its windows here. #}
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="taskbar" aria-label="Windows">
+    <span class="taskbar__button taskbar__button--start" aria-hidden="true">Start</span>
+    {% block taskbar %}{% endblock %}
+  </nav>
+
+  <script src="{% static 'entries/windows.js' %}"></script>
 </body>
 </html>

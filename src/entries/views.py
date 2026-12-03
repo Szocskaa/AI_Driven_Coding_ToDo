@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from .forms import EntryForm
+from .forms import NoteForm, TodoForm
 from .models import Entry
 
 PROGRESS_BLOCKS = 20  # number of blocks in a full (100%) progress bar
@@ -31,20 +31,33 @@ def get_progress():
 
 
 def home(request):
-    """Start page: progress bar, capture form, then all saved entries (newest first)."""
+    """Start page: one window for the todos and one for the notes (newest first)."""
+    # Both forms are on the same page; auto_id keeps their HTML ids different.
+    todo_form = TodoForm(auto_id="todo_%s")
+    note_form = NoteForm(auto_id="note_%s")
+
     if request.method == "POST":
-        form = EntryForm(request.POST)
+        # The notes form sends a hidden field kind=note. Anything else is a todo.
+        if request.POST.get("kind") == Entry.Kind.NOTE:
+            form = note_form = NoteForm(request.POST, auto_id="note_%s")
+        else:
+            form = todo_form = TodoForm(request.POST, auto_id="todo_%s")
+
         if form.is_valid():
             form.save()
             messages.success(request, "Entry added.")
             return redirect("entries:home")  # redirect so a reload doesn't add it twice
-    else:
-        form = EntryForm()
 
     return render(
         request,
         "entries/home.html",
-        {"form": form, "entries": Entry.objects.all(), "progress": get_progress()},
+        {
+            "todo_form": todo_form,
+            "note_form": note_form,
+            "todos": Entry.objects.filter(kind=Entry.Kind.TODO),
+            "notes": Entry.objects.filter(kind=Entry.Kind.NOTE),
+            "progress": get_progress(),
+        },
     )
 
 
