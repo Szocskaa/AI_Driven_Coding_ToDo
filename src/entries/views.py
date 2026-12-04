@@ -11,7 +11,7 @@ from django.views.decorators.http import require_POST
 from ai import llm, speech
 
 from .forms import BrainDumpFormSet, NoteForm, ProposalForm, TodoForm
-from .models import Entry
+from .models import TRASH_DAYS, Entry
 
 PROGRESS_BLOCKS = 20  # number of blocks in a full (100%) progress bar
 
@@ -40,14 +40,19 @@ def get_status(request):
     return status if status in ("open", "done") else "all"
 
 
+def get_home_url(request):
+    """The address of the start page with the chosen filter."""
+    return f"{reverse('entries:home')}?status={get_status(request)}"
+
+
 def redirect_home(request):
     """Go back to the start page and keep the chosen filter."""
-    return redirect(f"{reverse('entries:home')}?status={get_status(request)}")
+    return redirect(get_home_url(request))
 
 
 def get_progress(user):
     """Count the user's todos and work out how full the progress bar is."""
-    todos = user.entries.filter(kind=Entry.Kind.TODO)
+    todos = user.entries.active().filter(kind=Entry.Kind.TODO)
     total = todos.count()
     done = todos.filter(done=True).count()
 
@@ -81,7 +86,7 @@ def render_home(
     todo_form = todo_form or TodoForm(auto_id="todo_%s")
     note_form = note_form or NoteForm(auto_id="note_%s")
 
-    todos = request.user.entries.filter(kind=Entry.Kind.TODO)
+    todos = request.user.entries.active().filter(kind=Entry.Kind.TODO)
     status = get_status(request)
     if status != "all":
         todos = todos.filter(done=(status == "done"))
@@ -94,7 +99,7 @@ def render_home(
             "note_form": note_form,
             "todos": todos,
             "status": status,
-            "notes": request.user.entries.filter(kind=Entry.Kind.NOTE),
+            "notes": request.user.entries.active().filter(kind=Entry.Kind.NOTE),
             "progress": get_progress(request.user),
             "ai_available": llm.is_available(),
             "voice_available": speech.is_available(),
@@ -108,6 +113,8 @@ def render_home(
 
 def home(request):
     """Start page: one window for the todos and one for the notes (newest first)."""
+    request.user.entries.expired().delete()
+
     if request.method == "POST":
         # The notes form sends a hidden field kind=note. Anything else is a todo.
         if request.POST.get("kind") == Entry.Kind.NOTE:
@@ -221,7 +228,7 @@ def transcribe(request):
 def toggle_done(request, pk):
     """Mark an open todo as done, or a done todo as open again."""
     # Only looks in the user's own todos: notes and other people's todos give a 404.
-    todo = get_object_or_404(request.user.entries, pk=pk, kind=Entry.Kind.TODO)
+    todo = get_object_or_404(request.user.entries.active(), pk=pk, kind=Entry.Kind.TODO)
     todo.done = not todo.done
     todo.save()
     return redirect_home(request)
@@ -229,7 +236,7 @@ def toggle_done(request, pk):
 
 def edit_entry(request, pk):
     """Show a todo or note in a form with its current values, and save the changes."""
-    entry = get_object_or_404(request.user.entries, pk=pk)
+    entry = get_object_or_404(request.user.entries.active(), pk=pk)
     form_class = TodoForm if entry.is_todo else NoteForm
 
     if request.method == "POST":
@@ -249,16 +256,84 @@ def edit_entry(request, pk):
 
 
 def delete_entry(request, pk):
-    """Ask for confirmation (GET), then delete the entry (POST)."""
-    entry = get_object_or_404(request.user.entries, pk=pk)
+    """Ask for confirmation (GET), then move the entry to the trash (POST)."""
+    entry = get_object_or_404(request.user.entries.active(), pk=pk)
 
     if request.method == "POST":
-        entry.delete()
-        messages.success(request, "Entry deleted.")
+        entry.deleted_at = timezone.now()  # it stays in the database
+        entry.save()
+        messages.success(request, "Entry moved to the trash.")
         return redirect_home(request)
 
     return render(
         request,
         "entries/delete.html",
-        {"entry": entry, "status": get_status(request)},
+        {
+            "question": f"Delete this {entry.kind}?",
+            "name": entry.title,
+            "warning": f"It stays in the trash for {TRASH_DAYS} days.",
+            "cancel_url": get_home_url(request),
+        },
+    )
+
+
+def trash(request):
+    """Show the deleted entries, the last deleted one first."""
+    request.user.entries.expired().delete()
+    return render(
+        request,
+        "entries/trash.html",
+        {"entries": request.user.entries.in_trash(), "trash_days": TRASH_DAYS},
+    )
+
+
+@require_POST
+def restore_entry(request, pk):
+    """Take an entry out of the trash: it goes back to its own window."""
+    entry = get_object_or_404(request.user.entries.in_trash(), pk=pk)
+    entry.deleted_at = None
+    entry.save()
+    messages.success(request, "Entry restored.")
+    return redirect("entries:trash")
+
+
+def delete_forever(request, pk):
+    """Ask for confirmation (GET), then really delete an entry in the trash (POST)."""
+    entry = get_object_or_404(request.user.entries.in_trash(), pk=pk)
+
+    if request.method == "POST":
+        entry.delete()
+        messages.success(request, "Entry deleted forever.")
+        return redirect("entries:trash")
+
+    return render(
+        request,
+        "entries/delete.html",
+        {
+            "question": f"Delete this {entry.kind} forever?",
+            "name": entry.title,
+            "warning": "This cannot be undone.",
+            "cancel_url": reverse("entries:trash"),
+        },
+    )
+
+
+def empty_trash(request):
+    """Ask for confirmation (GET), then really delete everything in the trash (POST)."""
+    entries = request.user.entries.in_trash()
+
+    if request.method == "POST":
+        entries.delete()
+        messages.success(request, "The trash is empty.")
+        return redirect("entries:trash")
+
+    return render(
+        request,
+        "entries/delete.html",
+        {
+            "question": "Empty the trash?",
+            "name": f"Entries in the trash: {entries.count()}",
+            "warning": "They are deleted forever. This cannot be undone.",
+            "cancel_url": reverse("entries:trash"),
+        },
     )

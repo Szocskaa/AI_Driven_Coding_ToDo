@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Delete {{ entry.kind }}{% endblock %}
+{% block title %}{{ question }}{% endblock %}
 
 {% block content %}
   <section class="window window--dialog" id="delete-window" aria-label="Delete">
@@ -11,13 +11,13 @@
     </header>
 
     <div class="window__content dialog">
-      <h1>Delete this {{ entry.kind }}?</h1>
-      <p><strong>{{ entry.title }}</strong></p>
-      <p>This cannot be undone.</p>
+      <h1>{{ question }}</h1>
+      <p><strong>{{ name }}</strong></p>
+      <p>{{ warning }}</p>
 
       <form method="post" class="dialog__buttons">
         {% csrf_token %}
-        <a class="btn" href="{% url 'entries:home' %}?status={{ status }}">Cancel</a>
+        <a class="btn" href="{{ cancel_url }}">Cancel</a>
         <button type="submit" class="btn btn--danger">Delete</button>
       </form>
     </div>

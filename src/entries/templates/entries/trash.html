@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Trash{% endblock %}
+
+{% block content %}
+  <section class="window window--dialog window--trash" id="trash-window" aria-label="Trash">
+    <header class="titlebar">
+      <p class="titlebar__name">trash.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <a class="titlebar__button" href="{% url 'entries:home' %}" aria-label="Close the trash" title="Close">x</a>
+    </header>
+
+    <div class="window__content dialog">
+      <h1>Trash</h1>
+      <p>Entries are deleted forever after {{ trash_days }} days.</p>
+
+      {% if entries %}
+        <table class="trash">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Deleted</th>
+              <th><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in entries %}
+              <tr>
+                <td class="trash__name">{{ entry.title }}</td>
+                <td>{{ entry.kind }}</td>
+                <td>
+                  {{ entry.deleted_at|date:"j M Y" }}
+                  <span class="trash__days">{{ entry.trash_days_left }} day{{ entry.trash_days_left|pluralize }} left</span>
+                </td>
+                <td>
+                  <form method="post" action="{% url 'entries:restore_entry' entry.pk %}" class="trash__actions">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn--small" aria-label="Restore {{ entry.title }}">Restore</button>
+                    <a class="btn btn--small btn--danger" href="{% url 'entries:delete_forever' entry.pk %}" aria-label="Delete {{ entry.title }} forever">Delete</a>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="dialog__buttons">
+          <a class="btn btn--danger" href="{% url 'entries:empty_trash' %}">Empty trash</a>
+        </div>
+      {% else %}
+        <p class="empty-state">The trash is empty.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block taskbar %}
+  <a class="taskbar__button" href="{% url 'entries:home' %}#todos-window">todos.exe</a>
+  <a class="taskbar__button is-active" href="#trash-window">trash.exe</a>
+{% endblock %}

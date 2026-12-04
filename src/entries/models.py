@@ -1,6 +1,25 @@
+from datetime import timedelta
+
 from django.conf import settings
 from django.db import models
 from django.utils import dateformat, timezone
+
+
+TRASH_DAYS = 30  # entries stay this long in the trash
+
+
+class EntryQuerySet(models.QuerySet):
+    """Shortcuts for lists of entries, e.g. user.entries.active()."""
+
+    def active(self):
+        return self.filter(deleted_at=None)
+
+    def in_trash(self):
+        return self.exclude(deleted_at=None).order_by("-deleted_at")  # last deleted first
+
+    def expired(self):
+        """Entries that were in the trash for too long."""
+        return self.filter(deleted_at__lte=timezone.now() - timedelta(days=TRASH_DAYS))
 
 
 class Entry(models.Model):
@@ -24,6 +43,9 @@ class Entry(models.Model):
     due_at = models.DateTimeField(null=True, blank=True)  # todos only
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    deleted_at = models.DateTimeField(null=True, blank=True)  # empty = not in the trash
+
+    objects = EntryQuerySet.as_manager()
 
     class Meta:
         ordering = ["-created_at", "-id"]  # newest first
@@ -45,6 +67,11 @@ class Entry(models.Model):
             and self.due_at is not None
             and self.due_at < timezone.now()
         )
+
+    @property
+    def trash_days_left(self):
+        """Days until an entry in the trash is deleted forever."""
+        return TRASH_DAYS - (timezone.now() - self.deleted_at).days
 
     @property
     def due_label(self):

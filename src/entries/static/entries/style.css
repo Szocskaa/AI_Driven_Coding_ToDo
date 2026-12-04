@@ -47,6 +47,7 @@
   --text-icon: #1a1033;
   --text-done: #555555;
   --error: #a00000;
+  --red: #b91c1c;
 
   /* Border colours in the order top, right, bottom, left. */
   --raised: var(--white) var(--shadow) var(--shadow) var(--white);
@@ -106,6 +107,7 @@ body {
   color: var(--text-icon);
   font-size: 12px;
   text-align: center;
+  text-decoration: none; /* the trash is a link */
 }
 
 .icon__folder {
@@ -221,6 +223,10 @@ body {
   background: var(--purple);
 }
 
+.window--trash .titlebar {
+  background: var(--shadow);
+}
+
 .titlebar__name {
   margin: 0 auto 0 0; /* pushes the buttons to the right */
   font-size: 18px;
@@ -237,6 +243,7 @@ body {
   color: var(--text);
   line-height: 16px;
   text-align: center;
+  text-decoration: none;
 }
 
 .window__content {
@@ -439,6 +446,47 @@ textarea {
 
 .dialog__buttons .btn--danger {
   margin-left: auto; /* away from the other buttons */
+}
+
+/* ---------- Trash window ---------- */
+
+.trash {
+  width: 100%;
+  background: var(--white);
+  border: 3px solid;
+  border-color: var(--sunken);
+  border-collapse: collapse;
+}
+
+.trash th,
+.trash td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.trash tbody tr {
+  border-top: 1px dotted var(--shadow);
+}
+
+.trash__name {
+  overflow-wrap: anywhere; /* long words never break the layout */
+}
+
+.trash__days {
+  display: block;
+  color: var(--text-done);
+  font-size: 14px;
+}
+
+.trash__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.window--trash .btn--danger {
+  color: var(--red);
 }
 
 /* ---------- Messages ---------- */
@@ -699,7 +747,10 @@ textarea {
 }
 
 .start__menu .btn {
+  display: block;
   width: 100%;
+  margin-top: 8px;
+  text-align: center;
   padding: 4px 8px;
 }
 
@@ -727,6 +778,26 @@ textarea {
   .entry__done-label {
     order: 1; /* after the buttons... */
     margin: 0 50% 0 32px; /* ...and too wide for that line, so below the title */
+  }
+
+  /* Every row of the trash becomes a small block: the name, then the rest. */
+  .trash thead {
+    display: none;
+  }
+
+  .trash tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 4px 0;
+  }
+
+  .trash td {
+    padding: 4px 8px;
+  }
+
+  .trash__name {
+    width: 100%;
+    font-weight: bold;
   }
 
   /* todos.exe already shows "X of Y done"; this leaves room for the buttons. */
@@ -777,6 +848,10 @@ textarea {
     flex: 1;
     max-width: 520px;
     margin-left: 0;
+  }
+
+  .window--trash {
+    max-width: 700px;
   }
 
   .titlebar {
