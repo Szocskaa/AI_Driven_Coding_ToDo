@@ -27,3 +27,4 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: S5 merged into main without a recorded review, like S2 and S4. Why: to keep the work moving; Áron can still review it on GitHub. Who: Flors.
 - 2026-12-04: Entries from before accounts existed go to the first person who signs up. Why: nobody loses their data. Who: proposed by the AI, to be confirmed by the team in the S7 review.
 - 2026-12-04: Every page needs a login by default (Django's `LoginRequiredMiddleware`); log out is in the Start menu. Why: new pages can't be left open by mistake, and the taskbar still fits on a phone. Who: proposed by the AI, to be confirmed by the team in the S7 review.
+- 2026-12-04: No password rules: simple passwords are allowed. Why: the app only runs on our own computers, so easy sign-up matters more; passwords are still stored hashed. Who: Flors.

@@ -45,6 +45,7 @@ Run the automated tests from the repo root with `pytest`.
 | Criterion | How it was checked | Result |
 |---|---|---|
 | Sign up, log in and log out work; mistakes show an error | `test_accounts.py`, Chrome | pass |
+| Simple passwords such as "123" are allowed | `test_accounts.py` | pass |
 | Pages look like the rest of the app | Screenshots in Chrome: log in, sign up and Start menu at 1200 px, Start menu at 375 px | pass |
 | Logged-out visitors are sent to the login page | `test_accounts.py` | pass |
 | Users only see and change their own entries; others give 404 | `test_accounts.py` | pass |

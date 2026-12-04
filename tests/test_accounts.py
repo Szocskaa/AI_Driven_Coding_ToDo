@@ -37,13 +37,19 @@ def test_signup_creates_the_account_and_logs_in(visitor, django_user_model):
 
 @pytest.mark.parametrize(
     "change",
-    [{"password2": "different-95"}, {"password1": "123", "password2": "123"}, {"username": "flors"}],
+    [{"password2": "different-95"}, {"password1": "", "password2": ""}, {"username": "flors"}],
 )
 def test_bad_signup_shows_an_error_and_creates_nothing(visitor, user, django_user_model, change):
     response = visitor.post("/signup/", {**SIGNUP, **change})
 
     assert "field-error" in response.content.decode()
     assert django_user_model.objects.count() == 1  # only the user from the fixture
+
+
+def test_simple_passwords_are_allowed(visitor, django_user_model):
+    visitor.post("/signup/", {"username": "newbie", "password1": "123", "password2": "123"})
+
+    assert django_user_model.objects.get().check_password("123")
 
 
 def test_login_and_logout(visitor, user):

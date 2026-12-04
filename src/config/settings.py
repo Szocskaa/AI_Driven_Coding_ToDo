@@ -68,12 +68,9 @@ DATABASES = {
     }
 }
 
-AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
-]
+# Local-only app: simple passwords are fine, so there are no password rules.
+# Passwords are still stored hashed, never as plain text.
+AUTH_PASSWORD_VALIDATORS = []
 
 LOGIN_URL = "entries:login"
 LOGIN_REDIRECT_URL = "entries:home"
