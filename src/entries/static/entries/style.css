@@ -333,57 +333,6 @@ textarea {
   margin: 8px 0;
 }
 
-/* ---------- AI suggestion (A1) - first version by Áron, Flors to restyle ---------- */
-
-.btn--smart {
-  background: var(--yellow);
-}
-
-.btn--ghost {
-  text-decoration: none;
-}
-
-.proposal {
-  margin-bottom: 20px;
-  padding: 12px;
-  background: var(--cream);
-  border: 3px dashed var(--navy);
-}
-
-.proposal__heading {
-  margin: 0 0 4px;
-  font-family: var(--font-title);
-}
-
-.proposal__original {
-  margin: 0 0 8px;
-  color: var(--text-done);
-  font-style: italic;
-}
-
-.proposal__field {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  margin: 6px 0;
-}
-
-.proposal__field label {
-  min-width: 4.5em;
-}
-
-.proposal__field input[type="text"],
-.proposal__field textarea {
-  flex: 1;
-}
-
-.proposal__actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
 /* ---------- Messages ---------- */
 
 .messages {
@@ -641,4 +590,55 @@ textarea {
   .taskbar__status {
     padding: 3px 8px;
   }
+}
+
+/* ---------- AI suggestion (A1) - first version by Áron, Flors to restyle ---------- */
+
+.btn--smart {
+  background: var(--yellow);
+}
+
+.btn--ghost {
+  text-decoration: none;
+}
+
+.proposal {
+  margin-bottom: 20px;
+  padding: 12px;
+  background: var(--cream);
+  border: 3px dashed var(--navy);
+}
+
+.proposal__heading {
+  margin: 0 0 4px;
+  font-family: var(--font-title);
+}
+
+.proposal__original {
+  margin: 0 0 8px;
+  color: var(--text-done);
+  font-style: italic;
+}
+
+.proposal__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 6px 0;
+}
+
+.proposal__field label {
+  min-width: 4.5em;
+}
+
+.proposal__field input[type="text"],
+.proposal__field textarea {
+  flex: 1;
+}
+
+.proposal__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
 }
