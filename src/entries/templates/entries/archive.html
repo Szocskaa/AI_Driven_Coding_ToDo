@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Archive{% endblock %}
+
+{% block content %}
+  <section class="window window--dialog window--archive" id="archive-window" aria-label="Archive">
+    <header class="titlebar">
+      <p class="titlebar__name">archive.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <a class="titlebar__button" href="{% url 'entries:home' %}" aria-label="Close the archive" title="Close">x</a>
+    </header>
+
+    <div class="window__content dialog">
+      <h1>Archive</h1>
+      {% if archive_days %}
+        <p>Done todos move here after {{ archive_days }} days.</p>
+      {% else %}
+        <p>Done todos stay in todos.exe. You can change this in the settings.</p>
+      {% endif %}
+
+      {% if todos %}
+        <ul class="entry-list">
+          {% for todo in todos %}
+            <li class="entry">
+              <span class="entry__done-label">DONE</span>
+              <div class="entry__content">
+                <span class="entry__title">{{ todo.title }}</span>
+                <span class="entry__hint">done {{ todo.done_at|date:"j M" }}</span>
+              </div>
+              <form method="post" action="{% url 'entries:toggle_done' todo.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--small" aria-label="Reopen {{ todo.title }}">Reopen</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">The archive is empty.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block taskbar %}
+  <a class="taskbar__button" href="{% url 'entries:home' %}#todos-window">todos.exe</a>
+  <a class="taskbar__button is-active" href="#archive-window">archive.exe</a>
+{% endblock %}

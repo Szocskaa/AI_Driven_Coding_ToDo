@@ -12,11 +12,13 @@ The app looks like an old computer desktop with three program windows: `todos.ex
 | `--purple` | `#7c3aed` | Title bar of `assistant.exe` |
 | `--blue` | `#2563eb` | Title bar of `notes.txt` |
 | `--cream` | `#fffbe0` | Notes window, like a notepad |
-| `--yellow` | `#fde047` | Backlog folder, due labels, Smart add button |
+| `--yellow` | `#fde047` | Due labels, Smart add button |
 | `--green` | `#86efac` | Archive folder |
 | `--green-light`, `--green-dark` | `#bbf7d0`, `#14532d` | DONE label |
 | `--paper-line` | `#b8ad7a` | Border of the note cards |
-| `--navy` | `#000080` | Progress blocks, checked boxes |
+| `--green-bar` | `#16a34a` | Title bar of `archive.exe` |
+| `--night` | `#1b1440` | Desktop background at night |
+| `--navy` | `#000080` | Progress blocks, checked boxes, title bar of `settings.exe` |
 | `--white` | `#ffffff` | Boxes and fields, light edge of borders |
 | `--shadow` | `#404040` | Dark edge of borders, title bar of `trash.exe` |
 | `--text-icon` | `#1a1033` | Names of the desktop icons |
@@ -38,9 +40,9 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 ## Layout
 
-- **From 900px wide:** desktop icons on the left, then `todos.exe`, then `assistant.exe` above `notes.txt`. The right column covers only the edge of `todos.exe`.
+- **From 900px wide:** desktop icons on the left, then `todos.exe`, then `assistant.exe` above `notes.txt`. The windows share the full width and do not cover each other until you drag them.
 - **Narrower:** windows below each other, no icons.
-- **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name, "Trash" and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration, except the trash icon and the x of `trash.exe`.
+- **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name, "Archive", "Settings", "Trash" and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration, except the archive, settings and trash icons and the x in their windows.
 
 ## Moving windows
 
@@ -50,15 +52,21 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 The snowman (`snowman.html`), gear and trash can are small pixel SVGs; the folders and the calendar are only CSS. The microphone (`mic_button.html`) is a normal line icon on purpose. The red circle on the trash shows how many entries are in it.
 
-## Trash window
+## Archive, settings and trash windows
 
-`trash.exe` is a page of its own, like `edit.exe`. Up to 600px wide, every table row becomes a small block: the name on top, the rest below.
+`archive.exe`, `settings.exe` and `trash.exe` are pages of their own, like `edit.exe`. In `settings.exe`, a `<fieldset class="group">` draws the line around each group.
+
+In the trash: up to 600px wide, every table row becomes a small block: the name on top, the rest below.
+
+## Night
+
+With the night setting, `<body>` gets the class `night`. The background becomes dark blue with the same dots as by day, only softer. The names of the icons become white.
 
 ## Progress bar
 
 - 20 blocks = 100%. Each block is 14px wide with a 2px gap (narrower on small phones).
 - The view `home` counts the todos; the template draws the blocks. No JavaScript.
-- Notes don't count. The number is rounded down, so the bar is only full when every todo is done.
+- Notes and archived todos don't count. The number is rounded down, so the bar is only full when every todo is done.
 
 ## New pages
 

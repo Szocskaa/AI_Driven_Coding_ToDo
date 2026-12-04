@@ -10,8 +10,8 @@ from django.views.decorators.http import require_POST
 
 from ai import llm, speech
 
-from .forms import BrainDumpFormSet, NoteForm, ProposalForm, TodoForm
-from .models import TRASH_DAYS, Entry
+from .forms import BrainDumpFormSet, NoteForm, ProposalForm, SettingsForm, TodoForm
+from .models import Entry, UserSettings
 
 PROGRESS_BLOCKS = 20  # number of blocks in a full (100%) progress bar
 
@@ -50,9 +50,18 @@ def redirect_home(request):
     return redirect(get_home_url(request))
 
 
-def get_progress(user):
-    """Count the user's todos and work out how full the progress bar is."""
-    todos = user.entries.active().filter(kind=Entry.Kind.TODO)
+def get_settings(user):
+    """The user's saved settings, or the default ones if nothing was saved yet."""
+    return UserSettings.objects.filter(user=user).first() or UserSettings(user=user)
+
+
+def get_days_left(since, days):
+    """How many of these days are left, counted from the date `since`."""
+    return days - (timezone.now() - since).days
+
+
+def get_progress(todos):
+    """Count the todos and work out how full the progress bar is."""
     total = todos.count()
     done = todos.filter(done=True).count()
 
@@ -86,10 +95,16 @@ def render_home(
     todo_form = todo_form or TodoForm(auto_id="todo_%s")
     note_form = note_form or NoteForm(auto_id="note_%s")
 
-    todos = request.user.entries.active().filter(kind=Entry.Kind.TODO)
+    archive_days = get_settings(request.user).archive_days
+    todos = request.user.entries.current_todos(archive_days)
+    progress = get_progress(todos)  # counts all of them, whatever the filter
+
     status = get_status(request)
     if status != "all":
         todos = todos.filter(done=(status == "done"))
+    for todo in todos:
+        if todo.done and archive_days:  # 0 = never
+            todo.days_left = get_days_left(todo.done_at, archive_days)
 
     return render(
         request,
@@ -100,7 +115,7 @@ def render_home(
             "todos": todos,
             "status": status,
             "notes": request.user.entries.active().filter(kind=Entry.Kind.NOTE),
-            "progress": get_progress(request.user),
+            "progress": progress,
             "ai_available": llm.is_available(),
             "voice_available": speech.is_available(),
             "proposal": proposal,
@@ -113,7 +128,7 @@ def render_home(
 
 def home(request):
     """Start page: one window for the todos and one for the notes (newest first)."""
-    request.user.entries.expired().delete()
+    request.user.entries.expired(get_settings(request.user).trash_days).delete()
 
     if request.method == "POST":
         # The notes form sends a hidden field kind=note. Anything else is a todo.
@@ -271,7 +286,7 @@ def delete_entry(request, pk):
         {
             "question": f"Delete this {entry.kind}?",
             "name": entry.title,
-            "warning": f"It stays in the trash for {TRASH_DAYS} days.",
+            "warning": f"It stays in the trash for {get_settings(request.user).trash_days} days.",
             "cancel_url": get_home_url(request),
         },
     )
@@ -279,11 +294,14 @@ def delete_entry(request, pk):
 
 def trash(request):
     """Show the deleted entries, the last deleted one first."""
-    request.user.entries.expired().delete()
+    trash_days = get_settings(request.user).trash_days
+    request.user.entries.expired(trash_days).delete()
+
+    entries = request.user.entries.in_trash()
+    for entry in entries:
+        entry.days_left = get_days_left(entry.deleted_at, trash_days)
     return render(
-        request,
-        "entries/trash.html",
-        {"entries": request.user.entries.in_trash(), "trash_days": TRASH_DAYS},
+        request, "entries/trash.html", {"entries": entries, "trash_days": trash_days}
     )
 
 
@@ -337,3 +355,23 @@ def empty_trash(request):
             "cancel_url": reverse("entries:trash"),
         },
     )
+
+
+def archive(request):
+    """Show the todos that were done some days ago, the last done one first."""
+    archive_days = get_settings(request.user).archive_days
+    return render(
+        request,
+        "entries/archive.html",
+        {"todos": request.user.entries.archived(archive_days), "archive_days": archive_days},
+    )
+
+
+def edit_settings(request):
+    """Show the user's settings (GET) and save them (POST)."""
+    form = SettingsForm(request.POST or None, instance=get_settings(request.user))
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Settings saved.")
+        return redirect("entries:home")
+    return render(request, "entries/settings.html", {"form": form})

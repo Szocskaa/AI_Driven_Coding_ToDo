@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+  <section class="window window--dialog window--settings" id="settings-window" aria-label="Settings">
+    <header class="titlebar">
+      <p class="titlebar__name">settings.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <a class="titlebar__button" href="{% url 'entries:home' %}" aria-label="Close the settings" title="Close">x</a>
+    </header>
+
+    <div class="window__content dialog">
+      <h1>Settings</h1>
+
+      <form method="post">
+        {% csrf_token %}
+        <fieldset class="group">
+          <legend>Clean-up</legend>
+          <p>
+            <label for="{{ form.archive_days.id_for_label }}">{{ form.archive_days.label }}</label>
+            {{ form.archive_days }}
+            {% for error in form.archive_days.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </p>
+          <p>
+            <label for="{{ form.trash_days.id_for_label }}">{{ form.trash_days.label }}</label>
+            {{ form.trash_days }}
+            {% for error in form.trash_days.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </p>
+          <p class="group__help">Careful: entries that are already in the trash for longer are deleted forever.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Desktop</legend>
+          {% for radio in form.background %}
+            <label>{{ radio.tag }} {{ radio.choice_label }}</label>
+          {% endfor %}
+          {% for error in form.background.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </fieldset>
+
+        <div class="dialog__buttons dialog__buttons--right">
+          <a class="btn" href="{% url 'entries:home' %}">Cancel</a>
+          <button type="submit" class="btn">OK</button>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}
+
+{% block taskbar %}
+  <a class="taskbar__button" href="{% url 'entries:home' %}#todos-window">todos.exe</a>
+  <a class="taskbar__button is-active" href="#settings-window">settings.exe</a>
+{% endblock %}

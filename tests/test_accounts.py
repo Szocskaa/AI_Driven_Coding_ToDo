@@ -84,6 +84,8 @@ def test_wrong_password_shows_an_error(visitor, user):
         "delete_forever",
         "trash",
         "empty_trash",
+        "archive",
+        "settings",
         "smart_add",
         "save_proposal",
         "save_dump",

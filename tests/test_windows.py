@@ -81,6 +81,6 @@ def test_assistant_sleeps_without_api_key(client, monkeypatch):
 def test_desktop_icons_are_shown(client):
     html = client.get("/").content.decode()
 
-    for name in ["backlog", "archive", "calendar", "settings"]:
-        assert f"</div>{name}</div>" in html
-    assert '<a class="icon" href="/trash/"' in html  # the only icon that opens something
+    assert "</div>calendar</div>" in html  # only decoration
+    for name in ["archive", "settings", "trash"]:
+        assert f'<a class="icon" href="/{name}/"' in html

@@ -17,7 +17,8 @@
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
 | S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | done (PR #6) |
 | S8 | Final design: assistant window, labels, note cards, icons | F14 | - | Flors | `story/s8-final-ui` | done (PR #8) |
-| S9 | Trash: restore deleted notes and todos | F15 | 3 | Flors (idea: Áron) | `story/s9-trash` | in review |
+| S9 | Trash: restore deleted notes and todos | F15 | 3 | Flors (idea: Áron) | `story/s9-trash` | done (PR #9) |
+| S10 | Archive for done todos, and settings | F16 | 5 | Flors | `story/s10-archive-settings` | in review |
 
 **Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.
 **Watch out:** S1, S6 and S7 all change `models.py` and create migrations. Whoever merges second pulls `main`, deletes their own new migration file and runs `makemigrations` again.
@@ -83,7 +84,7 @@
 - `todos.exe`: wide add field with only Add and a microphone next to it; due dates are yellow labels (red when overdue), DONE is green, edit and delete are small buttons.
 - `assistant.exe`: a pixel snowman, a text field, Smart add and a microphone. The AI suggestions appear here. Without an API key the snowman sleeps and there are no buttons.
 - `notes.txt`: every note is a card of ruled paper.
-- Desktop icons backlog, archive, calendar, settings and trash are decoration only (the trash works since S9). The taskbar has a button for `assistant.exe`.
+- Desktop icons backlog, archive, calendar, settings and trash are decoration only (the trash works since S9, archive and settings since S10). The taskbar has a button for `assistant.exe`.
 - Everything that worked before still works, also at 375 px.
 
 **S9 Trash** (Flors, idea: Áron; added on 2026-12-04, after the MVP)
@@ -93,6 +94,15 @@
 - Entries are deleted forever after 30 days in the trash; this is checked when the start page or the trash is opened.
 - The red circle on the icon shows how many entries are in the trash. Users only see and change their own trash.
 - Tests cover deleting, restoring, emptying the trash and the 30-day limit.
+
+**S10 Archive and settings** (Flors, added on 2026-12-04, after the MVP)
+- Marking a todo as done saves the date (`done_at`); marking it as open again removes it. Todos that were already done get the date of their last change.
+- Todos that were done 3 days ago or earlier are no longer in `todos.exe` but in `archive.exe`, with a DONE label, the name and the date. "Reopen" brings them back.
+- Done todos in `todos.exe` show "auto-archives in N days". The progress bar only counts the todos in `todos.exe`.
+- `settings.exe`: archive after 3 days, 7 days or never; empty the trash after 30 or 7 days; day or night desktop. The backlog icon is removed. OK saves, Cancel changes nothing.
+- Settings are saved in the database, separately for each user.
+- Both windows open with their desktop icon, or from the Start menu on phones.
+- Tests cover the archive after some days and the saved settings.
 
 ## Sprint 2 (after the MVP is merged)
 
