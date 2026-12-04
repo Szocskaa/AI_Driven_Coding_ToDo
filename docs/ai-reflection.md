@@ -39,7 +39,11 @@ I used an AI chat to sketch designs and write prompts, and Claude Code to plan a
 | Fonts | Store the fonts in the project instead of using Google Fonts, as I had asked | **Accepted** | The app must work without internet. |
 | Stories | Move "mark as done" from S4 to S2 | **Accepted** | Without it the progress bar would never move. |
 | Accounts | Django's normal password rules | **Changed**: simple passwords are allowed | The app only runs on our own computers. |
-| Workflow | Wait for Áron's review before merging | **Not followed** for S2, S4 and S5 | They were merged without a recorded review, which broke our own rule. |
+| Workflow | Wait for Áron's review before merging | **Not followed** | All my pull requests were merged without a recorded review, which broke our own rule. |
+| Trash | A page of its own, and a question before deleting forever | **Accepted** | Deleting forever cannot be undone. |
+| Archive | A "Reopen" button, which I had not asked for | **Accepted** | Without it, a todo marked by mistake could not come back. |
+| Night mode | Stars on a dark background, as I had asked | **Changed**: plain dark blue with soft dots | When I saw my own idea on the screen, I found it tacky. |
+| Calendar | A list of days instead of a month grid | **Accepted** | It is easier to read on a phone. |
 | Setup | Help with Git, Node, uv, the virtual environment and terminal errors | **Accepted** | I am a beginner, and it helped me understand the errors. |
 
 **What I can explain, and what I can't yet**

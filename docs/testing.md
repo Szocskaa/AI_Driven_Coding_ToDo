@@ -1,8 +1,45 @@
 # Testing
 
-Run the automated tests from the repo root with `pytest`.
+Run the automated tests from the repo root with `pytest`. Result on 2026-12-04: **174 passed, 3 skipped**.
+
+The 3 skipped tests use the real AI and the real speech model, so they only run when you ask for them:
+- `RUN_LIVE_AI=1` (2 tests): calls the real Claude API. Needs an API key and costs a little credit.
+- `RUN_LIVE_WHISPER=1` (1 test): uses the real speech model. Downloads about 140 MB once, no key needed.
+
+## Final test from a clean download (2026-12-04)
+
+We cloned the repository from GitHub into an empty folder and followed the README, on Windows with Python 3.12, without a `.env` file.
+
+| Check | Result |
+|---|---|
+| Create the venv, `pip install`, `migrate`, `runserver` | pass |
+| `pytest` | pass |
+| Create an account, add todos and a note, mark as done, filter | pass |
+| Entries are still there after stopping and starting the server | pass |
+| `archive.exe`, `calendar.exe`, `settings.exe` and `trash.exe` open | pass |
+| Without an API key the snowman sleeps, and everything else works | pass |
+| No `.env`, database or `.venv` in the repository, and no API key in its history | pass |
+| Voice input with the real speech model | **failed first**, pass after the fix (see "Fixed bugs") |
 
 ## Acceptance checklist
+
+**S0 Project skeleton** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| The start page opens after install, migrate and runserver | Clean download, `test_smoke.py` | pass |
+| `pytest` runs from the repo root and passes | Clean download | pass |
+| README explains venv, install, migrate, run and test | Followed it step by step | pass |
+| `.env.example` exists, and the app starts without `.env` | Clean download | pass |
+| All pages extend `base.html` | Read the templates | pass |
+
+**S1 Entry model** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| An entry is saved with title, done and timestamps; the migration is committed | `test_entry_model.py`, clean download | pass |
+| Entries can be created in the Django admin | `test_entry_model.py` | pass |
+| Entries are still there after restarting the server | Clean download in Chrome | pass |
 
 **S2 Look and feel** (checked 2026-12-03)
 
@@ -19,6 +56,14 @@ Run the automated tests from the repo root with `pytest`.
 | Progress bar shows the percentage of done todos | `test_progress_and_done.py` | pass |
 | Todos can be marked done and undone, POST only | `test_progress_and_done.py` | pass |
 | Done todos are struck through, grey and labelled "DONE" | `test_progress_and_done.py` (label), screenshot (look) | pass |
+
+**S3 Add and list** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| The start page shows the add form and all saved entries, without an extra click | `test_add_and_list.py`, Chrome | pass |
+| An empty title shows an error and saves nothing | `test_add_and_list.py`, Chrome | pass |
+| A new entry appears at the top | `test_add_and_list.py`, Chrome | pass |
 
 **S4 Filter** (checked 2026-12-03)
 
@@ -39,6 +84,15 @@ Run the automated tests from the repo root with `pytest`.
 | Delete asks first and only deletes with POST (since S9: moves to the trash) | `test_edit_and_delete.py` | pass |
 | The filter stays after editing or deleting | `test_edit_and_delete.py` | pass |
 | Usable at 375 px and on a laptop | Screenshots in Chrome at 375 and 1200 px | pass |
+
+**S6 Notes vs todos, due dates** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| Notes and todos are added in their own window; notes have no done button | `test_notes_and_due_dates.py`, `test_windows.py`, `test_progress_and_done.py` | pass |
+| The due date is optional; a wrong date shows an error | `test_notes_and_due_dates.py` | pass |
+| Overdue open todos are highlighted | `test_notes_and_due_dates.py`, screenshots | pass |
+| Entries from before S6 become todos | Migrated a database from S1 with one entry | pass |
 
 **S7 User accounts** (checked 2026-12-04)
 
@@ -108,6 +162,42 @@ How the tests work: like in S9, nobody waits. The helper `create_done` makes a t
 
 How the tests work: `fixed_now` makes the app believe it is always Friday 4 December 2026, 12:00. So "today" and "tomorrow" are the same whenever the tests run.
 
+**A1 AI quick add** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| Smart add only appears with an API key; without it everything else works | `test_ai_quick_add.py`, clean download | pass |
+| The example from the assignment becomes a todo, tomorrow at 16:00 | `test_ai_quick_add.py` and Chrome with a fake AI | pass |
+| The same with the real AI | Live test with `RUN_LIVE_AI=1` | not repeated in the final test |
+| Nothing is saved before Save; every field can be changed | `test_ai_quick_add.py`, Chrome with a fake AI | pass |
+| If the AI fails, a message appears and the text is kept | `test_ai_quick_add.py`, Chrome with a fake AI | pass |
+
+**A3 AI brain dump** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| Several things in one text become a list with all rows ticked | `test_ai_brain_dump.py`, Chrome with a fake AI | pass |
+| The same with the real AI | Live test with `RUN_LIVE_AI=1` | not repeated in the final test |
+| Unticked rows are not saved and may be half-edited | `test_ai_brain_dump.py` | pass |
+| Rows can be edited; one invalid ticked row means nothing is saved | `test_ai_brain_dump.py` | pass |
+| Up to 1000 characters and 10 entries | `test_ai_brain_dump.py` | pass |
+
+**A2 Voice input** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| The microphone appears only if Whisper is installed, and needs no API key | `test_voice_input.py`, clean download | pass |
+| English speech becomes text in the field; nothing is saved | Chrome with a recorded sentence as microphone and the real model | pass |
+| Hungarian speech | - | not checked in the final test |
+| Audio stays on the laptop | Read the code: `src/ai/speech.py` runs the model locally | pass |
+| Messages for no speech, recording too long and model not available | `test_voice_input.py` | pass |
+| Message when the microphone is blocked | Chrome with the microphone blocked | pass |
+| Recording stops after 60 seconds | Chrome with a simulated clock | pass |
+
 ## Known bugs
 
 None known.
+
+## Fixed bugs
+
+- **Voice input did not work on a fresh install** (found 2026-12-04 in the final test). Every recording gave "Could not read the recording". Reason: a new version (19) of the library `av` does not work with faster-whisper 1.2. The other tests use a fake speech model, so they still passed. Fix: `requirements.txt` asks for `av<19`, and a new test in `test_voice_input.py` reads a real recording with the installed libraries.

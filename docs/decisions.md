@@ -46,3 +46,5 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: S10 merged into main without a recorded review (PR #10). Áron can still review it on GitHub. Who: Flors.
 - 2026-12-04: New story S11 (F17, value 3, 2 points): the calendar icon opens a list of the open todos, day by day. Why: it shows what comes next, and the due dates were already there. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: The calendar is a list and not a month grid. Why: it is easier to read on a phone and simpler to build and explain. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: S11 merged into main without a recorded review (PR #11). Áron can still review it on GitHub. Who: Flors.
+- 2026-12-04: `requirements.txt` limits the library `av` to versions below 19. Why: faster-whisper 1.2 cannot read recordings with av 19, so voice input failed on a fresh install. Who: found and proposed by the AI in the final test, to be confirmed by the team in the review.
