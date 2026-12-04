@@ -15,7 +15,7 @@
 | S4 | Filter open/done (mark done moved to S2) | F5 | 2 | Flors | `story/s4-done-and-filter` | done (merged without review) |
 | S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | done (merged without review) |
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
-| S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | not started |
+| S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | in review |
 
 **Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.
 **Watch out:** S1, S6 and S7 all change `models.py` and create migrations. Whoever merges second pulls `main`, deletes their own new migration file and runs `makemigrations` again.
@@ -74,6 +74,7 @@
 - Sign up, log in and log out pages, styled like the rest of the app.
 - Logged-out visitors are sent to the login page.
 - Every entry belongs to a user; users only see and change their own (someone else's entry gives 404).
+- Entries from before accounts existed go to the first person who signs up.
 - Tests cover sign-up, login redirect, and that user A cannot see or edit user B's entry.
 
 ## Sprint 2 (after the MVP is merged)
