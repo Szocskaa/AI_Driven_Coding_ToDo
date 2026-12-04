@@ -33,13 +33,19 @@ A retro desktop with three windows and a taskbar (look: `docs/design.md`). Side 
    - **Note list,** newest first: title in bold, text, tags, edit and delete actions; **no** done control.
 4. **Empty state** in each window: friendly message + hint to add the first entry.
 5. **Messages:** short success/error banners ("Entry added", "Entry moved to the trash").
-6. **Taskbar:** a button for each window and "X/Y done". The Start menu shows the logged-in user, "Trash" (S9) and "Log out" (S7).
+6. **Taskbar:** a button for each window and "X/Y done". The Start menu shows the logged-in user, "Archive" and "Settings" (S10), "Trash" (S9) and "Log out" (S7).
 
 ### 3. Edit entry (S5)
 Same fields as capture, prefilled. Save / Cancel. **Delete** asks for confirmation on a separate confirm view (S5) and moves the entry to the trash (S9).
 
 ### 3b. Trash (S9)
-The trash icon opens `trash.exe`: deleted entries with name, type, date and days left. **Restore** puts an entry back; **Delete** and **Empty trash** delete forever, after a confirmation. After 30 days entries are deleted automatically.
+The trash icon opens `trash.exe`: deleted entries with name, type, date and days left. **Restore** puts an entry back; **Delete** and **Empty trash** delete forever, after a confirmation. After 30 days (or 7, see settings) entries are deleted automatically.
+
+### 3c. Archive (S10)
+Todos that were done 3 days ago or earlier (or 7, see settings) move from `todos.exe` to `archive.exe`: DONE label, name, date. **Reopen** brings a todo back. Until then, done todos show "auto-archives in N days".
+
+### 3d. Settings (S10)
+`settings.exe`, for each user: archive after 3 days, 7 days or never; empty the trash after 30 or 7 days; day or night desktop. **Cancel** · **OK**.
 
 ### 4. AI proposal card (Sprint 2: A1, A3, A5)
 After Smart add or voice input, a card appears in **`assistant.exe`** instead of saving:

@@ -78,6 +78,23 @@ Run the automated tests from the repo root with `pytest`.
 
 How the tests work: nobody waits 30 days. The helper `create_deleted` makes an entry whose `deleted_at` is already 29 or 30 days in the past. The test then opens the page and checks which entries are left in the database.
 
+**S10 Archive and settings** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| The date is saved when a todo is marked as done, removed when it is open again, and kept when it is edited | `test_archive_and_settings.py` | pass |
+| Old done todos get a date in the migration | `test_archive_and_settings.py`, and by migrating an older demo database | pass |
+| After 2 days a done todo is still in `todos.exe`; after 3 days it is in the archive | `test_archive_and_settings.py`, Chrome | pass |
+| Open todos, notes and deleted todos are never in the archive | `test_archive_and_settings.py` | pass |
+| "auto-archives in N days" is correct and hidden with "never" | `test_archive_and_settings.py`, Chrome | pass |
+| Reopen brings a todo back | `test_archive_and_settings.py`, Chrome | pass |
+| Settings are saved and used: 7 days, never, trash after 7 days, night | `test_archive_and_settings.py`, Chrome | pass |
+| Cancel saves nothing | Chrome | pass |
+| Archive and settings are private; visitors go to the login page | `test_archive_and_settings.py`, `test_accounts.py` | pass |
+| Usable on phones and laptops, no sideways scrolling | Chrome from 320 to 900 px; screenshots at 375 and 1280 px | pass |
+
+How the tests work: like in S9, nobody waits. The helper `create_done` makes a todo that was done some days ago, and `save_settings` presses OK in the settings window. The test then opens the pages and checks where the todo is shown.
+
 ## Known bugs
 
 None known.

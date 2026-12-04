@@ -36,3 +36,8 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: Deleting fills in a date (`deleted_at`) instead of using a second table. Why: one new field is enough, and restoring only empties it again. Who: Flors.
 - 2026-12-04: The 30-day limit is checked when the start page or the trash is opened. Why: no background program is needed, so the app still runs from a plain download. Who: Flors.
 - 2026-12-04: `trash.exe` is a page of its own, and deleting forever asks for confirmation. Why: simpler than a fourth window on the desktop, and it cannot be undone. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: New story S10 (F16, value 3, 5 points): done todos are archived after some days, and a settings window. Why: the list stays short without deleting anything. Who: Flors. This replaces the S8 decision that the archive and settings icons are only decoration.
+- 2026-12-04: "Archived" is not saved in the database; it is worked out from `done_at` when a page loads. Why: a new setting works right away in both directions, and no background program is needed. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: The progress bar only counts the todos in `todos.exe`, not the archive. Why: otherwise it would always be almost full after some weeks. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: The archive has a "Reopen" button. Why: without it, a todo marked by mistake could not come back. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: Settings belong to a user, not to the whole app. Why: one person's choices should not change the app for the others. Who: proposed by the AI, accepted by Flors.
