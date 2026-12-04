@@ -95,6 +95,19 @@ How the tests work: nobody waits 30 days. The helper `create_deleted` makes an e
 
 How the tests work: like in S9, nobody waits. The helper `create_done` makes a todo that was done some days ago, and `save_settings` presses OK in the settings window. The test then opens the pages and checks where the todo is shown.
 
+**S11 Calendar** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| Todos are grouped by day and sorted by time; the year only shows if it is not this year | `test_calendar.py`, Chrome | pass |
+| Overdue todos are together at the top, with their date | `test_calendar.py`, Chrome | pass |
+| Done and deleted todos, todos without a date and notes are not shown | `test_calendar.py` | pass |
+| A click on a todo opens its edit page | `test_calendar.py`, Chrome | pass |
+| Other people's todos are private; visitors go to the login page | `test_calendar.py`, `test_accounts.py` | pass |
+| Usable on phones and laptops, no sideways scrolling | Chrome from 320 to 1366 px; screenshots at 375 and 1366 px | pass |
+
+How the tests work: `fixed_now` makes the app believe it is always Friday 4 December 2026, 12:00. So "today" and "tomorrow" are the same whenever the tests run.
+
 ## Known bugs
 
 None known.

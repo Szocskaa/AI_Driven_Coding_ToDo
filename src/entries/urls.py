@@ -22,6 +22,7 @@ urlpatterns = [
     path("trash/", views.trash, name="trash"),
     path("trash/empty/", views.empty_trash, name="empty_trash"),
     path("archive/", views.archive, name="archive"),
+    path("calendar/", views.calendar, name="calendar"),
     path("settings/", views.edit_settings, name="settings"),
     path("smart-add/", views.smart_add, name="smart_add"),
     path("smart-add/save/", views.save_proposal, name="save_proposal"),

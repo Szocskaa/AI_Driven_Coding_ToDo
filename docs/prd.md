@@ -33,7 +33,7 @@ A retro desktop with three windows and a taskbar (look: `docs/design.md`). Side 
    - **Note list,** newest first: title in bold, text, tags, edit and delete actions; **no** done control.
 4. **Empty state** in each window: friendly message + hint to add the first entry.
 5. **Messages:** short success/error banners ("Entry added", "Entry moved to the trash").
-6. **Taskbar:** a button for each window and "X/Y done". The Start menu shows the logged-in user, "Archive" and "Settings" (S10), "Trash" (S9) and "Log out" (S7).
+6. **Taskbar:** a button for each window and "X/Y done". The Start menu shows the logged-in user, "Archive" and "Settings" (S10), "Calendar" (S11), "Trash" (S9) and "Log out" (S7).
 
 ### 3. Edit entry (S5)
 Same fields as capture, prefilled. Save / Cancel. **Delete** asks for confirmation on a separate confirm view (S5) and moves the entry to the trash (S9).
@@ -46,6 +46,9 @@ Todos that were done 3 days ago or earlier (or 7, see settings) move from `todos
 
 ### 3d. Settings (S10)
 `settings.exe`, for each user: archive after 3 days, 7 days or never; empty the trash after 30 or 7 days; day or night desktop. **Cancel** · **OK**.
+
+### 3e. Calendar (S11)
+`calendar.exe` lists the open todos with a due date, day by day: OVERDUE, TODAY, TOMORROW, then the dates. A click on a todo opens its edit page.
 
 ### 4. AI proposal card (Sprint 2: A1, A3, A5)
 After Smart add or voice input, a card appears in **`assistant.exe`** instead of saving:

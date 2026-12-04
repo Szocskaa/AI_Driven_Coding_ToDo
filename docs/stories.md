@@ -18,7 +18,8 @@
 | S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | done (PR #6) |
 | S8 | Final design: assistant window, labels, note cards, icons | F14 | - | Flors | `story/s8-final-ui` | done (PR #8) |
 | S9 | Trash: restore deleted notes and todos | F15 | 3 | Flors (idea: Áron) | `story/s9-trash` | done (PR #9) |
-| S10 | Archive for done todos, and settings | F16 | 5 | Flors | `story/s10-archive-settings` | in review |
+| S10 | Archive for done todos, and settings | F16 | 5 | Flors | `story/s10-archive-settings` | done (PR #10, merged without review) |
+| S11 | Calendar: open todos day by day | F17 | 2 | Flors | `story/s11-calendar` | in review |
 
 **Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.
 **Watch out:** S1, S6 and S7 all change `models.py` and create migrations. Whoever merges second pulls `main`, deletes their own new migration file and runs `makemigrations` again.
@@ -84,7 +85,7 @@
 - `todos.exe`: wide add field with only Add and a microphone next to it; due dates are yellow labels (red when overdue), DONE is green, edit and delete are small buttons.
 - `assistant.exe`: a pixel snowman, a text field, Smart add and a microphone. The AI suggestions appear here. Without an API key the snowman sleeps and there are no buttons.
 - `notes.txt`: every note is a card of ruled paper.
-- Desktop icons backlog, archive, calendar, settings and trash are decoration only (the trash works since S9, archive and settings since S10). The taskbar has a button for `assistant.exe`.
+- Desktop icons backlog, archive, calendar, settings and trash are decoration only (the trash works since S9, archive and settings since S10, the calendar since S11; S10 removed backlog). The taskbar has a button for `assistant.exe`.
 - Everything that worked before still works, also at 375 px.
 
 **S9 Trash** (Flors, idea: Áron; added on 2026-12-04, after the MVP)
@@ -103,6 +104,13 @@
 - Settings are saved in the database, separately for each user.
 - Both windows open with their desktop icon, or from the Start menu on phones.
 - Tests cover the archive after some days and the saved settings.
+
+**S11 Calendar** (Flors, added on 2026-12-04, after the MVP)
+- The calendar icon, or "Calendar" in the Start menu on phones, opens `calendar.exe`.
+- It lists the open todos with a due date, the earliest first, under a heading for each day (TODAY, TOMORROW, then the date). Overdue todos are together at the top.
+- Done and deleted todos, todos without a date and notes are not shown.
+- A click on a todo opens its edit page.
+- Tests cover the groups, the order and what is not shown.
 
 ## Sprint 2 (after the MVP is merged)
 

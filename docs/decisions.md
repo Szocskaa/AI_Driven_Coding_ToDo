@@ -43,3 +43,6 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: Settings belong to a user, not to the whole app. Why: one person's choices should not change the app for the others. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: The backlog icon is removed from the desktop. Why: it did nothing, and the filter "Open" already shows what is left to do. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: The night desktop has no stars, only dark blue with soft dots. Why: Flors tried the stars and found them tacky. Who: Flors.
+- 2026-12-04: S10 merged into main without a recorded review (PR #10). Áron can still review it on GitHub. Who: Flors.
+- 2026-12-04: New story S11 (F17, value 3, 2 points): the calendar icon opens a list of the open todos, day by day. Why: it shows what comes next, and the due dates were already there. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: The calendar is a list and not a month grid. Why: it is easier to read on a phone and simpler to build and explain. Who: proposed by the AI, accepted by Flors.

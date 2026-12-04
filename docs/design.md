@@ -24,6 +24,7 @@ The app looks like an old computer desktop with three program windows: `todos.ex
 | `--text-icon` | `#1a1033` | Names of the desktop icons |
 | `--text-done` | `#555555` | Done todos, placeholders |
 | `--red` | `#b91c1c` | Delete buttons in the trash |
+| `--red-bright` | `#dc2626` | Title bar of `calendar.exe`, calendar icon, number on the trash |
 | `--error` | `#a00000` | Errors and overdue todos |
 
 ## Fonts
@@ -42,7 +43,7 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 - **From 900px wide:** desktop icons on the left, then `todos.exe`, then `assistant.exe` above `notes.txt`. The windows share the full width and do not cover each other until you drag them.
 - **Narrower:** windows below each other, no icons.
-- **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name, "Archive", "Settings", "Trash" and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration, except the archive, settings and trash icons and the x in their windows.
+- **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name, "Archive", "Calendar", "Settings", "Trash" and "Log out" (a `<details>` element, no JavaScript). Every desktop icon opens a window. The small title bar buttons are decoration, except the x in the windows that open with an icon.
 
 ## Moving windows
 
@@ -52,9 +53,9 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 The snowman (`snowman.html`), gear and trash can are small pixel SVGs; the folders and the calendar are only CSS. The microphone (`mic_button.html`) is a normal line icon on purpose. The red circle on the trash shows how many entries are in it.
 
-## Archive, settings and trash windows
+## Archive, calendar, settings and trash windows
 
-`archive.exe`, `settings.exe` and `trash.exe` are pages of their own, like `edit.exe`. In `settings.exe`, a `<fieldset class="group">` draws the line around each group.
+`archive.exe`, `calendar.exe`, `settings.exe` and `trash.exe` are pages of their own, like `edit.exe`. In `settings.exe`, a `<fieldset class="group">` draws the line around each group.
 
 In the trash: up to 600px wide, every table row becomes a small block: the name on top, the rest below.
 
