@@ -28,8 +28,27 @@ Each team member: where AI output was **accepted**, **changed** or **rejected**,
 
 ## Flors
 
-*To be written by Flors.*
+I used an AI chat to sketch designs and write prompts, and Claude Code to plan and write the code.
 
 | Where | AI proposed | What I did | Why |
 |---|---|---|---|
-| | | | |
+| Design: style | A "clean and calm" look | **Rejected**: we chose a 90s computer | The first sketches looked boring and generic. We compared more than 20 and liked the progress bar made of blocks most: you see at a glance how much is done. |
+| Design: windows | One window for everything (first version) | **Changed**: two windows, `todos.exe` and `notes.txt` | Todos and notes are easier to tell apart. |
+| Design: moving windows | Windows in a fixed place | **Changed**: I asked if they could move, and now you can drag them | It fits the old desktop style. |
+| Design: clock | A clock that only updates when the page reloads | **Rejected**: no clock | We had asked for the time, but I decided to leave it out. |
+| Fonts | Store the fonts in the project instead of using Google Fonts, as I had asked | **Accepted** | The app must work without internet. |
+| Stories | Move "mark as done" from S4 to S2 | **Accepted** | Without it the progress bar would never move. |
+| Accounts | Django's normal password rules | **Changed**: simple passwords are allowed | The app only runs on our own computers. |
+| Workflow | Wait for Áron's review before merging | **Not followed** for S2, S4 and S5 | They were merged without a recorded review, which broke our own rule. |
+| Setup | Help with Git, Node, uv, the virtual environment and terminal errors | **Accepted** | I am a beginner, and it helped me understand the errors. |
+
+**What I can explain, and what I can't yet**
+- **Progress bar:** the app counts all todos and the ones that are done, calculates done / total * 100, and uses that to decide how many blocks to paint. With no todos it stays empty.
+- **Migrations:** instructions for how to create or change the tables in the database.
+- **Adding an entry:** the form sends the text to the server, which creates a new entry and saves it in the database.
+- **Still difficult:** how the filter works, and the JavaScript that moves the windows. I asked the AI to explain both in Spanish, but I could not explain them alone yet.
+
+**What I learned so far**
+- We decide, the AI proposes. For the design, we asked Claude Code to explain its plan and wait for our "yes" before changing code.
+- Passing tests do not mean it looks right. All tests passed, but in the pixel font "50%" looked like "80%". Claude Code found this in a screenshot and fixed it.
+- Clear prompts with exact colours, fonts and rules gave results much closer to what we wanted.
