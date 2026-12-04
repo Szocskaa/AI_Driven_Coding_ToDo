@@ -18,8 +18,8 @@ def test_edit_page_shows_the_current_values(client):
     assert 'value="2030-05-01T16:00"' in html
 
 
-def test_saving_updates_the_todo_and_keeps_it_done(client):
-    todo = Entry.objects.create(title="old", done=True)
+def test_saving_updates_the_todo_and_keeps_it_done(client, user):
+    todo = user.entries.create(title="old", done=True)
 
     response = client.post(
         f"/entries/{todo.pk}/edit/",
@@ -44,8 +44,8 @@ def test_due_date_can_be_removed(client):
     assert todo.due_at is None
 
 
-def test_edited_note_stays_a_note_without_due_date(client):
-    note = Entry.objects.create(title="old", kind="note")
+def test_edited_note_stays_a_note_without_due_date(client, user):
+    note = user.entries.create(title="old", kind="note")
     url = f"/entries/{note.pk}/edit/"
 
     assert 'name="due_at"' not in client.get(url).content.decode()
@@ -55,8 +55,8 @@ def test_edited_note_stays_a_note_without_due_date(client):
     assert (note.title, note.body, note.kind, note.due_at) == ("new", "text", "note", None)
 
 
-def test_empty_title_is_not_saved(client):
-    todo = Entry.objects.create(title="old")
+def test_empty_title_is_not_saved(client, user):
+    todo = user.entries.create(title="old")
 
     response = client.post(f"/entries/{todo.pk}/edit/", {"title": "  "})
 
@@ -65,8 +65,8 @@ def test_empty_title_is_not_saved(client):
     assert todo.title == "old"
 
 
-def test_edit_keeps_the_filter(client):
-    todo = Entry.objects.create(title="a")
+def test_edit_keeps_the_filter(client, user):
+    todo = user.entries.create(title="a")
     url = f"/entries/{todo.pk}/edit/?status=open"
 
     assert url in client.get("/?status=open").content.decode()
@@ -78,9 +78,9 @@ def test_editing_a_missing_entry_gives_404(client):
 
 
 @pytest.mark.parametrize("kind", ["todo", "note"])
-def test_delete_asks_first_and_then_deletes_only_that_entry(client, kind):
-    entry = Entry.objects.create(title="Old thing", kind=kind)
-    Entry.objects.create(title="Keep me", kind=kind)
+def test_delete_asks_first_and_then_deletes_only_that_entry(client, kind, user):
+    entry = user.entries.create(title="Old thing", kind=kind)
+    user.entries.create(title="Keep me", kind=kind)
     url = f"/entries/{entry.pk}/delete/"
 
     html = client.get(url).content.decode()
@@ -93,8 +93,8 @@ def test_delete_asks_first_and_then_deletes_only_that_entry(client, kind):
     assert Entry.objects.get().title == "Keep me"
 
 
-def test_delete_keeps_the_filter(client):
-    todo = Entry.objects.create(title="a")
+def test_delete_keeps_the_filter(client, user):
+    todo = user.entries.create(title="a")
     url = f"/entries/{todo.pk}/delete/?status=open"
 
     assert url in client.get("/?status=open").content.decode()

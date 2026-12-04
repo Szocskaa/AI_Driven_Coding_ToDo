@@ -10,8 +10,8 @@ from entries.models import Entry
 pytestmark = pytest.mark.django_db
 
 
-def test_new_entries_default_to_todo():
-    assert Entry.objects.create(title="old style entry").kind == Entry.Kind.TODO
+def test_new_entries_default_to_todo(user):
+    assert user.entries.create(title="old style entry").kind == Entry.Kind.TODO
 
 
 def test_add_note_with_body(client):
@@ -60,8 +60,8 @@ def test_overdue_rule():
     assert not Entry(kind="todo", title="e").is_overdue
 
 
-def test_overdue_todo_is_highlighted_in_list(client):
-    Entry.objects.create(title="Late", due_at=timezone.now() - timedelta(days=1))
+def test_overdue_todo_is_highlighted_in_list(client, user):
+    user.entries.create(title="Late", due_at=timezone.now() - timedelta(days=1))
 
     html = client.get("/").content.decode()
 
@@ -69,9 +69,9 @@ def test_overdue_todo_is_highlighted_in_list(client):
     assert "(overdue)" in html
 
 
-def test_note_and_todo_are_marked_by_kind_in_list(client):
-    Entry.objects.create(title="A note", kind="note")
-    Entry.objects.create(title="A todo", kind="todo")
+def test_note_and_todo_are_marked_by_kind_in_list(client, user):
+    user.entries.create(title="A note", kind="note")
+    user.entries.create(title="A todo", kind="todo")
 
     html = client.get("/").content.decode()
 

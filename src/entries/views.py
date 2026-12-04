@@ -1,4 +1,7 @@
 from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_not_required
+from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -12,6 +15,24 @@ from .models import Entry
 PROGRESS_BLOCKS = 20  # number of blocks in a full (100%) progress bar
 
 
+@login_not_required
+def signup(request):
+    """Create an account and log the new user in."""
+    if request.user.is_authenticated:
+        return redirect("entries:home")
+
+    form = UserCreationForm(request.POST or None)
+    if form.is_valid():
+        user = form.save()
+        # Entries from before accounts existed go to the first person who signs up.
+        Entry.objects.filter(owner=None).update(owner=user)
+        login(request, user)
+        messages.success(request, f"Welcome, {user.username}!")
+        return redirect("entries:home")
+
+    return render(request, "entries/signup.html", {"form": form})
+
+
 def get_status(request):
     """Read the chosen filter from the URL, e.g. /?status=open. Default: all."""
     status = request.GET.get("status")
@@ -23,9 +44,9 @@ def redirect_home(request):
     return redirect(f"{reverse('entries:home')}?status={get_status(request)}")
 
 
-def get_progress():
-    """Count the todos and work out how full the progress bar is."""
-    todos = Entry.objects.filter(kind=Entry.Kind.TODO)
+def get_progress(user):
+    """Count the user's todos and work out how full the progress bar is."""
+    todos = user.entries.filter(kind=Entry.Kind.TODO)
     total = todos.count()
     done = todos.filter(done=True).count()
 
@@ -53,7 +74,7 @@ def render_home(
     todo_form = todo_form or TodoForm(auto_id="todo_%s")
     note_form = note_form or NoteForm(auto_id="note_%s")
 
-    todos = Entry.objects.filter(kind=Entry.Kind.TODO)
+    todos = request.user.entries.filter(kind=Entry.Kind.TODO)
     status = get_status(request)
     if status != "all":
         todos = todos.filter(done=(status == "done"))
@@ -66,8 +87,8 @@ def render_home(
             "note_form": note_form,
             "todos": todos,
             "status": status,
-            "notes": Entry.objects.filter(kind=Entry.Kind.NOTE),
-            "progress": get_progress(),
+            "notes": request.user.entries.filter(kind=Entry.Kind.NOTE),
+            "progress": get_progress(request.user),
             "ai_available": llm.is_available(),
             "proposal": proposal,
             "dump": dump,
@@ -88,6 +109,7 @@ def home(request):
             forms = {"todo_form": form}
 
         if form.is_valid():
+            form.instance.owner = request.user
             form.save()
             messages.success(request, "Entry added.")
             return redirect_home(request)  # redirect so a reload doesn't add it twice
@@ -132,6 +154,7 @@ def save_proposal(request):
     """A1: save the AI proposal after the user checked (and maybe changed) it."""
     proposal = ProposalForm(request.POST, auto_id="ai_%s")
     if proposal.is_valid():
+        proposal.instance.owner = request.user
         proposal.save()
         messages.success(request, "Entry added.")
         return redirect_home(request)
@@ -158,6 +181,7 @@ def save_dump(request):
         return render_home(request, dump=dump, proposal_text=original)
 
     for form in chosen:
+        form.instance.owner = request.user
         form.save()
     messages.success(request, f"{len(chosen)} entries added." if len(chosen) > 1 else "Entry added.")
     return redirect_home(request)
@@ -166,7 +190,8 @@ def save_dump(request):
 @require_POST
 def toggle_done(request, pk):
     """Mark an open todo as done, or a done todo as open again."""
-    todo = get_object_or_404(Entry, pk=pk, kind=Entry.Kind.TODO)  # notes can't be done
+    # Only looks in the user's own todos: notes and other people's todos give a 404.
+    todo = get_object_or_404(request.user.entries, pk=pk, kind=Entry.Kind.TODO)
     todo.done = not todo.done
     todo.save()
     return redirect_home(request)
@@ -174,7 +199,7 @@ def toggle_done(request, pk):
 
 def edit_entry(request, pk):
     """Show a todo or note in a form with its current values, and save the changes."""
-    entry = get_object_or_404(Entry, pk=pk)
+    entry = get_object_or_404(request.user.entries, pk=pk)
     form_class = TodoForm if entry.is_todo else NoteForm
 
     if request.method == "POST":
@@ -195,7 +220,7 @@ def edit_entry(request, pk):
 
 def delete_entry(request, pk):
     """Ask for confirmation (GET), then delete the entry (POST)."""
-    entry = get_object_or_404(Entry, pk=pk)
+    entry = get_object_or_404(request.user.entries, pk=pk)
 
     if request.method == "POST":
         entry.delete()

@@ -3,8 +3,6 @@
 import pytest
 from django.contrib.staticfiles import finders
 
-from entries.models import Entry
-
 pytestmark = pytest.mark.django_db
 
 
@@ -23,11 +21,11 @@ def count_blocks(html):
         (2, 0, 100, 20),
     ],
 )
-def test_progress_bar_matches_done_todos(client, done, still_open, percent, blocks):
+def test_progress_bar_matches_done_todos(client, done, still_open, percent, blocks, user):
     for _ in range(done):
-        Entry.objects.create(title="done", done=True)
+        user.entries.create(title="done", done=True)
     for _ in range(still_open):
-        Entry.objects.create(title="open")
+        user.entries.create(title="open")
 
     html = client.get("/").content.decode()
 
@@ -36,9 +34,9 @@ def test_progress_bar_matches_done_todos(client, done, still_open, percent, bloc
     assert count_blocks(html) == blocks
 
 
-def test_notes_do_not_count_for_progress(client):
-    Entry.objects.create(title="A todo", done=True)
-    Entry.objects.create(title="A note", kind="note")
+def test_notes_do_not_count_for_progress(client, user):
+    user.entries.create(title="A todo", done=True)
+    user.entries.create(title="A note", kind="note")
 
     html = client.get("/").content.decode()
 
@@ -46,8 +44,8 @@ def test_notes_do_not_count_for_progress(client):
     assert count_blocks(html) == 20
 
 
-def test_toggle_marks_todo_done_and_open_again(client):
-    todo = Entry.objects.create(title="Buy milk")
+def test_toggle_marks_todo_done_and_open_again(client, user):
+    todo = user.entries.create(title="Buy milk")
     url = f"/entries/{todo.pk}/toggle/"
 
     html = client.post(url, follow=True).content.decode()
@@ -62,8 +60,8 @@ def test_toggle_marks_todo_done_and_open_again(client):
     assert "entry--done" not in html
 
 
-def test_toggle_only_works_with_post(client):
-    todo = Entry.objects.create(title="Buy milk")
+def test_toggle_only_works_with_post(client, user):
+    todo = user.entries.create(title="Buy milk")
 
     response = client.get(f"/entries/{todo.pk}/toggle/")
 
@@ -72,8 +70,8 @@ def test_toggle_only_works_with_post(client):
     assert not todo.done
 
 
-def test_notes_have_no_checkbox_and_cannot_be_done(client):
-    note = Entry.objects.create(title="ideas", body="paint the door", kind="note")
+def test_notes_have_no_checkbox_and_cannot_be_done(client, user):
+    note = user.entries.create(title="ideas", body="paint the door", kind="note")
 
     html = client.get("/").content.decode()
     response = client.post(f"/entries/{note.pk}/toggle/")

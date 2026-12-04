@@ -7,8 +7,8 @@ from entries.models import Entry
 pytestmark = pytest.mark.django_db
 
 
-def test_saved_entries_are_shown_on_start_without_extra_click(client):
-    Entry.objects.create(title="Call grandma")
+def test_saved_entries_are_shown_on_start_without_extra_click(client, user):
+    user.entries.create(title="Call grandma")
 
     response = client.get("/")
 
@@ -22,8 +22,8 @@ def test_adding_an_entry_saves_it_and_redirects(client):
     assert Entry.objects.get().title == "Buy milk"  # whitespace trimmed
 
 
-def test_new_entry_appears_at_top_of_list(client):
-    Entry.objects.create(title="older")
+def test_new_entry_appears_at_top_of_list(client, user):
+    user.entries.create(title="older")
 
     response = client.post("/", {"title": "newer"}, follow=True)
 
