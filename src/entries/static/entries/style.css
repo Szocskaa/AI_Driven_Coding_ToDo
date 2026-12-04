@@ -108,7 +108,28 @@ body {
   text-align: center;
 }
 
-.icon__folder,
+.icon__folder {
+  position: relative;
+  width: 42px;
+  height: 32px;
+  margin: 6px auto 4px; /* top: room for the tab */
+  border: 2px solid #000000;
+  background: var(--yellow);
+}
+
+/* The tab on top of the folder. */
+.icon__folder::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -2px;
+  width: 20px;
+  height: 8px;
+  background: var(--yellow);
+  border: 2px solid #000000;
+  border-bottom: 0;
+}
+
 .icon__folder--green,
 .icon__folder--green::before {
   background: var(--green);
@@ -315,6 +336,7 @@ body {
 input[type="text"],
 input[type="password"],
 input[type="datetime-local"],
+select,
 textarea {
   max-width: 100%;
   padding: 8px;
@@ -691,17 +713,19 @@ textarea {
   padding: 3px 5px;
   border: 2px solid;
   border-color: var(--sunken);
+  font-family: var(--font-text); /* in the pixel font, a 5 looks like an S */
 }
 
-/* ---------- Phones: the buttons go below the todo ---------- */
+/* ---------- Phones: the DONE label goes below the todo ---------- */
 
 @media (max-width: 480px) {
   .entry {
     flex-wrap: wrap;
   }
 
-  .entry--todo .entry__actions {
-    width: 100%;
+  .entry__done-label {
+    order: 1; /* after the buttons, so on the next line */
+    margin-left: 36px; /* below the title */
   }
 
   /* todos.exe already shows "X of Y done"; this leaves room for the buttons. */
@@ -731,6 +755,7 @@ textarea {
   .window {
     /* windows.js changes --move-x and --move-y when a window is dragged. */
     transform: translate(var(--move-x, 0), var(--move-y, 0));
+    scroll-margin-top: 64px; /* the page stays at the top after Smart add */
   }
 
   .window--todos {
@@ -822,7 +847,7 @@ textarea {
 }
 
 .window--assistant .capture__field {
-  flex-basis: 180px; /* in a narrow window the buttons go below */
+  flex-basis: 100%; /* the buttons go below */
 }
 
 /* ---------- AI suggestion (A1) - first version by Áron, Flors to restyle ---------- */
@@ -880,7 +905,12 @@ textarea {
 
 .proposal__items {
   margin: 8px 0 0;
-  padding-left: 1.5em;
+  padding-left: 0;
+}
+
+.proposal__item + .proposal__item {
+  padding-top: 8px;
+  border-top: 1px dotted var(--shadow);
 }
 
 .proposal__item {
