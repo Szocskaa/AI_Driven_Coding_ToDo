@@ -84,6 +84,7 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 |---|---|---|:-:|---|---|---|
 | A1 | AI quick add: free text → proposed title, type, due date; user confirms | A1 | 5 | Áron | `story/a1-ai-quick-add` | in review |
 | A3 | AI brain dump: one text → several proposed entries to tick and save | A3 | 3 | Áron | `story/a3-brain-dump` (builds on A1) | in review |
+| A2 | Voice input: speak → local Whisper → text in the add field | A2 | 5 | Áron | `story/a2-voice-input` (builds on A3) | in review |
 
 **A1 acceptance criteria**
 - With an API key in `.env`, a ✨ Smart add button appears next to Add; without a key it is hidden and everything else works.
@@ -98,3 +99,10 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 - Every row is ticked; unticked rows are not saved, and they may be left half-edited.
 - Rows can be edited before saving; nothing is saved until "Save ticked". If a ticked row is invalid, nothing is saved and the list stays.
 - The add field accepts up to 1000 characters for this; at most 10 entries per dump.
+
+**A2 acceptance criteria**
+- A 🎤 button next to Add appears when Whisper is installed and the browser can record; otherwise it is hidden and typing works as before. It does not need an API key.
+- Click 🎤, speak, click ■ Stop: the spoken text appears in the add field within seconds; the user then presses Add or ✨ Smart add. Nothing is saved automatically.
+- Audio is transcribed locally (faster-whisper); it never leaves the laptop. Language is detected automatically (Hungarian and English).
+- Clear messages for: microphone blocked, no speech heard, recording too long, model not downloadable. Recording stops by itself after 60 seconds.
+- `python src/manage.py download_whisper` downloads the model in advance so the first use is fast.

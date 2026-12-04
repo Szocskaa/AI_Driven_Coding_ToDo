@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
   <section class="window window--todos" id="todos-window" aria-label="Todos">
@@ -77,6 +78,11 @@
         <button type="submit" class="btn btn--primary">Add</button>
         {% if ai_available %}
           <button type="submit" class="btn btn--smart" formaction="{% url 'entries:smart_add' %}?status={{ status }}" title="Let AI read the date, time and type from your text">✨ Smart add</button>
+        {% endif %}
+        {% if voice_available %}
+          {# Hidden until voice.js confirms the browser can record. #}
+          <button type="button" class="btn btn--mic" data-voice-url="{% url 'entries:transcribe' %}" data-voice-target="{{ todo_form.title.id_for_label }}" title="Speak instead of typing" hidden>🎤</button>
+          <p class="voice-status" role="status" aria-live="polite"></p>
         {% endif %}
         {% for error in todo_form.title.errors %}
           <p class="field-error">{{ error }}</p>
@@ -168,6 +174,8 @@
       {% endif %}
     </div>
   </section>
+
+  {% if voice_available %}<script src="{% static 'entries/voice.js' %}"></script>{% endif %}
 {% endblock %}
 
 {% block taskbar %}
