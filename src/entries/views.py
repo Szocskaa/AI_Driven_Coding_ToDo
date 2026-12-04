@@ -166,15 +166,6 @@ def save_dump(request):
 
 
 @require_POST
-def toggle_done(request, pk):
-    """Mark an open todo as done, or a done todo as open again."""
-    todo = get_object_or_404(Entry, pk=pk, kind=Entry.Kind.TODO)  # notes can't be done
-    todo.done = not todo.done
-    todo.save()
-    return redirect_home(request)
-
-
-@require_POST
 def transcribe(request):
     """A2: turn a voice recording from the browser into text (JSON). Nothing is saved.
 
@@ -194,3 +185,12 @@ def transcribe(request):
     except speech.SpeechError as error:
         return JsonResponse({"error": str(error)}, status=422)
     return JsonResponse({"text": text})
+
+
+@require_POST
+def toggle_done(request, pk):
+    """Mark an open todo as done, or a done todo as open again."""
+    todo = get_object_or_404(Entry, pk=pk, kind=Entry.Kind.TODO)  # notes can't be done
+    todo.done = not todo.done
+    todo.save()
+    return redirect_home(request)
