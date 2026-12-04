@@ -473,6 +473,10 @@ textarea {
   overflow-wrap: anywhere; /* long words never break the layout */
 }
 
+.trash__date {
+  white-space: nowrap;
+}
+
 .trash__days {
   display: block;
   color: var(--text-done);
@@ -780,6 +784,15 @@ textarea {
     margin: 0 50% 0 32px; /* ...and too wide for that line, so below the title */
   }
 
+  /* todos.exe already shows "X of Y done"; this leaves room for the buttons. */
+  .taskbar__status {
+    display: none;
+  }
+}
+
+/* ---------- Narrow screens: no room for the trash table ---------- */
+
+@media (max-width: 600px) {
   /* Every row of the trash becomes a small block: the name, then the rest. */
   .trash thead {
     display: none;
@@ -798,11 +811,6 @@ textarea {
   .trash__name {
     width: 100%;
     font-weight: bold;
-  }
-
-  /* todos.exe already shows "X of Y done"; this leaves room for the buttons. */
-  .taskbar__status {
-    display: none;
   }
 }
 

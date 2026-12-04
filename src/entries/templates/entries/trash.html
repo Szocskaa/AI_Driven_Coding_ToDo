@@ -29,7 +29,7 @@
               <tr>
                 <td class="trash__name">{{ entry.title }}</td>
                 <td>{{ entry.kind }}</td>
-                <td>
+                <td class="trash__date">
                   {{ entry.deleted_at|date:"j M Y" }}
                   <span class="trash__days">{{ entry.trash_days_left }} day{{ entry.trash_days_left|pluralize }} left</span>
                 </td>
