@@ -40,7 +40,7 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 ## Layout
 
-- **From 900px wide:** desktop icons on the left, then `todos.exe`, then `assistant.exe` above `notes.txt`. The right column covers only the edge of `todos.exe`.
+- **From 900px wide:** desktop icons on the left, then `todos.exe`, then `assistant.exe` above `notes.txt`. The windows share the full width and do not cover each other until you drag them.
 - **Narrower:** windows below each other, no icons.
 - **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name, "Archive", "Settings", "Trash" and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration, except the archive, settings and trash icons and the x in their windows.
 

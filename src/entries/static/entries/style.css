@@ -911,15 +911,15 @@ textarea {
 
   .window--todos {
     flex: 3;
-    max-width: 620px;
+    max-width: 900px;
   }
 
-  /* assistant.exe and notes.txt: a bit lower, and 14px over the edge of todos.exe. */
+  /* assistant.exe and notes.txt: a bit lower, next to todos.exe. */
   .desktop__column {
     flex: 2;
-    max-width: 420px;
+    max-width: 640px;
     min-width: 0;
-    margin: 44px 0 0 -14px;
+    margin: 44px 0 0 20px;
   }
 
   /* A window that is alone on the page, such as edit.exe. */
