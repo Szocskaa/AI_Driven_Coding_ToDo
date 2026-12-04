@@ -79,3 +79,14 @@
 ## Sprint 2 (after the MVP is merged)
 
 A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI tags → A8 "what now". Owners decided when the MVP is done.
+
+| ID | Story | Backlog | Pts | Owner | Branch | Status |
+|---|---|---|:-:|---|---|---|
+| A1 | AI quick add: free text → proposed title, type, due date; user confirms | A1 | 5 | Áron | `story/a1-ai-quick-add` | in review |
+
+**A1 acceptance criteria**
+- With an API key in `.env`, a ✨ Smart add button appears next to Add; without a key it is hidden and everything else works.
+- "I have to go shopping tomorrow at 4 p.m." becomes a proposal: todo, title "Go shopping", due tomorrow 16:00.
+- Nothing is saved until the user presses Save; every field can be changed first, or the proposal discarded.
+- If the AI fails (no internet, bad key), a clear message appears and the typed text is kept.
+- Automated tests never call the real API (fakes); one optional live test runs with `RUN_LIVE_AI=1`.

@@ -22,12 +22,35 @@
         <span class="progress__percent">{{ progress.percent }}%</span>
       </div>
 
+      {% if proposal %}
+        <form method="post" action="{% url 'entries:save_proposal' %}?status={{ status }}" class="proposal" novalidate>
+          {% csrf_token %}
+          <p class="proposal__heading">✨ AI suggestion: check it, change anything, then save.</p>
+          {% if proposal_text %}<p class="proposal__original">You wrote: “{{ proposal_text }}”</p>{% endif %}
+          <input type="hidden" name="original" value="{{ proposal_text }}">
+          {% for field in proposal %}
+            <p class="proposal__field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </p>
+          {% endfor %}
+          <div class="proposal__actions">
+            <button type="submit" class="btn btn--primary">Save</button>
+            <a class="btn btn--ghost" href="?status={{ status }}">Discard</a>
+          </div>
+        </form>
+      {% endif %}
+
       <form method="post" class="capture" novalidate>
         {% csrf_token %}
         <input type="hidden" name="kind" value="todo">
         <label for="{{ todo_form.title.id_for_label }}" class="visually-hidden">{{ todo_form.title.label }}</label>
         {{ todo_form.title }}
         <button type="submit" class="btn btn--primary">Add</button>
+        {% if ai_available %}
+          <button type="submit" class="btn btn--smart" formaction="{% url 'entries:smart_add' %}?status={{ status }}" title="Let AI read the date, time and type from your text">✨ Smart add</button>
+        {% endif %}
         {% for error in todo_form.title.errors %}
           <p class="field-error">{{ error }}</p>
         {% endfor %}

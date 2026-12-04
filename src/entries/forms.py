@@ -40,6 +40,35 @@ class TodoForm(EntryForm):
         error_messages = {"title": {"required": "Please type something to add."}}
 
 
+class ProposalForm(EntryForm):
+    """The AI's suggestion (A1), shown for the user to check, change and confirm."""
+
+    due_at = forms.DateTimeField(
+        required=False,
+        label="Due",
+        input_formats=["%Y-%m-%dT%H:%M"],
+        widget=forms.DateTimeInput(
+            attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"
+        ),
+    )
+
+    class Meta:
+        model = Entry
+        fields = ["kind", "title", "due_at", "body"]
+        widgets = {
+            "kind": forms.Select,
+            "body": forms.Textarea(attrs={"rows": 2, "placeholder": "Details (optional)"}),
+        }
+        labels = {"kind": "Type", "title": "Title", "body": "Details"}
+        error_messages = {"title": {"required": "Please type something to add."}}
+
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get("kind") == Entry.Kind.NOTE:
+            cleaned["due_at"] = None  # notes have no due date
+        return cleaned
+
+
 class NoteForm(EntryForm):
     class Meta:
         model = Entry
