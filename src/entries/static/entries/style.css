@@ -77,15 +77,10 @@ body {
   line-height: 1.5;
 }
 
-/* Night: small stars on dark blue. Every gradient is one star that repeats. */
+/* Night: the same dots as by day, but softer and on dark blue. */
 .night {
   background-color: var(--night);
-  background-image:
-    radial-gradient(circle at 20px 30px, var(--white) 1.5px, transparent 2px),
-    radial-gradient(circle at 110px 70px, var(--yellow) 1.5px, transparent 2px),
-    radial-gradient(circle at 60px 125px, var(--lilac) 1px, transparent 1.5px),
-    radial-gradient(circle at 150px 160px, var(--white) 1px, transparent 1.5px);
-  background-size: 180px 180px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
 }
 
 :focus-visible {
@@ -134,7 +129,7 @@ body {
   height: 32px;
   margin: 6px auto 4px; /* top: room for the tab */
   border: 2px solid #000000;
-  background: var(--yellow);
+  background: var(--green);
 }
 
 /* The tab on top of the folder. */
@@ -145,14 +140,9 @@ body {
   left: -2px;
   width: 20px;
   height: 8px;
-  background: var(--yellow);
+  background: var(--green);
   border: 2px solid #000000;
   border-bottom: 0;
-}
-
-.icon__folder--green,
-.icon__folder--green::before {
-  background: var(--green);
 }
 
 .night .icon__calendar {

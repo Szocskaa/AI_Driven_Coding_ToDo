@@ -41,3 +41,5 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: The progress bar only counts the todos in `todos.exe`, not the archive. Why: otherwise it would always be almost full after some weeks. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: The archive has a "Reopen" button. Why: without it, a todo marked by mistake could not come back. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: Settings belong to a user, not to the whole app. Why: one person's choices should not change the app for the others. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: The backlog icon is removed from the desktop. Why: it did nothing, and the filter "Open" already shows what is left to do. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: The night desktop has no stars, only dark blue with soft dots. Why: Flors tried the stars and found them tacky. Who: Flors.

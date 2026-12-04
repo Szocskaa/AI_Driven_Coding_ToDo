@@ -101,8 +101,8 @@ class UserSettings(models.Model):
     """The choices of one user in settings.exe."""
 
     class Background(models.TextChoices):
-        DAY = "day", "Day (lilac)"
-        NIGHT = "night", "Night (stars)"
+        DAY = "day", "Day"
+        NIGHT = "night", "Night"
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="settings"

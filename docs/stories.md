@@ -99,7 +99,7 @@
 - Marking a todo as done saves the date (`done_at`); marking it as open again removes it. Todos that were already done get the date of their last change.
 - Todos that were done 3 days ago or earlier are no longer in `todos.exe` but in `archive.exe`, with a DONE label, the name and the date. "Reopen" brings them back.
 - Done todos in `todos.exe` show "auto-archives in N days". The progress bar only counts the todos in `todos.exe`.
-- `settings.exe`: archive after 3 days, 7 days or never; empty the trash after 30 or 7 days; day or night desktop. OK saves, Cancel changes nothing.
+- `settings.exe`: archive after 3 days, 7 days or never; empty the trash after 30 or 7 days; day or night desktop. The backlog icon is removed. OK saves, Cancel changes nothing.
 - Settings are saved in the database, separately for each user.
 - Both windows open with their desktop icon, or from the Start menu on phones.
 - Tests cover the archive after some days and the saved settings.

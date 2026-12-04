@@ -12,12 +12,12 @@ The app looks like an old computer desktop with three program windows: `todos.ex
 | `--purple` | `#7c3aed` | Title bar of `assistant.exe` |
 | `--blue` | `#2563eb` | Title bar of `notes.txt` |
 | `--cream` | `#fffbe0` | Notes window, like a notepad |
-| `--yellow` | `#fde047` | Backlog folder, due labels, Smart add button |
+| `--yellow` | `#fde047` | Due labels, Smart add button |
 | `--green` | `#86efac` | Archive folder |
 | `--green-light`, `--green-dark` | `#bbf7d0`, `#14532d` | DONE label |
 | `--paper-line` | `#b8ad7a` | Border of the note cards |
 | `--green-bar` | `#16a34a` | Title bar of `archive.exe` |
-| `--night` | `#1b1440` | Desktop background at night (with stars) |
+| `--night` | `#1b1440` | Desktop background at night |
 | `--navy` | `#000080` | Progress blocks, checked boxes, title bar of `settings.exe` |
 | `--white` | `#ffffff` | Boxes and fields, light edge of borders |
 | `--shadow` | `#404040` | Dark edge of borders, title bar of `trash.exe` |
@@ -60,7 +60,7 @@ In the trash: up to 600px wide, every table row becomes a small block: the name 
 
 ## Night
 
-With the night setting, `<body>` gets the class `night`. The stars are four CSS gradients that repeat, no image. The names of the icons become white.
+With the night setting, `<body>` gets the class `night`. The background becomes dark blue with the same dots as by day, only softer. The names of the icons become white.
 
 ## Progress bar
 

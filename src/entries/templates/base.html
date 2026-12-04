@@ -10,10 +10,9 @@
   {# Visitors who are not logged in have no entries: 0. #}
   {% with trash_count=user.entries.in_trash.count|default:0 %}
   <main class="desktop">
-    {# Backlog and calendar are only decoration. #}
+    {# The calendar is only decoration. #}
     <div class="desktop__icons">
-      <div class="icon" aria-hidden="true"><div class="icon__folder"></div>backlog</div>
-      <a class="icon" href="{% url 'entries:archive' %}"><div class="icon__folder icon__folder--green"></div>archive</a>
+      <a class="icon" href="{% url 'entries:archive' %}"><div class="icon__folder"></div>archive</a>
       <div class="icon" aria-hidden="true"><div class="icon__calendar">{% now "j" %}</div>calendar</div>
       <a class="icon" href="{% url 'entries:settings' %}"><div class="icon__settings">
         <svg viewBox="0 0 12 12" width="42" height="42" shape-rendering="crispEdges">

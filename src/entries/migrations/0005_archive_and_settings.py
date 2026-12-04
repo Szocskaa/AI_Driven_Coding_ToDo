@@ -30,7 +30,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('archive_days', models.PositiveSmallIntegerField(choices=[(3, '3 days'), (7, '7 days'), (0, 'never')], default=3)),
                 ('trash_days', models.PositiveSmallIntegerField(choices=[(30, '30 days'), (7, '7 days')], default=30)),
-                ('background', models.CharField(choices=[('day', 'Day (lilac)'), ('night', 'Night (stars)')], default='day', max_length=5)),
+                ('background', models.CharField(choices=[('day', 'Day'), ('night', 'Night')], default='day', max_length=5)),
                 ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='settings', to=settings.AUTH_USER_MODEL)),
             ],
             options={
