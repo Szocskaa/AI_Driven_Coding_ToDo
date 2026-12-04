@@ -29,3 +29,6 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: Every page needs a login by default (Django's `LoginRequiredMiddleware`); log out is in the Start menu. Why: new pages can't be left open by mistake, and the taskbar still fits on a phone. Who: proposed by the AI, to be confirmed by the team in the S7 review.
 - 2026-12-04: No password rules: simple passwords are allowed. Why: the app only runs on our own computers, so easy sign-up matters more; passwords are still stored hashed. Who: Flors.
 - 2026-12-04: A2 (voice input) merged into main directly, without a pull request. Why: gh CLI not set up to open PRs from Claude Code; Áron chose to merge to keep moving. Flors reviews it afterwards on main. Who: Áron Juhász.
+- 2026-12-04: New story S8: Smart add moves from `todos.exe` to its own window `assistant.exe`, with a snowman. Why: the add form stays simple and the AI is easy to recognise. Who: Flors.
+- 2026-12-04: Without an API key, `assistant.exe` stays visible but the snowman sleeps and there are no AI controls. Why: graders without a key still see the design, and nothing can fail. Who: proposed by the AI, accepted by Flors.
+- 2026-12-04: The desktop icons (backlog, archive, calendar, settings, trash) are decoration for now. Why: they would be new features that are not in the backlog. Who: Flors.

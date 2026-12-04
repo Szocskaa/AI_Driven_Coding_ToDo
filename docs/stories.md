@@ -15,7 +15,8 @@
 | S4 | Filter open/done (mark done moved to S2) | F5 | 2 | Flors | `story/s4-done-and-filter` | done (PR #2) |
 | S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | done (PR #3) |
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
-| S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | in review |
+| S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | done (PR #6) |
+| S8 | Final design: assistant window, labels, note cards, icons | F14 | - | Flors | `story/s8-final-ui` | in review |
 
 **Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.
 **Watch out:** S1, S6 and S7 all change `models.py` and create migrations. Whoever merges second pulls `main`, deletes their own new migration file and runs `makemigrations` again.
@@ -77,6 +78,13 @@
 - Entries from before accounts existed go to the first person who signs up.
 - Tests cover sign-up, login redirect, and that user A cannot see or edit user B's entry.
 
+**S8 Final design** (Flors, added on 2026-12-04, after the MVP; not estimated)
+- `todos.exe`: wide add field with only Add and a microphone next to it; due dates are yellow labels (red when overdue), DONE is green, edit and delete are small buttons.
+- `assistant.exe`: a pixel snowman, a text field, Smart add and a microphone. The AI suggestions appear here. Without an API key the snowman sleeps and there are no buttons.
+- `notes.txt`: every note is a card of ruled paper.
+- Desktop icons backlog, archive, calendar, settings and trash are decoration only. The taskbar has a button for `assistant.exe`.
+- Everything that worked before still works, also at 375 px.
+
 ## Sprint 2 (after the MVP is merged)
 
 A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI tags → A8 "what now". Owners decided when the MVP is done.
@@ -88,18 +96,18 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 | A2 | Voice input: speak → local Whisper → text in the add field | A2 | 5 | Áron | `story/a2-voice-input` (builds on A3) | done (merged without PR, see decisions) |
 
 **A1 acceptance criteria**
-- With an API key in `.env`, a ✨ Smart add button appears next to Add; without a key it is hidden and everything else works.
+- With an API key in `.env`, a Smart add button appears (since S8 in `assistant.exe`); without a key it is hidden and everything else works.
 - "I have to go shopping tomorrow at 4 p.m." becomes a proposal: todo, title "Go shopping", due tomorrow 16:00.
 - Nothing is saved until the user presses Save; every field can be changed first, or the proposal discarded.
 - If the AI fails (no internet, bad key), a clear message appears and the typed text is kept.
 - Automated tests never call the real API (fakes); one optional live test runs with `RUN_LIVE_AI=1`.
 
 **A3 acceptance criteria**
-- The same ✨ Smart add button: if the AI finds several things in the text, a list appears instead of a single card.
+- The same Smart add button: if the AI finds several things in the text, a list appears instead of a single card.
 - "dentist monday 10am, buy present for Anna, idea: pizza night" becomes 3 rows: two todos (one due Monday 10:00) and one note.
 - Every row is ticked; unticked rows are not saved, and they may be left half-edited.
 - Rows can be edited before saving; nothing is saved until "Save ticked". If a ticked row is invalid, nothing is saved and the list stays.
-- The add field accepts up to 1000 characters for this; at most 10 entries per dump.
+- The assistant field accepts up to 1000 characters for this; at most 10 entries per dump.
 
 **A2 acceptance criteria**
 - A 🎤 button next to Add appears when Whisper is installed and the browser can record; otherwise it is hidden and typing works as before. It does not need an API key.

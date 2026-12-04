@@ -1,6 +1,6 @@
 # Design: retro computer desktop
 
-The app looks like an old computer desktop with two program windows: `todos.exe` and `notes.txt`. All styles are in `src/entries/static/entries/style.css`. Reuse its colours and classes on new pages.
+The app looks like an old computer desktop with three program windows: `todos.exe`, `assistant.exe` and `notes.txt`. All styles are in `src/entries/static/entries/style.css`. Reuse its colours and classes on new pages.
 
 ## Colours
 
@@ -9,9 +9,13 @@ The app looks like an old computer desktop with two program windows: `todos.exe`
 | `--lilac` | `#c9b6ff` | Desktop background (with white dots) |
 | `--grey` | `#c0c0c0` | Todos window, buttons, taskbar |
 | `--pink` | `#ff5fa2` | Title bar of `todos.exe` |
+| `--purple` | `#7c3aed` | Title bar of `assistant.exe` |
 | `--blue` | `#2563eb` | Title bar of `notes.txt` |
 | `--cream` | `#fffbe0` | Notes window, like a notepad |
-| `--yellow` | `#fde047` | Folder icons |
+| `--yellow` | `#fde047` | Backlog folder, due labels, Smart add button |
+| `--green` | `#86efac` | Archive folder |
+| `--green-light`, `--green-dark` | `#bbf7d0`, `#14532d` | DONE label |
+| `--paper-line` | `#b8ad7a` | Border of the note cards |
 | `--navy` | `#000080` | Progress blocks, checked boxes |
 | `--white` | `#ffffff` | Boxes and fields, light edge of borders |
 | `--shadow` | `#404040` | Dark edge of borders |
@@ -21,8 +25,8 @@ The app looks like an old computer desktop with two program windows: `todos.exe`
 
 ## Fonts
 
-- **Pixelify Sans:** titles, buttons, taskbar and the "DONE" label.
-- **IBM Plex Mono:** everything else, including the percentage (in the pixel font, 50% looks like 80%).
+- **Pixelify Sans:** titles, buttons, taskbar buttons and the "DONE" label.
+- **IBM Plex Mono:** everything else, including all numbers (in the pixel font, 50% looks like 80%).
 
 Both are stored in `src/entries/static/entries/fonts/` with their licences, so the app works offline.
 
@@ -33,13 +37,17 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 ## Layout
 
-- **From 900px wide:** desktop icons on the left, windows side by side. The notes window covers only the edge of the todos window.
+- **From 900px wide:** desktop icons on the left, then `todos.exe`, then `assistant.exe` above `notes.txt`. The right column covers only the edge of `todos.exe`.
 - **Narrower:** windows below each other, no icons.
-- **Taskbar:** always at the bottom. `todos.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration.
+- **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration.
 
 ## Moving windows
 
 `src/entries/static/entries/windows.js` (no library) lets you drag a window by its title bar, from 900px wide. The browser remembers the positions. Double click on a title bar puts the window back. Without JavaScript the windows just stay in place.
+
+## Icons
+
+The snowman (`snowman.html`), gear and trash can are small pixel SVGs; the folders and the calendar are only CSS. The microphone (`mic_button.html`) is a normal line icon on purpose. The trash always shows 0, because deleted entries are gone for good.
 
 ## Progress bar
 
