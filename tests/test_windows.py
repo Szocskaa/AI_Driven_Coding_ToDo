@@ -1,4 +1,4 @@
-"""S2: todos and notes live in two separate windows."""
+"""S2 and S8: todos, assistant and notes live in separate windows."""
 
 import pytest
 
@@ -10,7 +10,13 @@ pytestmark = pytest.mark.django_db
 def split_windows(html):
     """Return the HTML of the todos window and of the notes window."""
     before_notes, notes = html.split('id="notes-window"')
-    return before_notes.split('id="todos-window"')[1], notes
+    before_assistant, _ = before_notes.split('id="assistant-window"')
+    return before_assistant.split('id="todos-window"')[1], notes
+
+
+def get_assistant(html):
+    """Return the HTML of the assistant window."""
+    return html.split('id="assistant-window"')[1].split('id="notes-window"')[0]
 
 
 def test_each_window_shows_only_its_own_entries(client, user):
@@ -51,3 +57,29 @@ def test_taskbar_shows_progress(client, user):
     user.entries.create(title="b")
 
     assert "1/2 done" in client.get("/").content.decode()
+
+
+def test_smart_add_is_in_the_assistant_window(client, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+
+    html = client.get("/").content.decode()
+
+    assert "Smart add" in get_assistant(html)
+    assert "Smart add" not in split_windows(html)[0]
+    assert "Tell me what you need to do" in html
+
+
+def test_assistant_sleeps_without_api_key(client, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+    assistant = get_assistant(client.get("/").content.decode())
+
+    assert "asleep" in assistant
+    assert "<form" not in assistant  # nothing that could fail
+
+
+def test_desktop_icons_are_shown(client):
+    html = client.get("/").content.decode()
+
+    for name in ["backlog", "archive", "calendar", "settings", "trash"]:
+        assert f"</div>{name}</div>" in html

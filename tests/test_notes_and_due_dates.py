@@ -66,7 +66,17 @@ def test_overdue_todo_is_highlighted_in_list(client, user):
     html = client.get("/").content.decode()
 
     assert "entry--overdue" in html
-    assert "(overdue)" in html
+    assert "OVERDUE" in html
+
+
+def test_due_label_shows_the_year_only_if_it_is_not_this_year():
+    now = timezone.localtime()
+    this_year = now.replace(month=12, day=5, hour=16, minute=0)
+    later = this_year.replace(year=now.year + 1)
+
+    # done=True, so the label never says OVERDUE, whatever day the test runs
+    assert Entry(title="a", done=True, due_at=this_year).due_label == "DUE 5 DEC · 16:00"
+    assert Entry(title="b", done=True, due_at=later).due_label == f"DUE 5 DEC {now.year + 1} · 16:00"
 
 
 def test_note_and_todo_are_marked_by_kind_in_list(client, user):

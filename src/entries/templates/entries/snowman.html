@@ -1,0 +1,23 @@
+{# Pixel snowman: the black shapes are the outline, the white ones go on top. #}
+<svg class="snowman" viewBox="0 0 16 18" width="80" height="90" shape-rendering="crispEdges" aria-hidden="true">
+  <g fill="#000000">
+    <rect x="4" y="4" width="8" height="6"/><rect x="3" y="5" width="10" height="4"/>
+    <rect x="3" y="10" width="10" height="8"/><rect x="2" y="11" width="12" height="6"/><rect x="1" y="12" width="14" height="4"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="5" y="4" width="6" height="6"/><rect x="4" y="5" width="8" height="4"/>
+    <rect x="4" y="10" width="8" height="7"/><rect x="3" y="11" width="10" height="6"/><rect x="2" y="12" width="12" height="4"/>
+  </g>
+  {# Hat #}
+  <rect x="5" y="0" width="6" height="3" fill="#ff5fa2"/><rect x="3" y="3" width="10" height="1" fill="#ff5fa2"/>
+  <rect x="5" y="2" width="6" height="1" fill="#000000"/>
+  {# Eyes: open when the AI is available, closed when it is asleep #}
+  {% if ai_available %}
+    <rect x="6" y="5" width="1" height="2"/><rect x="9" y="5" width="1" height="2"/>
+  {% else %}
+    <rect x="5" y="6" width="2" height="1"/><rect x="9" y="6" width="2" height="1"/>
+  {% endif %}
+  <rect x="8" y="7" width="3" height="1" fill="#f97316"/>
+  {# Buttons #}
+  <rect x="7" y="12" width="2" height="1"/><rect x="7" y="14" width="2" height="1"/>
+</svg>

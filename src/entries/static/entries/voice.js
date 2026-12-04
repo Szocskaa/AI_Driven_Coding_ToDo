@@ -1,14 +1,17 @@
 // A2 voice input: record with the microphone, let the server (local Whisper) turn the
-// recording into text, and put the text into the add field. Nothing is saved here:
-// the user checks the text and then presses Add or ✨ Smart add.
-// Without this file (or in a browser that cannot record) the 🎤 button stays hidden.
+// recording into text, and put the text into the field next to the button. Nothing is
+// saved here: the user checks the text and then presses Add or Smart add.
+// Without this file (or in a browser that cannot record) the microphone buttons stay hidden.
 
 const MAX_SECONDS = 60; // stop automatically after one minute
 
-const button = document.querySelector(".btn--mic");
-const statusLine = document.querySelector(".voice-status");
+const micButtons = document.querySelectorAll(".btn--mic"); // todos.exe and assistant.exe
 const canRecord =
-  button && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder;
+  navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder;
+
+// Only one recording at a time: the button in use, and the status line of its form.
+let button = null;
+let statusLine = null;
 
 let recorder = null;
 let chunks = [];
@@ -22,10 +25,14 @@ function showStatus(text, isError = false) {
 
 function setButton(state) {
   // state: "idle", "recording" or "busy"
-  button.classList.toggle("is-recording", state === "recording");
-  button.disabled = state === "busy";
-  button.textContent = state === "recording" ? "■ Stop" : "🎤";
-  button.title = state === "recording" ? "Stop recording" : "Speak instead of typing";
+  const label = state === "recording" ? "Stop recording" : "Voice input";
+  button.classList.toggle("is-recording", state === "recording"); // the CSS swaps the icon
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  for (const micButton of micButtons) {
+    // While one button records, the other one has to wait.
+    micButton.disabled = state === "busy" || (state === "recording" && micButton !== button);
+  }
 }
 
 async function startRecording() {
@@ -48,10 +55,10 @@ async function startRecording() {
 
   seconds = 0;
   setButton("recording");
-  showStatus("Recording… 0 s. Press ■ Stop when you are done.");
+  showStatus("Recording… 0 s. Press the button again to stop.");
   timer = setInterval(() => {
     seconds += 1;
-    showStatus(`Recording… ${seconds} s. Press ■ Stop when you are done.`);
+    showStatus(`Recording… ${seconds} s. Press the button again to stop.`);
     if (seconds >= MAX_SECONDS) stopRecording();
   }, 1000);
 }
@@ -81,7 +88,7 @@ async function sendRecording(blob) {
     const field = document.getElementById(button.dataset.voiceTarget);
     field.value = field.value.trim() ? `${field.value.trim()} ${result.text}` : result.text;
     field.focus();
-    showStatus("Done. Check the text, then press Add or ✨ Smart add.");
+    showStatus("Done. Check the text before you add it.");
   } catch (error) {
     showStatus(error.message || "Could not reach the app. Is the server running?", true);
   } finally {
@@ -90,9 +97,16 @@ async function sendRecording(blob) {
 }
 
 if (canRecord) {
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    if (recorder && recorder.state === "recording") stopRecording();
-    else startRecording();
-  });
+  for (const micButton of micButtons) {
+    micButton.hidden = false;
+    micButton.addEventListener("click", () => {
+      if (recorder && recorder.state === "recording") {
+        stopRecording();
+        return;
+      }
+      button = micButton;
+      statusLine = button.closest("form").querySelector(".voice-status");
+      startRecording();
+    });
+  }
 }
