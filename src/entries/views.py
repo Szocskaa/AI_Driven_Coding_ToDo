@@ -2,12 +2,13 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_not_required
 from django.contrib.auth.forms import UserCreationForm
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from ai import llm
+from ai import llm, speech
 
 from .forms import BrainDumpFormSet, NoteForm, ProposalForm, TodoForm
 from .models import Entry
@@ -90,6 +91,7 @@ def render_home(
             "notes": request.user.entries.filter(kind=Entry.Kind.NOTE),
             "progress": get_progress(request.user),
             "ai_available": llm.is_available(),
+            "voice_available": speech.is_available(),
             "proposal": proposal,
             "dump": dump,
             "proposal_text": proposal_text,
@@ -185,6 +187,28 @@ def save_dump(request):
         form.save()
     messages.success(request, f"{len(chosen)} entries added." if len(chosen) > 1 else "Entry added.")
     return redirect_home(request)
+
+
+@require_POST
+def transcribe(request):
+    """A2: turn a voice recording from the browser into text (JSON). Nothing is saved.
+
+    The text goes into the add field; the user then presses Add or Smart add.
+    """
+    if not speech.is_available():
+        return JsonResponse({"error": "Voice input is not installed."}, status=503)
+
+    audio = request.FILES.get("audio")
+    if audio is None or audio.size == 0:
+        return JsonResponse({"error": "No recording received. Please try again."}, status=400)
+    if audio.size > speech.MAX_AUDIO_BYTES:
+        return JsonResponse({"error": "The recording is too long."}, status=400)
+
+    try:
+        text = speech.transcribe(audio)
+    except speech.SpeechError as error:
+        return JsonResponse({"error": str(error)}, status=422)
+    return JsonResponse({"text": text})
 
 
 @require_POST

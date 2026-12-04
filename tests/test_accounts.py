@@ -74,7 +74,17 @@ def test_wrong_password_shows_an_error(visitor, user):
 
 
 @pytest.mark.parametrize(
-    "name", ["home", "edit_entry", "delete_entry", "toggle_done", "smart_add", "save_proposal", "save_dump"]
+    "name",
+    [
+        "home",
+        "edit_entry",
+        "delete_entry",
+        "toggle_done",
+        "smart_add",
+        "save_proposal",
+        "save_dump",
+        "transcribe",
+    ],
 )
 def test_visitors_are_sent_to_the_login_page(visitor, other_entry, name):
     args = [other_entry.pk] if name in ("edit_entry", "delete_entry", "toggle_done") else []
