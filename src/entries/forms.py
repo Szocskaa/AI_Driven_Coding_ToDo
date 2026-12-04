@@ -39,6 +39,12 @@ class TodoForm(EntryForm):
         labels = {"title": "New todo", "body": "Details"}
         error_messages = {"title": {"required": "Please type something to add."}}
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Smart add (A3) may get a whole brain dump in this field, so let the browser
+        # accept longer text. A plain Add still saves at most 200 characters.
+        self.fields["title"].widget.attrs["maxlength"] = 1000
+
 
 class ProposalForm(EntryForm):
     """The AI's suggestion (A1), shown for the user to check, change and confirm."""
@@ -67,6 +73,19 @@ class ProposalForm(EntryForm):
         if cleaned.get("kind") == Entry.Kind.NOTE:
             cleaned["due_at"] = None  # notes have no due date
         return cleaned
+
+
+class BrainDumpItemForm(ProposalForm):
+    """One row of the A3 brain dump list: a proposal plus an 'include' tick box."""
+
+    include = forms.BooleanField(required=False, initial=True, label="Add")
+
+    class Meta(ProposalForm.Meta):
+        fields = ["kind", "title", "due_at", "body"]
+        widgets = {**ProposalForm.Meta.widgets, "body": forms.HiddenInput}
+
+
+BrainDumpFormSet = forms.formset_factory(BrainDumpItemForm, extra=0)
 
 
 class NoteForm(EntryForm):

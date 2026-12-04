@@ -30,11 +30,13 @@ def fake_ai(monkeypatch, ai_on):
 
     def fake_parse(text, now):
         calls.append((text, now))
-        return llm.Proposal(
-            kind="todo", title="Shopping", due_at=datetime(2026, 12, 5, 16, 0), body=""
-        )
+        return [
+            llm.Proposal(
+                kind="todo", title="Shopping", due_at=datetime(2026, 12, 5, 16, 0), body=""
+            )
+        ]
 
-    monkeypatch.setattr(llm, "parse_quick_add", fake_parse)
+    monkeypatch.setattr(llm, "parse_entries", fake_parse)
     return calls
 
 
@@ -115,7 +117,7 @@ def test_ai_error_shows_message_and_keeps_text(client, ai_on, monkeypatch):
     def broken(text, now):
         raise llm.AIError("Could not reach the AI. Check your internet connection.")
 
-    monkeypatch.setattr(llm, "parse_quick_add", broken)
+    monkeypatch.setattr(llm, "parse_entries", broken)
 
     response = client.post("/smart-add/", {"title": "dentist friday 10am"})
 
@@ -139,30 +141,32 @@ def test_smart_add_only_accepts_post(client, ai_on):
 # --- The llm module itself -----------------------------------------------------
 
 
-def test_parse_quick_add_without_key_raises(ai_off):
+def test_parse_without_key_raises(ai_off):
     with pytest.raises(llm.AIError):
-        llm.parse_quick_add("anything", datetime(2026, 12, 4, 14, 30))
+        llm.parse_entries("anything", datetime(2026, 12, 4, 14, 30))
 
 
-def _fake_client(output, stop_reason="end_turn"):
+def _fake_client(*items, stop_reason="end_turn"):
+    """A stand-in for anthropic.Anthropic() that returns the given entries."""
+    output = llm._EntriesOutput(entries=list(items)) if stop_reason != "refusal" else None
     response = SimpleNamespace(parsed_output=output, stop_reason=stop_reason)
     return SimpleNamespace(messages=SimpleNamespace(parse=lambda **kwargs: response))
 
 
-def test_parse_quick_add_converts_claude_output(ai_on):
+def test_parse_converts_claude_output(ai_on):
     output = llm._QuickAddOutput(
         kind="todo", title=" Go shopping ", due_at="2026-12-05T16:00", details=""
     )
 
-    proposal = llm.parse_quick_add("x", datetime(2026, 12, 4, 14, 30), client=_fake_client(output))
+    proposals = llm.parse_entries("x", datetime(2026, 12, 4, 14, 30), client=_fake_client(output))
 
-    assert proposal == llm.Proposal("todo", "Go shopping", datetime(2026, 12, 5, 16, 0), "")
+    assert proposals == [llm.Proposal("todo", "Go shopping", datetime(2026, 12, 5, 16, 0), "")]
 
 
 def test_bad_date_from_claude_is_ignored(ai_on):
     output = llm._QuickAddOutput(kind="todo", title="X", due_at="tomorrow-ish", details="")
 
-    proposal = llm.parse_quick_add("x", datetime(2026, 12, 4), client=_fake_client(output))
+    [proposal] = llm.parse_entries("x", datetime(2026, 12, 4), client=_fake_client(output))
 
     assert proposal.due_at is None
 
@@ -170,14 +174,14 @@ def test_bad_date_from_claude_is_ignored(ai_on):
 def test_notes_never_get_a_due_date(ai_on):
     output = llm._QuickAddOutput(kind="note", title="Idea", due_at="2026-12-05T16:00", details="")
 
-    proposal = llm.parse_quick_add("x", datetime(2026, 12, 4), client=_fake_client(output))
+    [proposal] = llm.parse_entries("x", datetime(2026, 12, 4), client=_fake_client(output))
 
     assert proposal.due_at is None
 
 
 def test_refusal_raises_friendly_error(ai_on):
     with pytest.raises(llm.AIError):
-        llm.parse_quick_add("x", datetime(2026, 12, 4), client=_fake_client(None, "refusal"))
+        llm.parse_entries("x", datetime(2026, 12, 4), client=_fake_client(stop_reason="refusal"))
 
 
 # --- Optional: one real call, only when asked for -----------------------------
@@ -187,7 +191,7 @@ def test_refusal_raises_friendly_error(ai_on):
     os.getenv("RUN_LIVE_AI") != "1", reason="set RUN_LIVE_AI=1 to call the real Claude API"
 )
 def test_live_claude_understands_the_handout_example():
-    proposal = llm.parse_quick_add(
+    [proposal] = llm.parse_entries(
         "I have to go shopping tomorrow at 4 p.m.", datetime(2026, 12, 4, 14, 30)
     )
 

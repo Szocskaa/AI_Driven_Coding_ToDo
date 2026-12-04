@@ -83,6 +83,7 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 | ID | Story | Backlog | Pts | Owner | Branch | Status |
 |---|---|---|:-:|---|---|---|
 | A1 | AI quick add: free text → proposed title, type, due date; user confirms | A1 | 5 | Áron | `story/a1-ai-quick-add` | in review |
+| A3 | AI brain dump: one text → several proposed entries to tick and save | A3 | 3 | Áron | `story/a3-brain-dump` (builds on A1) | in review |
 
 **A1 acceptance criteria**
 - With an API key in `.env`, a ✨ Smart add button appears next to Add; without a key it is hidden and everything else works.
@@ -90,3 +91,10 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 - Nothing is saved until the user presses Save; every field can be changed first, or the proposal discarded.
 - If the AI fails (no internet, bad key), a clear message appears and the typed text is kept.
 - Automated tests never call the real API (fakes); one optional live test runs with `RUN_LIVE_AI=1`.
+
+**A3 acceptance criteria**
+- The same ✨ Smart add button: if the AI finds several things in the text, a list appears instead of a single card.
+- "dentist monday 10am, buy present for Anna, idea: pizza night" becomes 3 rows: two todos (one due Monday 10:00) and one note.
+- Every row is ticked; unticked rows are not saved, and they may be left half-edited.
+- Rows can be edited before saving; nothing is saved until "Save ticked". If a ticked row is invalid, nothing is saved and the list stays.
+- The add field accepts up to 1000 characters for this; at most 10 entries per dump.
