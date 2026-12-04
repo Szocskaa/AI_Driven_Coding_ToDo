@@ -32,3 +32,7 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: New story S8: Smart add moves from `todos.exe` to its own window `assistant.exe`, with a snowman. Why: the add form stays simple and the AI is easy to recognise. Who: Flors.
 - 2026-12-04: Without an API key, `assistant.exe` stays visible but the snowman sleeps and there are no AI controls. Why: graders without a key still see the design, and nothing can fail. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: The desktop icons (backlog, archive, calendar, settings, trash) are decoration for now. Why: they would be new features that are not in the backlog. Who: Flors.
+- 2026-12-04: New story S9 (F15, value 3, 3 points): a trash to get deleted notes and todos back. Why: deleting by mistake should not lose anything. Who: idea by Áron, accepted by Flors. This replaces the S8 decision that the trash icon is only decoration.
+- 2026-12-04: Deleting fills in a date (`deleted_at`) instead of using a second table. Why: one new field is enough, and restoring only empties it again. Who: Flors.
+- 2026-12-04: The 30-day limit is checked when the start page or the trash is opened. Why: no background program is needed, so the app still runs from a plain download. Who: Flors.
+- 2026-12-04: `trash.exe` is a page of its own, and deleting forever asks for confirmation. Why: simpler than a fourth window on the desktop, and it cannot be undone. Who: proposed by the AI, accepted by Flors.

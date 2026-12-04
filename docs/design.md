@@ -18,9 +18,10 @@ The app looks like an old computer desktop with three program windows: `todos.ex
 | `--paper-line` | `#b8ad7a` | Border of the note cards |
 | `--navy` | `#000080` | Progress blocks, checked boxes |
 | `--white` | `#ffffff` | Boxes and fields, light edge of borders |
-| `--shadow` | `#404040` | Dark edge of borders |
+| `--shadow` | `#404040` | Dark edge of borders, title bar of `trash.exe` |
 | `--text-icon` | `#1a1033` | Names of the desktop icons |
 | `--text-done` | `#555555` | Done todos, placeholders |
+| `--red` | `#b91c1c` | Delete buttons in the trash |
 | `--error` | `#a00000` | Errors and overdue todos |
 
 ## Fonts
@@ -39,7 +40,7 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 - **From 900px wide:** desktop icons on the left, then `todos.exe`, then `assistant.exe` above `notes.txt`. The right column covers only the edge of `todos.exe`.
 - **Narrower:** windows below each other, no icons.
-- **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration.
+- **Taskbar:** always at the bottom. `todos.exe`, `assistant.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name, "Trash" and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration, except the trash icon and the x of `trash.exe`.
 
 ## Moving windows
 
@@ -47,7 +48,11 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 ## Icons
 
-The snowman (`snowman.html`), gear and trash can are small pixel SVGs; the folders and the calendar are only CSS. The microphone (`mic_button.html`) is a normal line icon on purpose. The trash always shows 0, because deleted entries are gone for good.
+The snowman (`snowman.html`), gear and trash can are small pixel SVGs; the folders and the calendar are only CSS. The microphone (`mic_button.html`) is a normal line icon on purpose. The red circle on the trash shows how many entries are in it.
+
+## Trash window
+
+`trash.exe` is a page of its own, like `edit.exe`. Up to 600px wide, every table row becomes a small block: the name on top, the rest below.
 
 ## Progress bar
 
