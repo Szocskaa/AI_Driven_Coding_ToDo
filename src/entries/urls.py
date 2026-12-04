@@ -9,4 +9,6 @@ urlpatterns = [
     path("entries/<int:pk>/edit/", views.edit_entry, name="edit_entry"),
     path("entries/<int:pk>/delete/", views.delete_entry, name="delete_entry"),
     path("entries/<int:pk>/toggle/", views.toggle_done, name="toggle_done"),
+    path("smart-add/", views.smart_add, name="smart_add"),
+    path("smart-add/save/", views.save_proposal, name="save_proposal"),
 ]
