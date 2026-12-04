@@ -40,6 +40,8 @@
   --green: #86efac;
   --green-light: #bbf7d0;
   --green-dark: #14532d;
+  --green-bar: #16a34a;
+  --night: #1b1440;
   --paper-line: #b8ad7a;
   --white: #ffffff;
   --shadow: #404040;
@@ -73,6 +75,17 @@ body {
   font-family: var(--font-text);
   font-size: 16px;
   line-height: 1.5;
+}
+
+/* Night: small stars on dark blue. Every gradient is one star that repeats. */
+.night {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(circle at 20px 30px, var(--white) 1.5px, transparent 2px),
+    radial-gradient(circle at 110px 70px, var(--yellow) 1.5px, transparent 2px),
+    radial-gradient(circle at 60px 125px, var(--lilac) 1px, transparent 1.5px),
+    radial-gradient(circle at 150px 160px, var(--white) 1px, transparent 1.5px);
+  background-size: 180px 180px;
 }
 
 :focus-visible {
@@ -110,6 +123,11 @@ body {
   text-decoration: none; /* the trash is a link */
 }
 
+.night .icon {
+  color: var(--white);
+  outline-color: var(--white);
+}
+
 .icon__folder {
   position: relative;
   width: 42px;
@@ -135,6 +153,18 @@ body {
 .icon__folder--green,
 .icon__folder--green::before {
   background: var(--green);
+}
+
+.night .icon__calendar {
+  color: var(--text-icon); /* the number is on white paper */
+}
+
+.night .icon__settings path {
+  fill: var(--grey);
+}
+
+.night .icon__settings rect {
+  fill: var(--night);
 }
 
 /* A white sheet with a red strip on top and today's date. */
@@ -221,6 +251,14 @@ body {
 
 .window--assistant .titlebar {
   background: var(--purple);
+}
+
+.window--archive .titlebar {
+  background: var(--green-bar);
+}
+
+.window--settings .titlebar {
+  background: var(--navy);
 }
 
 .window--trash .titlebar {
@@ -448,6 +486,32 @@ textarea {
   margin-left: auto; /* away from the other buttons */
 }
 
+.dialog__buttons--right {
+  justify-content: flex-end;
+}
+
+/* ---------- Settings window: a group of fields with a title in the border ---------- */
+
+.group {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 4px 12px 8px;
+  border: 2px groove var(--white);
+}
+
+.group legend {
+  padding: 0 6px;
+  font-family: var(--font-title);
+}
+
+.group p {
+  margin: 8px 0;
+}
+
+.group .group__help {
+  font-size: 14px;
+}
+
 /* ---------- Trash window ---------- */
 
 .trash {
@@ -627,6 +691,13 @@ textarea {
   font-size: 12px;
 }
 
+/* Small grey text below a todo, e.g. "auto-archives in 2 days". */
+.entry__hint {
+  display: block;
+  color: var(--text-done);
+  font-size: 12px;
+}
+
 .entry--overdue .entry__due {
   background: var(--error);
   color: var(--white);
@@ -779,7 +850,7 @@ textarea {
     gap: 4px 8px;
   }
 
-  .entry__done-label {
+  .entry--todo .entry__done-label {
     order: 1; /* after the buttons... */
     margin: 0 50% 0 32px; /* ...and too wide for that line, so below the title */
   }

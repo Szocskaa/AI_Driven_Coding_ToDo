@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Entry
+from .models import Entry, UserSettings
 
 
 class EntryForm(forms.ModelForm):
@@ -98,3 +98,14 @@ class NoteForm(EntryForm):
     def save(self, commit=True):
         self.instance.kind = Entry.Kind.NOTE
         return super().save(commit)
+
+
+class SettingsForm(forms.ModelForm):
+    class Meta:
+        model = UserSettings
+        fields = ["archive_days", "trash_days", "background"]
+        widgets = {"background": forms.RadioSelect}
+        labels = {
+            "archive_days": "Archive done todos after",
+            "trash_days": "Empty trash after",
+        }

@@ -6,21 +6,21 @@
   <title>{% block title %}Notes & Todos{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'entries/style.css' %}">
 </head>
-<body>
+<body{% if user.settings.background == "night" %} class="night"{% endif %}>
   {# Visitors who are not logged in have no entries: 0. #}
   {% with trash_count=user.entries.in_trash.count|default:0 %}
   <main class="desktop">
-    {# Only the trash can be opened; the other icons are decoration. #}
+    {# Backlog and calendar are only decoration. #}
     <div class="desktop__icons">
       <div class="icon" aria-hidden="true"><div class="icon__folder"></div>backlog</div>
-      <div class="icon" aria-hidden="true"><div class="icon__folder icon__folder--green"></div>archive</div>
+      <a class="icon" href="{% url 'entries:archive' %}"><div class="icon__folder icon__folder--green"></div>archive</a>
       <div class="icon" aria-hidden="true"><div class="icon__calendar">{% now "j" %}</div>calendar</div>
-      <div class="icon" aria-hidden="true"><div class="icon__settings">
+      <a class="icon" href="{% url 'entries:settings' %}"><div class="icon__settings">
         <svg viewBox="0 0 12 12" width="42" height="42" shape-rendering="crispEdges">
           <path fill="#404040" d="M5 0h2v12h-2zM0 5h12v2h-12zM2 2h8v8h-8zM1 1h2v2h-2zM9 1h2v2h-2zM1 9h2v2h-2zM9 9h2v2h-2z"/>
           <rect x="4" y="4" width="4" height="4" fill="#c9b6ff"/>
         </svg>
-      </div>settings</div>
+      </div>settings</a>
       <a class="icon" href="{% url 'entries:trash' %}" aria-label="trash ({{ trash_count }})"><div class="icon__trash">
         <svg viewBox="0 0 12 14" width="36" height="42" shape-rendering="crispEdges">
           <path d="M4 0h4v1h-4zM0 1h12v3h-12zM1 4h10v10h-10z"/>
@@ -50,7 +50,9 @@
         <summary class="taskbar__button taskbar__button--start">Start</summary>
         <div class="start__menu">
           <p class="start__user">{{ user.username }}</p>
-          {# On phones there are no desktop icons, so this is the way to the trash. #}
+          {# On phones there are no desktop icons, so this menu has links. #}
+          <a class="btn btn--small" href="{% url 'entries:archive' %}">Archive</a>
+          <a class="btn btn--small" href="{% url 'entries:settings' %}">Settings</a>
           <a class="btn btn--small" href="{% url 'entries:trash' %}">Trash ({{ trash_count }})</a>
           <form method="post" action="{% url 'entries:logout' %}">
             {% csrf_token %}

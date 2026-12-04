@@ -67,7 +67,7 @@ for (const win of windows) {
 
   titlebar.addEventListener("pointerdown", (event) => {
     if (!bigScreen.matches || event.button !== 0) return; // left mouse button only
-    if (event.target.closest("a")) return; // the x of trash.exe is a link, not a handle
+    if (event.target.closest("a")) return; // in some windows the x is a link, not a handle
     const saved = layout.positions[win.id] || { x: 0, y: 0 };
     const position = moveWindow(win, saved.x, saved.y); // where it really is now
     dragStart = { x: event.clientX - position.x, y: event.clientY - position.y };

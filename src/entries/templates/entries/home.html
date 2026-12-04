@@ -68,6 +68,7 @@
                 {% if todo.body %}
                   <p class="entry__body">{{ todo.body|truncatewords:30|linebreaksbr }}</p>
                 {% endif %}
+                {% if todo.days_left %}<span class="entry__hint">auto-archives in {{ todo.days_left }} day{{ todo.days_left|pluralize }}</span>{% endif %}
               </div>
               {% if todo.done %}<span class="entry__done-label">DONE</span>{% endif %}
               <div class="entry__actions">
