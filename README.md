@@ -23,6 +23,7 @@ python src/manage.py migrate      # creates the SQLite database (src/db.sqlite3)
 python src/manage.py runserver    # open http://127.0.0.1:8000
 ```
 
+- First time: choose **Create an account** on the login page. Accounts are only stored on your computer.
 - Run the tests: `pytest`
 - Admin pages (optional): `python src/manage.py createsuperuser`, then open http://127.0.0.1:8000/admin
 - AI features (optional): copy `.env.example` to `.env` and add your `ANTHROPIC_API_KEY`. Everything else works without it.

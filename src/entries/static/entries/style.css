@@ -286,6 +286,7 @@ body {
 }
 
 input[type="text"],
+input[type="password"],
 input[type="datetime-local"],
 textarea {
   max-width: 100%;
@@ -362,8 +363,22 @@ textarea {
   display: block;
 }
 
-.dialog input[type="text"] {
+.dialog input[type="text"],
+.dialog input[type="password"] {
   width: 100%;
+}
+
+.dialog__field {
+  margin: 12px 0;
+}
+
+.dialog__help {
+  font-size: 14px;
+}
+
+.dialog__help ul {
+  margin: 4px 0;
+  padding-left: 20px;
 }
 
 .dialog__buttons {
@@ -561,6 +576,50 @@ textarea {
 
 .taskbar__button--start {
   font-weight: bold;
+}
+
+/* The Start menu: your name and Log out. */
+.start {
+  position: relative;
+}
+
+.start summary {
+  list-style: none; /* no small triangle */
+  cursor: pointer;
+}
+
+.start summary::-webkit-details-marker {
+  display: none; /* the same for Safari */
+}
+
+.start[open] summary {
+  border-color: var(--sunken);
+}
+
+.start__menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 160px;
+  max-width: 280px;
+  padding: 10px;
+  background: var(--grey);
+  border: 3px solid;
+  border-color: var(--raised);
+  font-size: 16px;
+}
+
+.start__user {
+  margin: 0 0 8px;
+  overflow: hidden;
+  font-family: var(--font-text);
+  font-weight: bold;
+  text-overflow: ellipsis;
+}
+
+.start__menu .btn {
+  width: 100%;
+  padding: 4px 8px;
 }
 
 .taskbar__button.is-active {

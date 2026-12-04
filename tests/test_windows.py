@@ -13,9 +13,9 @@ def split_windows(html):
     return before_notes.split('id="todos-window"')[1], notes
 
 
-def test_each_window_shows_only_its_own_entries(client):
-    Entry.objects.create(title="Buy milk")
-    Entry.objects.create(title="Gift ideas", body="book\nscarf", kind="note")
+def test_each_window_shows_only_its_own_entries(client, user):
+    user.entries.create(title="Buy milk")
+    user.entries.create(title="Gift ideas", body="book\nscarf", kind="note")
 
     todos, notes = split_windows(client.get("/").content.decode())
 
@@ -46,8 +46,8 @@ def test_error_is_shown_in_the_window_that_was_used(client, kind):
     assert Entry.objects.count() == 0
 
 
-def test_taskbar_shows_progress(client):
-    Entry.objects.create(title="a", done=True)
-    Entry.objects.create(title="b")
+def test_taskbar_shows_progress(client, user):
+    user.entries.create(title="a", done=True)
+    user.entries.create(title="b")
 
     assert "1/2 done" in client.get("/").content.decode()

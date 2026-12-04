@@ -35,6 +35,8 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Every page needs a login, unless its view says @login_not_required.
+    "django.contrib.auth.middleware.LoginRequiredMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -66,12 +68,13 @@ DATABASES = {
     }
 }
 
-AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
-]
+# Local-only app: simple passwords are fine, so there are no password rules.
+# Passwords are still stored hashed, never as plain text.
+AUTH_PASSWORD_VALIDATORS = []
+
+LOGIN_URL = "entries:login"
+LOGIN_REDIRECT_URL = "entries:home"
+LOGOUT_REDIRECT_URL = "entries:login"
 
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "Europe/Budapest"

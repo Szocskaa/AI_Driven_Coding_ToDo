@@ -8,10 +8,10 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture
-def entries():
-    Entry.objects.create(title="open todo")
-    Entry.objects.create(title="done todo", done=True)
-    Entry.objects.create(title="a note", kind="note")
+def entries(user):
+    user.entries.create(title="open todo")
+    user.entries.create(title="done todo", done=True)
+    user.entries.create(title="a note", kind="note")
 
 
 @pytest.mark.parametrize(
@@ -56,8 +56,8 @@ def test_filter_is_kept_after_adding(client, kind):
     assert response.url == "/?status=open"
 
 
-def test_empty_filter_has_its_own_message(client):
-    todo = Entry.objects.create(title="only one")
+def test_empty_filter_has_its_own_message(client, user):
+    todo = user.entries.create(title="only one")
     assert "No done todos yet." in client.get("/?status=done").content.decode()
 
     todo.done = True

@@ -35,7 +35,7 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 - **From 900px wide:** desktop icons on the left, windows side by side. The notes window covers only the edge of the todos window.
 - **Narrower:** windows below each other, no icons.
-- **Taskbar:** always at the bottom. `todos.exe` and `notes.txt` go to their window. "Start", the desktop icons and the small title bar buttons are decoration.
+- **Taskbar:** always at the bottom. `todos.exe` and `notes.txt` go to their window. "Start" opens a small menu with your name and "Log out" (a `<details>` element, no JavaScript). The desktop icons and the small title bar buttons are decoration.
 
 ## Moving windows
 

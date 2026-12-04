@@ -32,7 +32,7 @@ A retro desktop with two windows and a taskbar (look: `docs/design.md`). Side by
    - **Note list,** newest first: title in bold, text, tags, edit and delete actions; **no** done control.
 3. **Empty state** in each window: friendly message + hint to add the first entry.
 4. **Messages:** short success/error banners ("Entry added", "Entry deleted").
-5. **Taskbar:** a button for each window and "X/Y done". With S7 also the logged-in user and log out.
+5. **Taskbar:** a button for each window and "X/Y done". The Start menu shows the logged-in user and "Log out" (S7).
 
 ### 3. Edit entry (S5)
 Same fields as capture, prefilled. Save / Cancel. **Delete** asks for confirmation on a separate confirm view (S5).

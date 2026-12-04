@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up{% endblock %}
+
+{% block content %}
+  <section class="window window--dialog" id="signup-window" aria-label="Sign up">
+    <header class="titlebar">
+      <p class="titlebar__name">signup.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <span class="titlebar__button" aria-hidden="true">x</span>
+    </header>
+
+    <div class="window__content dialog">
+      <h1>Create an account</h1>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "entries/account_fields.html" %}
+        <div class="dialog__buttons">
+          <button type="submit" class="btn btn--primary">Sign up</button>
+        </div>
+      </form>
+      <p>Already have an account? <a href="{% url 'entries:login' %}">Log in</a></p>
+    </div>
+  </section>
+{% endblock %}
+
+{% block taskbar %}
+  <a class="taskbar__button is-active" href="#signup-window">signup.exe</a>
+{% endblock %}

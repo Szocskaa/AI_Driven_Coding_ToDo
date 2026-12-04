@@ -1,14 +1,22 @@
+from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
 
 class Entry(models.Model):
-    """One note or todo. S7 adds the owner."""
+    """One note or todo. It belongs to one user."""
 
     class Kind(models.TextChoices):
         TODO = "todo", "Todo"
         NOTE = "note", "Note"
 
+    # Empty only for entries made before accounts existed; see views.signup.
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,  # deleting a user deletes their entries
+        related_name="entries",  # user.entries = all entries of that user
+        null=True,
+    )
     kind = models.CharField(max_length=4, choices=Kind.choices, default=Kind.TODO)
     title = models.CharField(max_length=200)
     body = models.TextField(blank=True)
