@@ -9,4 +9,5 @@ urlpatterns = [
     path("entries/<int:pk>/toggle/", views.toggle_done, name="toggle_done"),
     path("smart-add/", views.smart_add, name="smart_add"),
     path("smart-add/save/", views.save_proposal, name="save_proposal"),
+    path("smart-add/save-list/", views.save_dump, name="save_dump"),
 ]

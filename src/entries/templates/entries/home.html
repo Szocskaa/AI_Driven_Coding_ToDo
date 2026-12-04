@@ -42,6 +42,33 @@
         </form>
       {% endif %}
 
+      {% if dump %}
+        <form method="post" action="{% url 'entries:save_dump' %}?status={{ status }}" class="proposal proposal--list" novalidate>
+          {% csrf_token %}
+          {{ dump.management_form }}
+          <p class="proposal__heading">✨ AI found {{ dump.forms|length }} entries: untick what you don't want, change anything, then save.</p>
+          {% if proposal_text %}<p class="proposal__original">You wrote: “{{ proposal_text }}”</p>{% endif %}
+          <input type="hidden" name="original" value="{{ proposal_text }}">
+          <ol class="proposal__items">
+            {% for item in dump %}
+              <li class="proposal__item">
+                <label class="proposal__include">{{ item.include }} <span class="visually-hidden">Add this entry</span></label>
+                <label class="visually-hidden" for="{{ item.kind.id_for_label }}">Type</label>{{ item.kind }}
+                <label class="visually-hidden" for="{{ item.title.id_for_label }}">Title</label>{{ item.title }}
+                <label class="visually-hidden" for="{{ item.due_at.id_for_label }}">Due</label>{{ item.due_at }}
+                {{ item.body }}
+                {% if item.body.value %}<span class="proposal__details">{{ item.body.value }}</span>{% endif %}
+                {% for field in item %}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}{% endfor %}
+              </li>
+            {% endfor %}
+          </ol>
+          <div class="proposal__actions">
+            <button type="submit" class="btn btn--primary">Save ticked</button>
+            <a class="btn btn--ghost" href="?status={{ status }}">Discard</a>
+          </div>
+        </form>
+      {% endif %}
+
       <form method="post" class="capture" novalidate>
         {% csrf_token %}
         <input type="hidden" name="kind" value="todo">

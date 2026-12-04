@@ -642,3 +642,29 @@ textarea {
   gap: 8px;
   margin-top: 10px;
 }
+
+/* ---------- AI brain dump list (A3) - first version by Áron, Flors to restyle ---------- */
+
+.proposal__items {
+  margin: 8px 0 0;
+  padding-left: 1.5em;
+}
+
+.proposal__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 6px 0;
+}
+
+.proposal__item input[type="text"] {
+  flex: 1;
+  min-width: 10em;
+}
+
+.proposal__details {
+  width: 100%;
+  color: var(--text-done);
+  font-size: 0.9em;
+}
