@@ -80,6 +80,10 @@ def test_wrong_password_shows_an_error(visitor, user):
         "edit_entry",
         "delete_entry",
         "toggle_done",
+        "restore_entry",
+        "delete_forever",
+        "trash",
+        "empty_trash",
         "smart_add",
         "save_proposal",
         "save_dump",
@@ -87,7 +91,8 @@ def test_wrong_password_shows_an_error(visitor, user):
     ],
 )
 def test_visitors_are_sent_to_the_login_page(visitor, other_entry, name):
-    args = [other_entry.pk] if name in ("edit_entry", "delete_entry", "toggle_done") else []
+    needs_entry = name.endswith("_entry") or name in ("toggle_done", "delete_forever")
+    args = [other_entry.pk] if needs_entry else []
     url = reverse(f"entries:{name}", args=args)
 
     for response in (visitor.get(url), visitor.post(url, {"title": "x", "kind": "todo"})):
