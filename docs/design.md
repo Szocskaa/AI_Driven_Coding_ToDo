@@ -49,4 +49,4 @@ Both are stored in `src/entries/static/entries/fonts/` with their licences, so t
 
 ## New pages
 
-Start with `{% extends "base.html" %}`: the desktop, messages and taskbar are already there. Put a `<section class="window">` with a `.titlebar` and a `.window__content` in the `content` block (copy one from `home.html`). Use `.btn` for buttons.
+Start with `{% extends "base.html" %}`: the desktop, messages and taskbar are already there. Put a `<section class="window">` with a `.titlebar` and a `.window__content` in the `content` block (copy one from `home.html`, or from `edit.html` for a page with a single window: `.window--dialog`). Use `.btn` for buttons.

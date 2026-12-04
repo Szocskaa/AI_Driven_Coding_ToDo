@@ -30,6 +30,16 @@ Run the automated tests from the repo root with `pytest`.
 | Progress bar counts all todos, whatever the filter | `test_filter.py` | pass |
 | Usable at 375 px and on a laptop | Screenshots in Chrome at 375 and 1200 px | pass |
 
+**S5 Edit and delete** (checked 2026-12-03)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| Edit page opens with the current values | `test_edit_and_delete.py` | pass |
+| Saving updates the entry; an empty title is refused | `test_edit_and_delete.py` | pass |
+| Delete asks first and only deletes with POST | `test_edit_and_delete.py` | pass |
+| The filter stays after editing or deleting | `test_edit_and_delete.py` | pass |
+| Usable at 375 px and on a laptop | Screenshots in Chrome at 375 and 1200 px | pass |
+
 ## Known bugs
 
 None known.

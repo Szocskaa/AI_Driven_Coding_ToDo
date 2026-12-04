@@ -103,4 +103,5 @@ for (const button of document.querySelectorAll("a.taskbar__button")) {
 
 window.addEventListener("resize", restorePositions);
 restorePositions();
-if (layout.active) activateWindow(layout.active);
+// The saved window may be on another page (edit.exe is not on the start page).
+if (document.getElementById(layout.active)) activateWindow(layout.active);

@@ -86,3 +86,40 @@ def toggle_done(request, pk):
     todo.done = not todo.done
     todo.save()
     return redirect_home(request)
+
+
+def edit_entry(request, pk):
+    """Show a todo or note in a form with its current values, and save the changes."""
+    entry = get_object_or_404(Entry, pk=pk)
+    form_class = TodoForm if entry.is_todo else NoteForm
+
+    if request.method == "POST":
+        form = form_class(request.POST, instance=entry)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Entry saved.")
+            return redirect_home(request)
+    else:
+        form = form_class(instance=entry)
+
+    return render(
+        request,
+        "entries/edit.html",
+        {"form": form, "entry": entry, "status": get_status(request)},
+    )
+
+
+def delete_entry(request, pk):
+    """Ask for confirmation (GET), then delete the entry (POST)."""
+    entry = get_object_or_404(Entry, pk=pk)
+
+    if request.method == "POST":
+        entry.delete()
+        messages.success(request, "Entry deleted.")
+        return redirect_home(request)
+
+    return render(
+        request,
+        "entries/delete.html",
+        {"entry": entry, "status": get_status(request)},
+    )

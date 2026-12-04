@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ entry.kind }}{% endblock %}
+
+{% block content %}
+  <section class="window window--dialog{% if not entry.is_todo %} window--notes{% endif %}" id="edit-window" aria-label="Edit">
+    <header class="titlebar">
+      <p class="titlebar__name">edit.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <span class="titlebar__button" aria-hidden="true">x</span>
+    </header>
+
+    <div class="window__content dialog">
+      <h1>Edit {{ entry.kind }}</h1>
+
+      {# No action: the form goes back to this URL, which also holds the filter. #}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <p>
+          <label for="{{ form.title.id_for_label }}">Title</label>
+          {{ form.title }}
+          {% for error in form.title.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </p>
+        {% if entry.is_todo %}
+          <p>
+            <label for="{{ form.due_at.id_for_label }}">{{ form.due_at.label }}</label>
+            {{ form.due_at }}
+            {% for error in form.due_at.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </p>
+        {% endif %}
+        <p>
+          <label for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
+          {{ form.body }}
+        </p>
+        <div class="dialog__buttons">
+          <button type="submit" class="btn btn--primary">Save</button>
+          <a class="btn" href="{% url 'entries:home' %}?status={{ status }}">Cancel</a>
+          <a class="btn btn--danger" href="{% url 'entries:delete_entry' entry.pk %}?status={{ status }}">Delete</a>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}
+
+{% block taskbar %}
+  <a class="taskbar__button is-active" href="#edit-window">edit.exe</a>
+{% endblock %}

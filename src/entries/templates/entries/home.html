@@ -70,6 +70,10 @@
                 {% endif %}
               </div>
               {% if todo.done %}<span class="entry__done-label">DONE</span>{% endif %}
+              <div class="entry__actions">
+                <a class="btn btn--small" href="{% url 'entries:edit_entry' todo.pk %}?status={{ status }}" aria-label="Edit {{ todo.title }}">Edit</a>
+                <a class="btn btn--small" href="{% url 'entries:delete_entry' todo.pk %}?status={{ status }}" aria-label="Delete {{ todo.title }}">Delete</a>
+              </div>
             </li>
           {% endfor %}
         </ul>
@@ -110,6 +114,10 @@
             <li class="entry entry--note">
               <h3 class="entry__title">{{ note.title }}.txt</h3>
               {% if note.body %}<p class="entry__body">{{ note.body|linebreaksbr }}</p>{% endif %}
+              <div class="entry__actions">
+                <a class="btn btn--small" href="{% url 'entries:edit_entry' note.pk %}?status={{ status }}" aria-label="Edit {{ note.title }}">Edit</a>
+                <a class="btn btn--small" href="{% url 'entries:delete_entry' note.pk %}?status={{ status }}" aria-label="Delete {{ note.title }}">Delete</a>
+              </div>
             </li>
           {% endfor %}
         </ul>
