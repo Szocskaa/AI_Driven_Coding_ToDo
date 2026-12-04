@@ -22,8 +22,8 @@ flowchart LR
 
     subgraph Django app - runs on localhost
         V[Views & URLs<br/>entries app] --> F[Forms]
-        V --> M[Models<br/>Entry, Tag, User]
-        V --> AI[ai/llm.py<br/>quick add, brain dump,<br/>auto tags, what now]
+        V --> M[Models<br/>Entry, UserSettings, User]
+        V --> AI[ai/llm.py<br/>quick add, brain dump]
         V --> STT[ai/speech.py<br/>Whisper transcription]
         A[Django auth<br/>login / signup] --> M
     end
@@ -33,17 +33,16 @@ flowchart LR
     STT --> W[Whisper model<br/>downloaded once, cached locally]
 ```
 
-## Data model (first version)
+## Data model
 
-- **Entry**: `owner` (→ User), `kind` (`note` | `todo`), `title`, `body` (optional), `done` (todos only), `due_at` (optional date+time), `tags` (→ Tag, many), `created_at`, `updated_at`, `done_at` (filled in by `save()`), `deleted_at` (empty = not in the trash). Pages use `request.user.entries` with `.active()`, `.current_todos(days)`, `.archived(days)` or `.in_trash()`.
+- **Entry**: `owner` (→ User), `kind` (`note` | `todo`), `title`, `body` (optional), `done` (todos only), `due_at` (optional date+time), `created_at`, `updated_at`, `done_at` (filled in by `save()`), `deleted_at` (empty = not in the trash). Pages use `request.user.entries` with `.active()`, `.current_todos(days)`, `.archived(days)` or `.in_trash()`.
 - **UserSettings**: `user` (→ User, one each), `archive_days` (0 = never), `trash_days`, `background`. No row = default settings.
-- **Tag**: `owner` (→ User), `name`.
 - **User**: Django's built-in user. Every query is filtered by the logged-in user (F9): views use `request.user.entries`, and set `owner` before saving a new entry. `LoginRequiredMiddleware` protects every page by default, so new views need no extra code for that.
 
 ## How the AI parts fit in
 
 - All LLM calls live in **one module** (`ai/llm.py`). Views never talk to the API directly, so the provider can change in one place and tests can replace it with a fake.
-- The LLM always returns **structured JSON** (title, kind, due date, tags). The app **shows the result for the user to confirm** before saving: the AI proposes, the user decides.
+- The LLM always returns **structured JSON** (title, kind, due date, details). The app **shows the result for the user to confirm** before saving: the AI proposes, the user decides.
 - "Tomorrow 4 p.m." needs a reference point: every request sends the current date, time and time zone (Europe/Budapest).
 - Speech is a separate step: **audio → text** (`ai/speech.py`) → the same text pipeline as typed input. A1/A3 never know whether text was typed or spoken, so Whisper could be swapped out without touching them.
 - **No API key, or the API is down →** AI buttons are hidden or show a friendly message; normal add/list/done keeps working.
@@ -57,7 +56,7 @@ src/
   entries/         models, views, forms, templates, static (CSS, JS)
   ai/              llm.py, speech.py
 tests/             pytest tests
-requirements.txt   Django, anthropic, python-dotenv, faster-whisper, pytest, pytest-django
+requirements.txt   Django, anthropic, python-dotenv, faster-whisper, av, pytest, pytest-django
 .env.example       ANTHROPIC_API_KEY=, WHISPER_MODEL=base
 ```
 

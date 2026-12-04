@@ -183,6 +183,13 @@ def test_model_size_comes_from_env(monkeypatch, value, expected):
     assert speech.model_size() == expected
 
 
+def test_installed_libraries_can_read_a_browser_recording():
+    """No model needed. Fails if faster-whisper and av don't fit together (see requirements.txt)."""
+    audio = pytest.importorskip("faster_whisper.audio")
+
+    assert len(audio.decode_audio(str(FIXTURE))) > 0
+
+
 # --- Optional: the real Whisper model on a real browser-style recording -------
 
 

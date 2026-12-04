@@ -4,7 +4,7 @@
 **Split:** Flors owns the look and feel of the whole app (and reviews every template); the other work is split evenly by story points (Áron 12 pts, Flors 10 pts + design ownership).
 **Rule:** one story = one branch = one pull request, reviewed by the other person before merge.
 
-## MVP stories
+## MVP stories (S0-S7) and later additions (S8-S11)
 
 | ID | Story | Backlog | Pts | Owner | Branch | Status |
 |---|---|---|:-:|---|---|---|
@@ -19,7 +19,7 @@
 | S8 | Final design: assistant window, labels, note cards, icons | F14 | - | Flors | `story/s8-final-ui` | done (PR #8) |
 | S9 | Trash: restore deleted notes and todos | F15 | 3 | Flors (idea: Áron) | `story/s9-trash` | done (PR #9) |
 | S10 | Archive for done todos, and settings | F16 | 5 | Flors | `story/s10-archive-settings` | done (PR #10, merged without review) |
-| S11 | Calendar: open todos day by day | F17 | 2 | Flors | `story/s11-calendar` | in review |
+| S11 | Calendar: open todos day by day | F17 | 2 | Flors | `story/s11-calendar` | done (PR #11, merged without review) |
 
 **Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.
 **Watch out:** S1, S6 and S7 all change `models.py` and create migrations. Whoever merges second pulls `main`, deletes their own new migration file and runs `makemigrations` again.
@@ -114,7 +114,7 @@
 
 ## Sprint 2 (after the MVP is merged)
 
-A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI tags → A8 "what now". Owners decided when the MVP is done.
+Plan: A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI tags → A8 "what now". A1, A3 and A2 are done. F10, A5 and A8 were not started (see `docs/backlog.md`).
 
 | ID | Story | Backlog | Pts | Owner | Branch | Status |
 |---|---|---|:-:|---|---|---|
@@ -137,8 +137,8 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 - The assistant field accepts up to 1000 characters for this; at most 10 entries per dump.
 
 **A2 acceptance criteria**
-- A 🎤 button next to Add appears when Whisper is installed and the browser can record; otherwise it is hidden and typing works as before. It does not need an API key.
-- Click 🎤, speak, click ■ Stop: the spoken text appears in the add field within seconds; the user then presses Add or ✨ Smart add. Nothing is saved automatically.
+- A microphone button appears in `todos.exe` and `assistant.exe` when Whisper is installed and the browser can record; otherwise it is hidden and typing works as before. It does not need an API key.
+- Click it, speak, click again to stop: the spoken text appears in the field next to it within seconds; the user then presses Add or Smart add. Nothing is saved automatically.
 - Audio is transcribed locally (faster-whisper); it never leaves the laptop. Language is detected automatically (Hungarian and English).
 - Clear messages for: microphone blocked, no speech heard, recording too long, model not downloadable. Recording stops by itself after 60 seconds.
 - `python src/manage.py download_whisper` downloads the model in advance so the first use is fast.

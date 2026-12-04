@@ -2,6 +2,8 @@
 
 Hi Flors! This file gets you from zero to working on the project, and explains how we split and share the work on GitHub so it's clear who did what.
 
+> Written on 2026-12-03, before the first app code. For the current state, see `docs/stories.md` and `docs/backlog.md`.
+
 ## 1. Where the project stands
 
 Planning (handout steps 1-3) is done; no app code exists yet.

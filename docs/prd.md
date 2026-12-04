@@ -2,6 +2,8 @@
 
 This describes the **end product** (MVP + Sprint 2), so design and code aim at the same target. What is built when is in `docs/stories.md`; why, in `docs/decisions.md`.
 
+**Not built (2026-12-04):** tags (F10), automatic tags (A5) and "What should I do now?" (A8, section 6). Where this document mentions them, it describes a next version.
+
 ## Product in one sentence
 A personal, local web app where you and your friends each keep **notes** and **todos**, and where AI turns quick, messy input (typed or spoken) into tidy entries that **you confirm** before they are saved.
 
