@@ -43,3 +43,5 @@ One line per decision: date, decision, why, who.
 - 2026-12-04: Settings belong to a user, not to the whole app. Why: one person's choices should not change the app for the others. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: The backlog icon is removed from the desktop. Why: it did nothing, and the filter "Open" already shows what is left to do. Who: proposed by the AI, accepted by Flors.
 - 2026-12-04: The night desktop has no stars, only dark blue with soft dots. Why: Flors tried the stars and found them tacky. Who: Flors.
+- 2026-12-04: The BMAD founder module (Nadia, founder advisor) is installed in `.agents/skills/`, and its business record lives in `docs/business/`. Why: to work out pricing for the course; this was an install of a new module, not a re-run of `bmad setup`. Who: Áron.
+- 2026-12-04: The `.claude/` folder (a local link to the skills) is not committed. Why: it is machine-specific; each person's Claude Code creates its own. Who: proposed by the AI, accepted by Áron.
