@@ -78,7 +78,7 @@ def test_editing_a_missing_entry_gives_404(client):
 
 
 @pytest.mark.parametrize("kind", ["todo", "note"])
-def test_delete_asks_first_and_then_deletes_only_that_entry(client, kind, user):
+def test_delete_asks_first_and_then_moves_only_that_entry_to_the_trash(client, kind, user):
     entry = user.entries.create(title="Old thing", kind=kind)
     user.entries.create(title="Keep me", kind=kind)
     url = f"/entries/{entry.pk}/delete/"
@@ -86,11 +86,11 @@ def test_delete_asks_first_and_then_deletes_only_that_entry(client, kind, user):
     html = client.get(url).content.decode()
     assert f"Delete this {kind}?" in html
     assert "Old thing" in html
-    assert Entry.objects.count() == 2  # opening the page deletes nothing
+    assert Entry.objects.active().count() == 2  # opening the page deletes nothing
 
     response = client.post(url, follow=True)
-    assert "Entry deleted." in response.content.decode()
-    assert Entry.objects.get().title == "Keep me"
+    assert "Entry moved to the trash." in response.content.decode()
+    assert Entry.objects.active().get().title == "Keep me"
 
 
 def test_delete_keeps_the_filter(client, user):

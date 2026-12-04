@@ -29,6 +29,9 @@
 | 17 | F12 | Host the app on the internet | 3 | 8 | 0.4 | F9 | dropped: app is local-only by decision |
 | 18 | F13 | Shared todos between friends | 2 | 8 | 0.25 | F9 | not started |
 | MVP | F14 | Clean, consistent visual design (layout, styles, mobile-friendly) | 4 | 3 | 1.3 | F2 | not started |
+| after MVP | F15 | Trash: get deleted notes and todos back for 30 days | 3 | 3 | 1.0 | F6 | in review |
+
+F15 was added on 2026-12-04, after the MVP (idea: Áron).
 
 F14 was added on 2026-12-03 when the team decided the app must "look nice". It is part of the MVP (see docs/stories.md).
 

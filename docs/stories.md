@@ -16,7 +16,8 @@
 | S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | done (PR #3) |
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
 | S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | done (PR #6) |
-| S8 | Final design: assistant window, labels, note cards, icons | F14 | - | Flors | `story/s8-final-ui` | in review |
+| S8 | Final design: assistant window, labels, note cards, icons | F14 | - | Flors | `story/s8-final-ui` | done (PR #8) |
+| S9 | Trash: restore deleted notes and todos | F15 | 3 | Flors (idea: Áron) | `story/s9-trash` | in review |
 
 **Order:** S0 first (everything depends on it) → S1 and S2 in parallel → S3 → S4, S5, S6, S7 in parallel.
 **Watch out:** S1, S6 and S7 all change `models.py` and create migrations. Whoever merges second pulls `main`, deletes their own new migration file and runs `makemigrations` again.
@@ -82,8 +83,16 @@
 - `todos.exe`: wide add field with only Add and a microphone next to it; due dates are yellow labels (red when overdue), DONE is green, edit and delete are small buttons.
 - `assistant.exe`: a pixel snowman, a text field, Smart add and a microphone. The AI suggestions appear here. Without an API key the snowman sleeps and there are no buttons.
 - `notes.txt`: every note is a card of ruled paper.
-- Desktop icons backlog, archive, calendar, settings and trash are decoration only. The taskbar has a button for `assistant.exe`.
+- Desktop icons backlog, archive, calendar, settings and trash are decoration only (the trash works since S9). The taskbar has a button for `assistant.exe`.
 - Everything that worked before still works, also at 375 px.
+
+**S9 Trash** (Flors, idea: Áron; added on 2026-12-04, after the MVP)
+- Delete moves a note or todo to the trash (`deleted_at` is filled in). It is no longer shown in its window, does not count in the progress bar and cannot be edited.
+- The trash icon, or "Trash" in the Start menu on phones, opens `trash.exe`: a table with name, type, date of deletion and days left.
+- Restore puts the entry back unchanged. Delete and "Empty trash" delete forever, after a confirmation.
+- Entries are deleted forever after 30 days in the trash; this is checked when the start page or the trash is opened.
+- The red circle on the icon shows how many entries are in the trash. Users only see and change their own trash.
+- Tests cover deleting, restoring, emptying the trash and the 30-day limit.
 
 ## Sprint 2 (after the MVP is merged)
 

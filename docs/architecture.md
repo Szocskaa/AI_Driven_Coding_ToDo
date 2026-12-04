@@ -35,7 +35,7 @@ flowchart LR
 
 ## Data model (first version)
 
-- **Entry**: `owner` (→ User), `kind` (`note` | `todo`), `title`, `body` (optional), `done` (todos only), `due_at` (optional date+time), `tags` (→ Tag, many), `created_at`, `updated_at`.
+- **Entry**: `owner` (→ User), `kind` (`note` | `todo`), `title`, `body` (optional), `done` (todos only), `due_at` (optional date+time), `tags` (→ Tag, many), `created_at`, `updated_at`, `deleted_at` (empty = not in the trash). Pages use `request.user.entries.active()` or `.in_trash()`.
 - **Tag**: `owner` (→ User), `name`.
 - **User**: Django's built-in user. Every query is filtered by the logged-in user (F9): views use `request.user.entries`, and set `owner` before saving a new entry. `LoginRequiredMiddleware` protects every page by default, so new views need no extra code for that.
 

@@ -36,7 +36,7 @@ Run the automated tests from the repo root with `pytest`.
 |---|---|---|
 | Edit page opens with the current values | `test_edit_and_delete.py` | pass |
 | Saving updates the entry; an empty title is refused | `test_edit_and_delete.py` | pass |
-| Delete asks first and only deletes with POST | `test_edit_and_delete.py` | pass |
+| Delete asks first and only deletes with POST (since S9: moves to the trash) | `test_edit_and_delete.py` | pass |
 | The filter stays after editing or deleting | `test_edit_and_delete.py` | pass |
 | Usable at 375 px and on a laptop | Screenshots in Chrome at 375 and 1200 px | pass |
 
@@ -62,6 +62,21 @@ Run the automated tests from the repo root with `pytest`.
 | Due labels: yellow, red when overdue, year only if it is not this year | `test_notes_and_due_dates.py`, screenshots | pass |
 | Three windows can be dragged and keep their place | `assistant.exe` dragged in Chrome | pass |
 | No sideways scrolling from 320 to 1280 px | Chrome at 320, 375, 899, 900, 1000 px; screenshots at 375, 900 and 1280 px | pass |
+
+**S9 Trash** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| Deleted notes and todos leave their window, are still in the database and appear in the trash | `test_trash.py` | pass |
+| They do not count as progress and cannot be edited or marked | `test_trash.py` | pass |
+| Restore puts the entry back with its text, due date and done state | `test_trash.py`, Chrome | pass |
+| Delete and "Empty trash" ask first, and never touch entries outside the trash | `test_trash.py`, Chrome | pass |
+| After 30 days an entry is deleted forever; after 29 days it is still there | `test_trash.py` | pass |
+| The red circle shows the number of entries | `test_trash.py`, Chrome | pass |
+| Other people's trash is private; visitors go to the login page | `test_trash.py`, `test_accounts.py` | pass |
+| Usable on phones and laptops, no sideways scrolling | Chrome from 320 to 1280 px, screenshots | pass |
+
+How the tests work: nobody waits 30 days. The helper `create_deleted` makes an entry whose `deleted_at` is already 29 or 30 days in the past. The test then opens the page and checks which entries are left in the database.
 
 ## Known bugs
 
