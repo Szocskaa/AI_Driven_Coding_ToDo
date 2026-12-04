@@ -28,7 +28,21 @@
   </main>
 
   <nav class="taskbar" aria-label="Windows">
-    <span class="taskbar__button taskbar__button--start" aria-hidden="true">Start</span>
+    {% if user.is_authenticated %}
+      {# <details> opens and closes the menu without JavaScript. #}
+      <details class="start">
+        <summary class="taskbar__button taskbar__button--start">Start</summary>
+        <div class="start__menu">
+          <p class="start__user">{{ user.username }}</p>
+          <form method="post" action="{% url 'entries:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--small">Log out</button>
+          </form>
+        </div>
+      </details>
+    {% else %}
+      <span class="taskbar__button taskbar__button--start" aria-hidden="true">Start</span>
+    {% endif %}
     {% block taskbar %}{% endblock %}
   </nav>
 
