@@ -25,7 +25,8 @@ python src/manage.py runserver    # open http://127.0.0.1:8000
 
 - Run the tests: `pytest`
 - Admin pages (optional): `python src/manage.py createsuperuser`, then open http://127.0.0.1:8000/admin
-- AI features (optional, later): copy `.env.example` to `.env` and add your `ANTHROPIC_API_KEY`. Everything else works without it.
+- AI features (optional): copy `.env.example` to `.env` and add your `ANTHROPIC_API_KEY`. Everything else works without it.
+- Voice input (🎤 button, local Whisper, no key needed): the speech model (~140 MB) downloads on first use. To download it in advance: `python src/manage.py download_whisper`. Use Chrome, Edge or Firefox and allow the microphone.
 - Port already in use: `python src/manage.py runserver 8001`
 
 ## 1. Setup (Thursday 13:30, first workshop block; nothing to prepare in advance)

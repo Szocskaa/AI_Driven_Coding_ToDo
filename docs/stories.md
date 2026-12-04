@@ -10,10 +10,10 @@
 |---|---|---|:-:|---|---|---|
 | S0 | Project skeleton | - | 2 | Áron | `story/s0-skeleton` | done (merged without review, see decisions) |
 | S1 | Entry model, saved in the database | F1 | 2 | Áron | `story/s1-entry-model` | done (merged without review) |
-| S2 | Look and feel: base layout and styles | F14, F4 | 3 | Flors | `story/s2-look-and-feel` | done (merged without review) |
+| S2 | Look and feel: base layout and styles | F14, F4 | 3 | Flors | `story/s2-look-and-feel` | done (PR #1) |
 | S3 | Add an entry and list entries on start | F2, F3 | 3 | Áron | `story/s3-add-and-list` | done (merged without review) |
-| S4 | Filter open/done (mark done moved to S2) | F5 | 2 | Flors | `story/s4-done-and-filter` | done (merged without review) |
-| S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | in review |
+| S4 | Filter open/done (mark done moved to S2) | F5 | 2 | Flors | `story/s4-done-and-filter` | done (PR #2) |
+| S5 | Edit and delete an entry | F6 | 2 | Flors | `story/s5-edit-delete` | done (PR #3) |
 | S6 | Notes vs todos, due dates | F7, F8 | 5 | Áron | `story/s6-notes-due-dates` | done (merged without review) |
 | S7 | User accounts: each user sees only their own entries | F9 | 3 | Flors | `story/s7-accounts` | not started |
 
@@ -82,8 +82,9 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 
 | ID | Story | Backlog | Pts | Owner | Branch | Status |
 |---|---|---|:-:|---|---|---|
-| A1 | AI quick add: free text → proposed title, type, due date; user confirms | A1 | 5 | Áron | `story/a1-ai-quick-add` | in review |
-| A3 | AI brain dump: one text → several proposed entries to tick and save | A3 | 3 | Áron | `story/a3-brain-dump` (builds on A1) | in review |
+| A1 | AI quick add: free text → proposed title, type, due date; user confirms | A1 | 5 | Áron | `story/a1-ai-quick-add` | done (PR #4) |
+| A3 | AI brain dump: one text → several proposed entries to tick and save | A3 | 3 | Áron | `story/a3-brain-dump` (builds on A1) | done (PR #5) |
+| A2 | Voice input: speak → local Whisper → text in the add field | A2 | 5 | Áron | `story/a2-voice-input` (builds on A3) | done (merged without PR, see decisions) |
 
 **A1 acceptance criteria**
 - With an API key in `.env`, a ✨ Smart add button appears next to Add; without a key it is hidden and everything else works.
@@ -98,3 +99,10 @@ A1 AI quick add → A3 brain dump → A2 voice (Whisper) → F10 tags → A5 AI 
 - Every row is ticked; unticked rows are not saved, and they may be left half-edited.
 - Rows can be edited before saving; nothing is saved until "Save ticked". If a ticked row is invalid, nothing is saved and the list stays.
 - The add field accepts up to 1000 characters for this; at most 10 entries per dump.
+
+**A2 acceptance criteria**
+- A 🎤 button next to Add appears when Whisper is installed and the browser can record; otherwise it is hidden and typing works as before. It does not need an API key.
+- Click 🎤, speak, click ■ Stop: the spoken text appears in the add field within seconds; the user then presses Add or ✨ Smart add. Nothing is saved automatically.
+- Audio is transcribed locally (faster-whisper); it never leaves the laptop. Language is detected automatically (Hungarian and English).
+- Clear messages for: microphone blocked, no speech heard, recording too long, model not downloadable. Recording stops by itself after 60 seconds.
+- `python src/manage.py download_whisper` downloads the model in advance so the first use is fast.

@@ -738,3 +738,29 @@ textarea {
   color: var(--text-done);
   font-size: 0.9em;
 }
+
+/* ---------- Voice input (A2) - first version by Áron, Flors to restyle ---------- */
+
+.btn--mic.is-recording {
+  background: var(--error);
+  color: var(--white);
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.voice-status {
+  width: 100%;
+  margin: 0;
+  color: var(--text-done);
+}
+
+.voice-status:empty {
+  display: none;
+}
+
+.voice-status.is-error {
+  color: var(--error);
+}

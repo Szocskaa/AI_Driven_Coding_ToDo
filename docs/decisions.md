@@ -24,3 +24,4 @@ One line per decision: date, decision, why, who.
 - 2026-12-03: Windows can be dragged with a small script of our own (`windows.js`), so JavaScript is no longer only for voice recording. Why: it fits the desktop style, needs no library, and the app still works without it. Who: Flors.
 - 2026-12-03: S2 merged into main without a recorded review. Why: the team wanted it merged right away so work could continue; Áron can review it afterwards on GitHub. Who: the team.
 - 2026-12-03: S4 merged into main without a recorded review. Why: same as S2, to keep the work moving; Áron can review it afterwards on GitHub. Who: the team.
+- 2026-12-04: A2 (voice input) merged into main directly, without a pull request. Why: gh CLI not set up to open PRs from Claude Code; Áron chose to merge to keep moving. Flors reviews it afterwards on main. Who: Áron Juhász.
