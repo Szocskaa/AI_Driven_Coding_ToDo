@@ -168,7 +168,7 @@ How the tests work: `fixed_now` makes the app believe it is always Friday 4 Dece
 |---|---|---|
 | Smart add only appears with an API key; without it everything else works | `test_ai_quick_add.py`, clean download | pass |
 | The example from the assignment becomes a todo, tomorrow at 16:00 | `test_ai_quick_add.py` and Chrome with a fake AI | pass |
-| The same with the real AI | Live test with `RUN_LIVE_AI=1` | not repeated in the final test |
+| The same with the real AI | Not repeated in the final test. Áron called the real AI on the same day to measure the cost (`docs/business/company.md`) | Áron to confirm |
 | Nothing is saved before Save; every field can be changed | `test_ai_quick_add.py`, Chrome with a fake AI | pass |
 | If the AI fails, a message appears and the text is kept | `test_ai_quick_add.py`, Chrome with a fake AI | pass |
 
@@ -177,7 +177,7 @@ How the tests work: `fixed_now` makes the app believe it is always Friday 4 Dece
 | Criterion | How it was checked | Result |
 |---|---|---|
 | Several things in one text become a list with all rows ticked | `test_ai_brain_dump.py`, Chrome with a fake AI | pass |
-| The same with the real AI | Live test with `RUN_LIVE_AI=1` | not repeated in the final test |
+| The same with the real AI | Not repeated in the final test. Áron called the real AI on the same day to measure the cost (`docs/business/company.md`) | Áron to confirm |
 | Unticked rows are not saved and may be half-edited | `test_ai_brain_dump.py` | pass |
 | Rows can be edited; one invalid ticked row means nothing is saved | `test_ai_brain_dump.py` | pass |
 | Up to 1000 characters and 10 entries | `test_ai_brain_dump.py` | pass |
@@ -188,7 +188,7 @@ How the tests work: `fixed_now` makes the app believe it is always Friday 4 Dece
 |---|---|---|
 | The microphone appears only if Whisper is installed, and needs no API key | `test_voice_input.py`, clean download | pass |
 | English speech becomes text in the field; nothing is saved | Chrome with a recorded sentence as microphone and the real model | pass |
-| Hungarian speech | - | not checked in the final test |
+| Hungarian speech | Not checked in the final test | Áron to confirm |
 | Audio stays on the laptop | Read the code: `src/ai/speech.py` runs the model locally | pass |
 | Messages for no speech, recording too long and model not available | `test_voice_input.py` | pass |
 | Message when the microphone is blocked | Chrome with the microphone blocked | pass |
