@@ -23,67 +23,13 @@
         <span class="progress__percent">{{ progress.percent }}%</span>
       </div>
 
-      {% if proposal %}
-        <form method="post" action="{% url 'entries:save_proposal' %}?status={{ status }}" class="proposal" novalidate>
-          {% csrf_token %}
-          <p class="proposal__heading">✨ AI suggestion: check it, change anything, then save.</p>
-          {% if proposal_text %}<p class="proposal__original">You wrote: “{{ proposal_text }}”</p>{% endif %}
-          <input type="hidden" name="original" value="{{ proposal_text }}">
-          {% for field in proposal %}
-            <p class="proposal__field">
-              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-              {{ field }}
-              {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-            </p>
-          {% endfor %}
-          <div class="proposal__actions">
-            <button type="submit" class="btn btn--primary">Save</button>
-            <a class="btn btn--ghost" href="?status={{ status }}">Discard</a>
-          </div>
-        </form>
-      {% endif %}
-
-      {% if dump %}
-        <form method="post" action="{% url 'entries:save_dump' %}?status={{ status }}" class="proposal proposal--list" novalidate>
-          {% csrf_token %}
-          {{ dump.management_form }}
-          <p class="proposal__heading">✨ AI found {{ dump.forms|length }} entries: untick what you don't want, change anything, then save.</p>
-          {% if proposal_text %}<p class="proposal__original">You wrote: “{{ proposal_text }}”</p>{% endif %}
-          <input type="hidden" name="original" value="{{ proposal_text }}">
-          <ol class="proposal__items">
-            {% for item in dump %}
-              <li class="proposal__item">
-                <label class="proposal__include">{{ item.include }} <span class="visually-hidden">Add this entry</span></label>
-                <label class="visually-hidden" for="{{ item.kind.id_for_label }}">Type</label>{{ item.kind }}
-                <label class="visually-hidden" for="{{ item.title.id_for_label }}">Title</label>{{ item.title }}
-                <label class="visually-hidden" for="{{ item.due_at.id_for_label }}">Due</label>{{ item.due_at }}
-                {{ item.body }}
-                {% if item.body.value %}<span class="proposal__details">{{ item.body.value }}</span>{% endif %}
-                {% for field in item %}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}{% endfor %}
-              </li>
-            {% endfor %}
-          </ol>
-          <div class="proposal__actions">
-            <button type="submit" class="btn btn--primary">Save ticked</button>
-            <a class="btn btn--ghost" href="?status={{ status }}">Discard</a>
-          </div>
-        </form>
-      {% endif %}
-
       <form method="post" class="capture" novalidate>
         {% csrf_token %}
         <input type="hidden" name="kind" value="todo">
         <label for="{{ todo_form.title.id_for_label }}" class="visually-hidden">{{ todo_form.title.label }}</label>
         {{ todo_form.title }}
         <button type="submit" class="btn btn--primary">Add</button>
-        {% if ai_available %}
-          <button type="submit" class="btn btn--smart" formaction="{% url 'entries:smart_add' %}?status={{ status }}" title="Let AI read the date, time and type from your text">✨ Smart add</button>
-        {% endif %}
-        {% if voice_available %}
-          {# Hidden until voice.js confirms the browser can record. #}
-          <button type="button" class="btn btn--mic" data-voice-url="{% url 'entries:transcribe' %}" data-voice-target="{{ todo_form.title.id_for_label }}" title="Speak instead of typing" hidden>🎤</button>
-          <p class="voice-status" role="status" aria-live="polite"></p>
-        {% endif %}
+        {% if voice_available %}{% include "entries/mic_button.html" with target=todo_form.title.id_for_label %}{% endif %}
         {% for error in todo_form.title.errors %}
           <p class="field-error">{{ error }}</p>
         {% endfor %}
@@ -118,17 +64,15 @@
               </form>
               <div class="entry__content">
                 <span class="entry__title">{{ todo.title }}</span>
-                {% if todo.due_at %}
-                  <span class="entry__meta">due {{ todo.due_at|date:"j M Y, H:i" }}{% if todo.is_overdue %} (overdue){% endif %}</span>
-                {% endif %}
+                {% if todo.due_at %}<span class="entry__due">{{ todo.due_label }}</span>{% endif %}
                 {% if todo.body %}
                   <p class="entry__body">{{ todo.body|truncatewords:30|linebreaksbr }}</p>
                 {% endif %}
               </div>
               {% if todo.done %}<span class="entry__done-label">DONE</span>{% endif %}
               <div class="entry__actions">
-                <a class="btn btn--small" href="{% url 'entries:edit_entry' todo.pk %}?status={{ status }}" aria-label="Edit {{ todo.title }}">Edit</a>
-                <a class="btn btn--small" href="{% url 'entries:delete_entry' todo.pk %}?status={{ status }}" aria-label="Delete {{ todo.title }}">Delete</a>
+                <a class="btn btn--icon" href="{% url 'entries:edit_entry' todo.pk %}?status={{ status }}" aria-label="Edit {{ todo.title }}" title="Edit">✎</a>
+                <a class="btn btn--icon" href="{% url 'entries:delete_entry' todo.pk %}?status={{ status }}" aria-label="Delete {{ todo.title }}" title="Delete">x</a>
               </div>
             </li>
           {% endfor %}
@@ -143,51 +87,132 @@
     </div>
   </section>
 
-  <section class="window window--notes" id="notes-window" aria-label="Notes">
-    <header class="titlebar">
-      <h2 class="titlebar__name">notes.txt</h2>
-      <span class="titlebar__button" aria-hidden="true">_</span>
-      <span class="titlebar__button" aria-hidden="true">x</span>
-    </header>
+  {# On big screens these two windows share the column on the right. #}
+  <div class="desktop__column">
+    <section class="window window--assistant" id="assistant-window" aria-label="Assistant">
+      <header class="titlebar">
+        <h2 class="titlebar__name">assistant.exe</h2>
+        <span class="titlebar__button" aria-hidden="true">_</span>
+        <span class="titlebar__button" aria-hidden="true">x</span>
+      </header>
 
-    <div class="window__content">
-      <form method="post" class="capture" novalidate>
-        {% csrf_token %}
-        <input type="hidden" name="kind" value="note">
-        <label for="{{ note_form.title.id_for_label }}" class="visually-hidden">{{ note_form.title.label }}</label>
-        {{ note_form.title }}
-        <button type="submit" class="btn btn--primary">Save</button>
-        {% for error in note_form.title.errors %}
-          <p class="field-error">{{ error }}</p>
-        {% endfor %}
-        <label for="{{ note_form.body.id_for_label }}" class="visually-hidden">{{ note_form.body.label }}</label>
-        {{ note_form.body }}
-      </form>
+      <div class="window__content">
+        <div class="assistant">
+          {% include "entries/snowman.html" %}
+          {% if ai_available %}
+            <p class="bubble">Tell me what you need to do and I'll create the todo.</p>
+          {% else %}
+            <p class="bubble">I'm asleep. Add an API key to wake me up.</p>
+          {% endif %}
+        </div>
 
-      {% if notes %}
-        <ul class="entry-list">
-          {% for note in notes %}
-            <li class="entry entry--note">
-              <h3 class="entry__title">{{ note.title }}.txt</h3>
-              {% if note.body %}<p class="entry__body">{{ note.body|linebreaksbr }}</p>{% endif %}
-              <div class="entry__actions">
-                <a class="btn btn--small" href="{% url 'entries:edit_entry' note.pk %}?status={{ status }}" aria-label="Edit {{ note.title }}">Edit</a>
-                <a class="btn btn--small" href="{% url 'entries:delete_entry' note.pk %}?status={{ status }}" aria-label="Delete {{ note.title }}">Delete</a>
-              </div>
-            </li>
+        {% if proposal %}
+          <form method="post" action="{% url 'entries:save_proposal' %}?status={{ status }}#assistant-window" class="proposal" novalidate>
+            {% csrf_token %}
+            <p class="proposal__heading">✨ AI suggestion: check it, change anything, then save.</p>
+            {% if proposal_text %}<p class="proposal__original">You wrote: “{{ proposal_text }}”</p>{% endif %}
+            <input type="hidden" name="original" value="{{ proposal_text }}">
+            {% for field in proposal %}
+              <p class="proposal__field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+              </p>
+            {% endfor %}
+            <div class="proposal__actions">
+              <button type="submit" class="btn btn--primary">Save</button>
+              <a class="btn btn--ghost" href="?status={{ status }}">Discard</a>
+            </div>
+          </form>
+        {% endif %}
+
+        {% if dump %}
+          <form method="post" action="{% url 'entries:save_dump' %}?status={{ status }}#assistant-window" class="proposal proposal--list" novalidate>
+            {% csrf_token %}
+            {{ dump.management_form }}
+            <p class="proposal__heading">✨ AI found {{ dump.forms|length }} entries: untick what you don't want, change anything, then save.</p>
+            {% if proposal_text %}<p class="proposal__original">You wrote: “{{ proposal_text }}”</p>{% endif %}
+            <input type="hidden" name="original" value="{{ proposal_text }}">
+            <ol class="proposal__items">
+              {% for item in dump %}
+                <li class="proposal__item">
+                  <label class="proposal__include">{{ item.include }} <span class="visually-hidden">Add this entry</span></label>
+                  <label class="visually-hidden" for="{{ item.kind.id_for_label }}">Type</label>{{ item.kind }}
+                  <label class="visually-hidden" for="{{ item.title.id_for_label }}">Title</label>{{ item.title }}
+                  <label class="visually-hidden" for="{{ item.due_at.id_for_label }}">Due</label>{{ item.due_at }}
+                  {{ item.body }}
+                  {% if item.body.value %}<span class="proposal__details">{{ item.body.value }}</span>{% endif %}
+                  {% for field in item %}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}{% endfor %}
+                </li>
+              {% endfor %}
+            </ol>
+            <div class="proposal__actions">
+              <button type="submit" class="btn btn--primary">Save ticked</button>
+              <a class="btn btn--ghost" href="?status={{ status }}">Discard</a>
+            </div>
+          </form>
+        {% endif %}
+
+        {% if ai_available %}
+          {# #assistant-window: the new page opens at this window, also on a phone. #}
+          <form method="post" action="{% url 'entries:smart_add' %}?status={{ status }}#assistant-window" class="capture" novalidate>
+            {% csrf_token %}
+            <label for="assistant_text" class="visually-hidden">What do you need to do?</label>
+            <input type="text" name="title" id="assistant_text" class="capture__field" maxlength="1000" placeholder="shopping tomorrow 4 pm" value="{{ assistant_text }}">
+            <button type="submit" class="btn btn--smart">Smart add</button>
+            {% if voice_available %}{% include "entries/mic_button.html" with target="assistant_text" %}{% endif %}
+          </form>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="window window--notes" id="notes-window" aria-label="Notes">
+      <header class="titlebar">
+        <h2 class="titlebar__name">notes.txt</h2>
+        <span class="titlebar__button" aria-hidden="true">_</span>
+        <span class="titlebar__button" aria-hidden="true">x</span>
+      </header>
+
+      <div class="window__content">
+        <form method="post" class="capture" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="kind" value="note">
+          <label for="{{ note_form.title.id_for_label }}" class="visually-hidden">{{ note_form.title.label }}</label>
+          {{ note_form.title }}
+          <button type="submit" class="btn btn--primary">Save</button>
+          {% for error in note_form.title.errors %}
+            <p class="field-error">{{ error }}</p>
           {% endfor %}
-        </ul>
-      {% else %}
-        <p class="empty-state">No notes yet. Write your first one above.</p>
-      {% endif %}
-    </div>
-  </section>
+          <label for="{{ note_form.body.id_for_label }}" class="visually-hidden">{{ note_form.body.label }}</label>
+          {{ note_form.body }}
+        </form>
+
+        {% if notes %}
+          <ul class="entry-list">
+            {% for note in notes %}
+              <li class="entry entry--note">
+                <h3 class="entry__title">{{ note.title }}.txt</h3>
+                <div class="entry__actions">
+                  <a class="btn btn--icon" href="{% url 'entries:edit_entry' note.pk %}?status={{ status }}" aria-label="Edit {{ note.title }}" title="Edit">✎</a>
+                  <a class="btn btn--icon" href="{% url 'entries:delete_entry' note.pk %}?status={{ status }}" aria-label="Delete {{ note.title }}" title="Delete">x</a>
+                </div>
+                {% if note.body %}<p class="entry__body">{{ note.body|linebreaksbr }}</p>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty-state">No notes yet. Write your first one above.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
 
   {% if voice_available %}<script src="{% static 'entries/voice.js' %}"></script>{% endif %}
 {% endblock %}
 
 {% block taskbar %}
   <a class="taskbar__button is-active" href="#todos-window">todos.exe</a>
+  <a class="taskbar__button" href="#assistant-window">assistant.exe</a>
   <a class="taskbar__button" href="#notes-window">notes.txt</a>
   <span class="taskbar__status">{{ progress.done }}/{{ progress.total }} done</span>
 {% endblock %}

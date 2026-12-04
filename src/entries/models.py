@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-from django.utils import timezone
+from django.utils import dateformat, timezone
 
 
 class Entry(models.Model):
@@ -45,3 +45,11 @@ class Entry(models.Model):
             and self.due_at is not None
             and self.due_at < timezone.now()
         )
+
+    @property
+    def due_label(self):
+        """Short text for the list, e.g. "DUE 5 DEC · 16:00" (with the year if it isn't this year)."""
+        due = timezone.localtime(self.due_at)
+        day = "j M" if due.year == timezone.localtime().year else "j M Y"
+        word = "OVERDUE" if self.is_overdue else "DUE"
+        return f"{word} {dateformat.format(due, day + ' · H:i')}".upper()

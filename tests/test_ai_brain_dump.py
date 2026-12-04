@@ -128,7 +128,9 @@ def test_broken_form_data_is_handled(client):
     assert Entry.objects.count() == 0
 
 
-def test_long_text_is_accepted_by_the_add_field(client):
+def test_long_text_is_accepted_by_the_assistant(client, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+
     html = client.get("/").content.decode()
 
     assert 'maxlength="1000"' in html

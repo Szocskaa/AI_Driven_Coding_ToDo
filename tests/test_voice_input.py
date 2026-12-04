@@ -53,6 +53,15 @@ def test_mic_button_and_script_present_when_whisper_installed(client, voice_on):
     assert 'data-voice-target="todo_title"' in html  # text goes into the todo add field
 
 
+def test_both_windows_have_a_mic_button(client, voice_on, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+
+    html = client.get("/").content.decode()
+
+    assert html.count('aria-label="Voice input"') == 2
+    assert 'data-voice-target="assistant_text"' in html
+
+
 def test_mic_button_hidden_without_whisper(client, voice_off):
     html = client.get("/").content.decode()
 

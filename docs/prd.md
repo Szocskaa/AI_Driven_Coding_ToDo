@@ -18,27 +18,28 @@ A personal, local web app where you and your friends each keep **notes** and **t
 Username + password; link between the two. Errors shown inline. After login → Home.
 
 ### 2. Home: the main screen (S3, S4, S6, later AI)
-A retro desktop with two windows and a taskbar (look: `docs/design.md`). Side by side on big screens, where they can be dragged; below each other on phones.
+A retro desktop with three windows and a taskbar (look: `docs/design.md`). Side by side on big screens, where they can be dragged; below each other on phones.
 
 1. **Window `todos.exe`,** top to bottom:
    - Title, "X of Y done" and the **progress bar** (percentage of todos done).
    - **Add form:** one text field + Add button. Enter submits. "More" reveals optional **due date and time** and **details**.
-   - *Sprint 2:* a ✨ **Smart add** button (A1/A3) and a 🎤 **microphone** button (A2), only if AI is available.
+   - A **microphone** button (A2).
    - **Filter bar:** All · Open · Done (S4); *Sprint 2:* tag chips (F10).
    - **Todo list,** newest first: checkbox to mark done, title, due date if set, details, tags, edit and delete actions.
-   - **States:** *open* (normal), *done* (struck through, grey, "DONE" label), *overdue* (open todo past its due date: red date).
-2. **Window `notes.txt`:**
+   - **States:** *open* (normal), *done* (struck through, grey, "DONE" label), *overdue* (open todo past its due date: red label).
+2. **Window `assistant.exe`:** a snowman, a text field, **Smart add** (A1/A3) and a microphone (A2). The AI proposals appear here. Without an API key the snowman sleeps and there are no controls.
+3. **Window `notes.txt`:**
    - **Add form:** title, optional text, Save button.
    - **Note list,** newest first: title in bold, text, tags, edit and delete actions; **no** done control.
-3. **Empty state** in each window: friendly message + hint to add the first entry.
-4. **Messages:** short success/error banners ("Entry added", "Entry deleted").
-5. **Taskbar:** a button for each window and "X/Y done". The Start menu shows the logged-in user and "Log out" (S7).
+4. **Empty state** in each window: friendly message + hint to add the first entry.
+5. **Messages:** short success/error banners ("Entry added", "Entry deleted").
+6. **Taskbar:** a button for each window and "X/Y done". The Start menu shows the logged-in user and "Log out" (S7).
 
 ### 3. Edit entry (S5)
 Same fields as capture, prefilled. Save / Cancel. **Delete** asks for confirmation on a separate confirm view (S5).
 
 ### 4. AI proposal card (Sprint 2: A1, A3, A5)
-After Smart add or voice input, a card appears **above the list** instead of saving:
+After Smart add or voice input, a card appears in **`assistant.exe`** instead of saving:
 - **A1 quick add:** one proposed entry with title, kind, due date/time and tags, all editable. Buttons: **Save** · **Discard**.
 - **A3 brain dump:** a list of several proposed todos, each with a checkbox (all ticked) and editable fields. Buttons: **Save selected** · **Discard**.
 - While the AI works: a loading state ("Thinking…"); on error: a message and the original text kept, so nothing is lost.

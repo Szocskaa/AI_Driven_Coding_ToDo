@@ -36,6 +36,11 @@
   --blue: #2563eb;
   --cream: #fffbe0;
   --yellow: #fde047;
+  --purple: #7c3aed;
+  --green: #86efac;
+  --green-light: #bbf7d0;
+  --green-dark: #14532d;
+  --paper-line: #b8ad7a;
   --white: #ffffff;
   --shadow: #404040;
   --text: #000000;
@@ -103,17 +108,12 @@ body {
   text-align: center;
 }
 
-.icon__folder,
-.icon__file {
-  position: relative;
-  margin: 0 auto 4px;
-  border: 2px solid #000000;
-}
-
 .icon__folder {
+  position: relative;
   width: 42px;
   height: 32px;
-  margin-top: 6px; /* room for the tab */
+  margin: 6px auto 4px; /* top: room for the tab */
+  border: 2px solid #000000;
   background: var(--yellow);
 }
 
@@ -130,23 +130,49 @@ body {
   border-bottom: 0;
 }
 
-.icon__file {
-  width: 32px;
-  height: 40px;
-  background: var(--white);
+.icon__folder--green,
+.icon__folder--green::before {
+  background: var(--green);
 }
 
-/* The folded corner: lilac outside, a black line, white inside. */
-.icon__file::after {
-  content: "";
+/* A white sheet with a red strip on top and today's date. */
+.icon__calendar {
+  width: 38px;
+  height: 40px;
+  margin: 0 auto 4px;
+  background: var(--white);
+  border: 2px solid #000000;
+  border-top: 10px solid #dc2626;
+  outline: 2px solid #000000;
+  outline-offset: -2px;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 28px;
+}
+
+.icon__settings svg,
+.icon__trash svg {
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.icon__trash {
+  position: relative;
+  width: 36px;
+  margin: 0 auto;
+}
+
+.icon__badge {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 12px;
-  height: 12px;
-  background: linear-gradient(45deg, var(--white) 42%, #000000 42% 58%, var(--lilac) 58%);
-  border-bottom: 2px solid #000000;
-  border-left: 2px solid #000000;
+  top: -6px;
+  right: -10px;
+  min-width: 18px;
+  padding: 0 4px;
+  background: #dc2626;
+  border-radius: 9px;
+  color: var(--white);
+  font-weight: bold;
+  line-height: 18px;
 }
 
 /* ---------- Windows ---------- */
@@ -160,8 +186,13 @@ body {
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3);
 }
 
-.window + .window {
+.window + .window,
+.desktop__column {
   margin-top: 20px;
+}
+
+.window {
+  scroll-margin-top: 12px; /* space above when a link jumps to a window */
 }
 
 .window.is-active {
@@ -184,6 +215,10 @@ body {
 
 .window--notes .titlebar {
   background: var(--blue);
+}
+
+.window--assistant .titlebar {
+  background: var(--purple);
 }
 
 .titlebar__name {
@@ -275,6 +310,19 @@ body {
   color: var(--error);
 }
 
+/* A small square button with one symbol: edit and delete. */
+.btn--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border-width: 2px;
+  font-size: 16px;
+  line-height: 1;
+}
+
 .btn--small {
   padding: 0 8px;
   border-width: 2px;
@@ -288,6 +336,7 @@ body {
 input[type="text"],
 input[type="password"],
 input[type="datetime-local"],
+select,
 textarea {
   max-width: 100%;
   padding: 8px;
@@ -481,21 +530,54 @@ textarea {
   margin: 0;
 }
 
+/* A card of ruled paper. Every line is 26px high, so the text sits on the lines. */
 .entry--note {
-  display: block;
-  line-height: 1.6;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  padding: 8px 10px;
+  background-color: #fffef5;
+  background-image: repeating-linear-gradient(transparent 0 25px, #e0dac0 25px 26px);
+  background-origin: content-box; /* the lines start where the text starts */
+  border: 1px solid var(--paper-line);
+  line-height: 26px;
   overflow-wrap: anywhere;
 }
 
+.entry--note + .entry--note {
+  margin-top: 10px;
+  border-top: 1px solid var(--paper-line);
+}
+
 .entry--note .entry__title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   font-size: inherit;
   font-weight: bold;
 }
 
-.entry__meta {
-  display: block;
-  font-size: 14px;
+.entry--note .entry__body {
+  width: 100%;
+}
+
+.entry--note .entry__actions {
+  width: auto;
+  margin: -1px 0; /* 28px buttons in a 26px line */
+}
+
+.entry__due {
+  display: table; /* on its own line, but only as wide as the text */
+  margin: 2px 0;
+  padding: 0 4px;
+  background: var(--yellow);
+  border: 1px solid #000000;
+  color: #000000;
+  font-size: 12px;
+}
+
+.entry--overdue .entry__due {
+  background: var(--error);
+  color: var(--white);
 }
 
 /* A submit button that looks like a checkbox, so no JavaScript is needed. */
@@ -529,8 +611,9 @@ textarea {
 .entry__done-label {
   align-self: flex-start;
   padding: 0 6px;
-  border: 1px solid var(--text-done);
-  color: var(--text-done);
+  background: var(--green-light);
+  border: 1px solid var(--green-dark);
+  color: var(--green-dark);
   font-family: var(--font-title);
   font-size: 14px;
 }
@@ -540,10 +623,6 @@ textarea {
   align-self: flex-start;
   justify-content: flex-end;
   gap: 6px;
-}
-
-.entry--overdue .entry__meta {
-  color: var(--error);
 }
 
 /* ---------- Taskbar ---------- */
@@ -572,6 +651,8 @@ textarea {
   border-color: var(--raised);
   color: var(--text);
   text-decoration: none;
+  overflow: hidden; /* on very small phones the names are cut off */
+  text-overflow: ellipsis;
 }
 
 .taskbar__button--start {
@@ -632,17 +713,25 @@ textarea {
   padding: 3px 5px;
   border: 2px solid;
   border-color: var(--sunken);
+  font-family: var(--font-text); /* in the pixel font, a 5 looks like an S */
 }
 
-/* ---------- Phones: the buttons go below the todo ---------- */
+/* ---------- Phones: the DONE label goes below the todo ---------- */
 
 @media (max-width: 480px) {
   .entry {
     flex-wrap: wrap;
+    gap: 4px 8px;
   }
 
-  .entry__actions {
-    width: 100%;
+  .entry__done-label {
+    order: 1; /* after the buttons... */
+    margin: 0 50% 0 32px; /* ...and too wide for that line, so below the title */
+  }
+
+  /* todos.exe already shows "X of Y done"; this leaves room for the buttons. */
+  .taskbar__status {
+    display: none;
   }
 }
 
@@ -667,6 +756,7 @@ textarea {
   .window {
     /* windows.js changes --move-x and --move-y when a window is dragged. */
     transform: translate(var(--move-x, 0), var(--move-y, 0));
+    scroll-margin-top: 64px; /* the page stays at the top after Smart add */
   }
 
   .window--todos {
@@ -674,15 +764,12 @@ textarea {
     max-width: 620px;
   }
 
-  /* A bit lower, and 14px over the edge of the todos window. */
-  .window--notes {
+  /* assistant.exe and notes.txt: a bit lower, and 14px over the edge of todos.exe. */
+  .desktop__column {
     flex: 2;
     max-width: 420px;
-    margin-left: -14px;
-  }
-
-  .window + .window {
-    margin-top: 90px;
+    min-width: 0;
+    margin: 44px 0 0 -14px;
   }
 
   /* A window that is alone on the page, such as edit.exe. */
@@ -719,6 +806,49 @@ textarea {
   .taskbar__status {
     padding: 3px 8px;
   }
+}
+
+/* ---------- Assistant window ---------- */
+
+.assistant {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.snowman {
+  flex: none;
+}
+
+.bubble {
+  position: relative;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--cream);
+  border: 2px solid #000000;
+}
+
+/* The tip of the speech bubble: a small turned square with two borders. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 7px);
+  left: -8px;
+  width: 12px;
+  height: 12px;
+  background: var(--cream);
+  border-bottom: 2px solid #000000;
+  border-left: 2px solid #000000;
+  transform: rotate(45deg);
+}
+
+.window--assistant .capture {
+  margin-bottom: 0;
+}
+
+.window--assistant .capture__field {
+  flex-basis: 100%; /* the buttons go below */
 }
 
 /* ---------- AI suggestion (A1) - first version by Áron, Flors to restyle ---------- */
@@ -776,7 +906,12 @@ textarea {
 
 .proposal__items {
   margin: 8px 0 0;
-  padding-left: 1.5em;
+  padding-left: 0;
+}
+
+.proposal__item + .proposal__item {
+  padding-top: 8px;
+  border-top: 1px dotted var(--shadow);
 }
 
 .proposal__item {
@@ -799,6 +934,30 @@ textarea {
 }
 
 /* ---------- Voice input (A2) - first version by Áron, Flors to restyle ---------- */
+
+.btn--mic {
+  padding: 8px 10px;
+}
+
+.btn--mic svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* While recording, a stop square replaces the microphone. */
+.btn--mic .stop-icon,
+.btn--mic.is-recording .mic-icon {
+  display: none;
+}
+
+.btn--mic.is-recording .stop-icon {
+  display: block;
+  fill: currentColor;
+}
 
 .btn--mic.is-recording {
   background: var(--error);

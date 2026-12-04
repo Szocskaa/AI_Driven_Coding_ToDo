@@ -52,6 +52,17 @@ Run the automated tests from the repo root with `pytest`.
 | Entries saved from the AI suggestions also get an owner | `test_accounts.py` | pass |
 | Entries from before accounts go to the first person who signs up | `test_accounts.py`, and on a copy of a real database | pass |
 
+**S8 Final design** (checked 2026-12-04)
+
+| Criterion | How it was checked | Result |
+|---|---|---|
+| Smart add is only in `assistant.exe`; without a key the snowman sleeps and shows no form | `test_windows.py`, Chrome | pass |
+| AI suggestions and errors appear, and nothing is saved before confirming | `test_ai_quick_add.py`, `test_ai_brain_dump.py`, Chrome with a fake AI | pass |
+| Both microphone buttons put the text in their own field; only one records at a time | `test_voice_input.py`, Chrome with a simulated microphone and fake Whisper | pass |
+| Due labels: yellow, red when overdue, year only if it is not this year | `test_notes_and_due_dates.py`, screenshots | pass |
+| Three windows can be dragged and keep their place | `assistant.exe` dragged in Chrome | pass |
+| No sideways scrolling from 320 to 1280 px | Chrome at 320, 375, 899, 900, 1000 px; screenshots at 375, 900 and 1280 px | pass |
+
 ## Known bugs
 
 None known.

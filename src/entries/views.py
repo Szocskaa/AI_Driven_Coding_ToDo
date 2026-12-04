@@ -68,7 +68,13 @@ def get_progress(user):
 
 
 def render_home(
-    request, todo_form=None, note_form=None, proposal=None, dump=None, proposal_text=""
+    request,
+    todo_form=None,
+    note_form=None,
+    proposal=None,
+    dump=None,
+    proposal_text="",
+    assistant_text="",
 ):
     """Draw the start page. Forms with errors or an AI proposal can be passed in."""
     # Both forms are on the same page; auto_id keeps their HTML ids different.
@@ -95,6 +101,7 @@ def render_home(
             "proposal": proposal,
             "dump": dump,
             "proposal_text": proposal_text,
+            "assistant_text": assistant_text,
         },
     )
 
@@ -136,8 +143,7 @@ def smart_add(request):
     except llm.AIError as error:
         messages.error(request, str(error))
         # Keep what the user typed so nothing is lost.
-        todo_form = TodoForm(initial={"title": text}, auto_id="todo_%s")
-        return render_home(request, todo_form=todo_form)
+        return render_home(request, assistant_text=text)
 
     initial = [
         {"kind": s.kind, "title": s.title, "due_at": s.due_at, "body": s.body}
