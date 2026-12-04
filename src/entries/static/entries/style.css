@@ -568,7 +568,7 @@ textarea {
 .entry__due {
   display: table; /* on its own line, but only as wide as the text */
   margin: 2px 0;
-  padding: 0 6px;
+  padding: 0 4px;
   background: var(--yellow);
   border: 1px solid #000000;
   color: #000000;
@@ -721,11 +721,12 @@ textarea {
 @media (max-width: 480px) {
   .entry {
     flex-wrap: wrap;
+    gap: 4px 8px;
   }
 
   .entry__done-label {
-    order: 1; /* after the buttons, so on the next line */
-    margin-left: 36px; /* below the title */
+    order: 1; /* after the buttons... */
+    margin: 0 50% 0 32px; /* ...and too wide for that line, so below the title */
   }
 
   /* todos.exe already shows "X of Y done"; this leaves room for the buttons. */
