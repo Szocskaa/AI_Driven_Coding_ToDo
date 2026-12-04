@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Calendar{% endblock %}
+
+{% block content %}
+  <section class="window window--dialog window--calendar" id="calendar-window" aria-label="Calendar">
+    <header class="titlebar">
+      <p class="titlebar__name">calendar.exe</p>
+      <span class="titlebar__button" aria-hidden="true">_</span>
+      <a class="titlebar__button" href="{% url 'entries:home' %}" aria-label="Close the calendar" title="Close">x</a>
+    </header>
+
+    <div class="window__content dialog">
+      <h1>Calendar</h1>
+
+      {% if todos %}
+        <div class="agenda">
+          {% regroup todos by day_title as days %}
+          {% for day in days %}
+            <h2 class="agenda__day{% if day.grouper == 'OVERDUE' %} agenda__day--overdue{% endif %}">{{ day.grouper }}</h2>
+            <ul class="agenda__list">
+              {% for todo in day.list %}
+                <li class="agenda__item">
+                  <span class="agenda__time">{% if todo.is_overdue %}{{ todo.due_at|date:"j M" }} {% endif %}{{ todo.due_at|date:"H:i" }}</span>
+                  <a class="agenda__title" href="{% url 'entries:edit_entry' todo.pk %}">{{ todo.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-state">No open todos with a due date.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block taskbar %}
+  <a class="taskbar__button" href="{% url 'entries:home' %}#todos-window">todos.exe</a>
+  <a class="taskbar__button is-active" href="#calendar-window">calendar.exe</a>
+{% endblock %}

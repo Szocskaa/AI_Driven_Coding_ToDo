@@ -50,6 +50,7 @@
   --text-done: #555555;
   --error: #a00000;
   --red: #b91c1c;
+  --red-bright: #dc2626;
 
   /* Border colours in the order top, right, bottom, left. */
   --raised: var(--white) var(--shadow) var(--shadow) var(--white);
@@ -164,7 +165,7 @@ body {
   margin: 0 auto 4px;
   background: var(--white);
   border: 2px solid #000000;
-  border-top: 10px solid #dc2626;
+  border-top: 10px solid var(--red-bright);
   outline: 2px solid #000000;
   outline-offset: -2px;
   font-size: 18px;
@@ -190,7 +191,7 @@ body {
   right: -10px;
   min-width: 18px;
   padding: 0 4px;
-  background: #dc2626;
+  background: var(--red-bright);
   border-radius: 9px;
   color: var(--white);
   font-weight: bold;
@@ -245,6 +246,10 @@ body {
 
 .window--archive .titlebar {
   background: var(--green-bar);
+}
+
+.window--calendar .titlebar {
+  background: var(--red-bright);
 }
 
 .window--settings .titlebar {
@@ -500,6 +505,48 @@ textarea {
 
 .group .group__help {
   font-size: 14px;
+}
+
+/* ---------- Calendar window: a list of days ---------- */
+
+.agenda {
+  margin-top: 12px;
+  padding: 4px 12px 12px;
+  background: var(--white);
+  border: 3px solid;
+  border-color: var(--sunken);
+}
+
+.agenda__day {
+  margin: 12px 0 4px;
+  border-bottom: 1px dotted var(--shadow);
+  font-size: 16px;
+}
+
+.agenda__day--overdue {
+  color: var(--error);
+}
+
+.agenda__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda__item {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.agenda__time {
+  flex: none; /* the time never breaks into two lines */
+}
+
+.agenda__title {
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Trash window ---------- */

@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_not_required
@@ -5,7 +7,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import dateformat, timezone
 from django.views.decorators.http import require_POST
 
 from ai import llm, speech
@@ -375,3 +377,29 @@ def edit_settings(request):
         messages.success(request, "Settings saved.")
         return redirect("entries:home")
     return render(request, "entries/settings.html", {"form": form})
+
+
+def get_day_title(todo):
+    """The heading above a todo in the calendar, e.g. "TODAY · Fri 4 Dec"."""
+    if todo.is_overdue:
+        return "OVERDUE"
+
+    today = timezone.localdate()
+    day = timezone.localdate(todo.due_at)
+    title = dateformat.format(day, "D j M" if day.year == today.year else "D j M Y")
+    if day == today:
+        return f"TODAY · {title}"
+    if day == today + timedelta(days=1):
+        return f"TOMORROW · {title}"
+    return title
+
+
+def calendar(request):
+    """Show the open todos that have a due date, the earliest first."""
+    todos = request.user.entries.active().filter(
+        kind=Entry.Kind.TODO, done=False, due_at__isnull=False
+    )
+    todos = todos.order_by("due_at")
+    for todo in todos:
+        todo.day_title = get_day_title(todo)  # the template groups by this title
+    return render(request, "entries/calendar.html", {"todos": todos})
